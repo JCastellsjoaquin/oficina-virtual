@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preexistencias Avalian</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #16a34a;
+    --verde-light: #dcfce7;
+    --verde-mid: #86efac;
+    --amarillo: #ca8a04;
+    --amarillo-light: #fef9c3;
+    --amarillo-mid: #fde047;
+    --rojo: #dc2626;
+    --rojo-light: #fee2e2;
+    --rojo-mid: #fca5a5;
+    --gris: #6b7280;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-soft: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #0ea5e9;
+  }
+
+  header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  header span {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .search-section {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .search-section h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .search-section p {
+    color: var(--text-soft);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--text);
+  }
+
+  .search-wrap input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.08);
+  }
+
+  .search-wrap input::placeholder { color: #94a3b8; }
+
+  .search-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 18px;
+    pointer-events: none;
+  }
+
+  /* Suggestions dropdown */
+  .suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0; right: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    z-index: 20;
+    overflow: hidden;
+    display: none;
+  }
+
+  .suggestions.visible { display: block; }
+
+  .suggestion-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .suggestion-item:last-child { border-bottom: none; }
+  .suggestion-item:hover { background: #f8fafc; }
+
+  .sug-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Leyenda */
+  .legend {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-soft);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* Result card */
+  .result-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    animation: slideUp 0.25s ease;
+    display: none;
+  }
+
+  .result-card.visible { display: block; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .badge {
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .badge.verde  { background: var(--verde-light);   color: var(--verde); }
+  .badge.amarillo { background: var(--amarillo-light); color: var(--amarillo); }
+  .badge.rojo   { background: var(--rojo-light);    color: var(--rojo); }
+
+  .result-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .result-obs   { font-size: 13px; color: var(--text-soft); }
+
+  .result-body { padding: 20px 24px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-soft);
+    margin-bottom: 10px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--text-soft);
+  }
+
+  .diag-box {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  .diag-code { font-weight: 500; color: var(--text); margin-right: 6px; }
+
+  /* No result */
+  .no-result {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .no-result.visible { display: block; }
+  .no-result p { color: var(--text-soft); font-size: 14px; }
+  .no-result strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+
+  /* Segmento pills */
+  .seg-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .seg-pill {
+    font-size: 12px;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-weight: 500;
+  }
+
+  .seg-pill.vol  { background: #eff6ff; color: #2563eb; }
+  .seg-pill.ob   { background: #f5f3ff; color: #7c3aed; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  .tip-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--verde);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-dot"></div>
+  <h1>Preexistencias Avalian <span>· Buscador interno</span></h1>
+</header>
+
+<div class="container">
+
+  <div class="search-section">
+    <h2>¿Qué patología querés consultar?</h2>
+    <p>Escribí el nombre de la enfermedad o diagnóstico y te indicamos cómo proceder.</p>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Ej: Diabetes, Hipertensión, Asma..." autocomplete="off" />
+      <span class="search-icon">🔍</span>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--verde)"></div> Simple / Ingreso directo</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--amarillo)"></div> Media / Ingreso directo (a prueba)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--rojo)"></div> Alta complejidad / CDA</div>
+  </div>
+
+  <div class="result-card" id="resultCard"></div>
+  <div class="no-result" id="noResult">
+    <strong>Sin resultados</strong>
+    <p>No encontramos esa patología en el listado. Verificá la ortografía o consultá el manual completo.</p>
+  </div>
+
+</div>
+
+<footer>Vigencia: 10/05/24 · GV-F-02.01 (V11) · Uso interno</footer>
+
+<script>
+const DB = [
+  { name:"Acné", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"L70.9", desc:"ACNE, NO ESPECIFICADO" },
+  { name:"Adenoidectomía", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Amputaciones de Miembros", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar al postulante: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"T05", desc:"AMPUTACIONES TRAUMÁTICAS QUE AFECTAN MÚLTIPLES REGIONES DEL CUERPO" },
+  { name:"Anginas a repetición (con cirugía)", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"J31.2", desc:"FARINGITIS CRÓNICA" },
+  { name:"Anginas a repetición (sin cirugía)", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar al postulante que complete en DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"J31.2", desc:"FARINGITIS CRÓNICA" },
+  { name:"Angioedema", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar al postulante: HC, espirometría, RX","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"J46", desc:"ESTADO ASMÁTICO" },
+  { name:"Apendicectomía", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Arritmia – Fibrilación auricular", obs:"FA", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Holter, Ecocardio, HC, electrofisiológico","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I48", desc:"FIBRILACIÓN Y ALETEO AURICULAR" },
+  { name:"Arritmia – Taquicardia supraventricular", obs:"TPS", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Holter, Ecocardio, HC, electrofisiológico","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I47.1", desc:"TAQUICARDIA SUPRAVENTRICULAR" },
+  { name:"Arritmia – Taquicardia ventricular", obs:"TV", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Holter, Ecocardio, HC, electrofisiológico","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I47.2", desc:"TAQUICARDIA VENTRICULAR" },
+  { name:"Arterioesclerosis Cerebral / Secuela de ACV", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, Doppler vasos de cuello, angioRMN, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I67", desc:"OTRAS ENFERMEDADES CEREBROVASCULARES" },
+  { name:"Artritis gotosa (Tofos)", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, HC, RMN, laboratorio","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M11.9", desc:"ARTROPATÍA POR CRISTALES, NO ESPECIFICADA" },
+  { name:"Artritis Psoriásica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, HC, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"L40.5†", desc:"ARTROPATÍA PSORIÁSICA" },
+  { name:"Artritis Reumatoidea", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, HC, RMN, laboratorio","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M05", desc:"ARTRITIS REUMATOIDE SEROPOSITIVA" },
+  { name:"Asma alérgica leve", obs:"Leve", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"J46", desc:"ESTADO ASMÁTICO" },
+  { name:"Asma alérgica moderada/grave", obs:"Moderada y Grave", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, espirometría, RX","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"J46", desc:"ESTADO ASMÁTICO" },
+  { name:"Asma / BOR leve controlado", obs:"Controlado con medicación", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"J45", desc:"ASMA" },
+  { name:"Asma / BOR leve con internaciones", obs:"Si crisis implicaron internaciones o guardias reiteradas – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ al postulante","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"J45", desc:"ASMA" },
+  { name:"Ataxias", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, angioRMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"R27", desc:"OTRAS FALLAS DE COORDINACIÓN" },
+  { name:"Bocio nodular", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, Ecografía, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E04.2", desc:"BOCIO MULTINODULAR NO TÓXICO" },
+  { name:"Cáncer de tiroides", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Biopsia AP, TAC, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"C73.0", desc:"TUMOR MALIGNO DE LA GLÁNDULA TIROIDES" },
+  { name:"Carcinoma basocelular con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Carcinoma basocelular sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ al postulante","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"-", desc:"-" },
+  { name:"Cardiopatía isquémica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Ergometría, Eco stress, cámara gama, SPECT, CCG","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I24.9", desc:"ENFERMEDAD ISQUÉMICA AGUDA DEL CORAZÓN, NO ESPECIFICADA" },
+  { name:"Cardiopatías congénitas complejas", obs:"Con cirugía futura", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Doppler, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Q24.9", desc:"MALFORMACIÓN CONGÉNITA DEL CORAZÓN, NO ESPECIFICADA" },
+  { name:"Cataratas con cirugía (≥45 años)", obs:"Con cirugía a partir de los 45 años", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Cataratas sin cirugía (≥45 años)", obs:"Sin cirugía a partir de los 45 años – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"-", desc:"-" },
+  { name:"Cataratas (<45 años)", obs:"Menor a 45 años", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar estudios previos","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Celiaquía", obs:"Ofrecer Plan Superior o aceptar ingreso en Plan inferior (grupo ≥4 integrantes)", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"CIN I", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"CIN II", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"CIN III", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Biopsia, Anatomía Patológica","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D06", desc:"CARCINOMA IN SITU DEL CUELLO DEL ÚTERO" },
+  { name:"Cirugía Bariátrica (post) sin cirugía reparadora", obs:"Sin cirugía reparadora", color:"rojo", pasos:["Enviar al postulante al CDA","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E68", desc:"SECUELAS DE HIPERALIMENTACIÓN" },
+  { name:"Cirugía Bariátrica (post) con cirugía reparadora", obs:"Con cirugía reparadora", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar HC del cirujano","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Cirugía de ATM", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC completa + fotos RX y estudios de diagnóstico","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"K07.6", desc:"TRASTORNOS DE LA ARTICULACIÓN TEMPOROMAXILAR" },
+  { name:"Cirugía de revascularización coronaria / Angioplastía", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Ergometría, Eco stress, cámara gama, SPECT, CCG","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I21", desc:"INFARTO AGUDO DEL MIOCARDIO" },
+  { name:"Cirugía de fimosis", obs:"-", color:"rojo", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"N47X", desc:"PREPUCIO REDUNDANTE, FIMOSIS Y PARAFIMOSIS" },
+  { name:"Cirugía reparadora", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, TAC, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Colagenopatías / Esclerodermia", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M35.9", desc:"COMPROMISO SISTÉMICO DEL TEJIDO CONJUNTIVO, NO ESPECIFICADO" },
+  { name:"Colestasis del Embarazo", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Colesteatoma", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H71", desc:"COLESTEATOMA DEL OÍDO MEDIO" },
+  { name:"Colitis ulcerosa / Crohn", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: VCC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"K50", desc:"ENFERMEDAD DE CROHN / COLITIS ULCERATIVA" },
+  { name:"Coronariopatías / Infarto / Angina de pecho", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Ergometría, Eco stress, cámara gama, SPECT, CCG","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I25.5", desc:"CARDIOMIOPATÍA ISQUÉMICA" },
+  { name:"COVID sin internación", obs:"Asintomático o sintomático con solo aislamiento", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"U07.2", desc:"COVID-19, VIRUS NO IDENTIFICADO" },
+  { name:"COVID con internación", obs:"Con internación", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Epicrisis, estudios, TAC","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"U07.2", desc:"COVID-19, VIRUS NO IDENTIFICADO" },
+  { name:"Cuadros psiquiátricos", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC con tratamientos previos, TAC, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"F09", desc:"TRASTORNO MENTAL ORGÁNICO O SINTOMÁTICO, NO ESPECIFICADO" },
+  { name:"Dermatitis Atópica", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC con tratamientos y medicación","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Diabetes Mellitus tipo 1", obs:"Insulinorequiriente", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E10", desc:"DIABETES MELLITUS INSULINODEPENDIENTE" },
+  { name:"Diabetes Mellitus tipo 2", obs:"NO insulinorequiriente", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E11", desc:"DIABETES MELLITUS NO INSULINODEPENDIENTE" },
+  { name:"Discapacidad intelectual / Retraso madurativo", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, terapias actuales, dependencia","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z73.6", desc:"PROBLEMAS RELACIONADOS CON LIMITACIÓN DE ACTIVIDADES POR DISCAPACIDAD" },
+  { name:"Discapacidad motora", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, terapias actuales, dependencia","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z73.6", desc:"PROBLEMAS RELACIONADOS CON LIMITACIÓN DE ACTIVIDADES POR DISCAPACIDAD" },
+  { name:"Discapacidad múltiple", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, terapias actuales","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z73.6", desc:"PROBLEMAS RELACIONADOS CON LIMITACIÓN DE ACTIVIDADES POR DISCAPACIDAD" },
+  { name:"Discapacidad sensorial auditiva", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Audiometría, HC, terapias actuales","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z73.6", desc:"PROBLEMAS RELACIONADOS CON LIMITACIÓN DE ACTIVIDADES POR DISCAPACIDAD" },
+  { name:"Discapacidad sensorial visual", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Agudeza visual, HC, terapias actuales","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z73.6", desc:"PROBLEMAS RELACIONADOS CON LIMITACIÓN DE ACTIVIDADES POR DISCAPACIDAD" },
+  { name:"Dislipemia controlada con medicación", obs:"Controlada con medicación", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"E78", desc:"TRASTORNOS DEL METABOLISMO DE LIPOPROTEÍNAS" },
+  { name:"Dislipemia no controlada", obs:"No controlada con medicación", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Laboratorio con perfil lipídico","Enviar a Auditoría Médica con medicación actual","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"E78", desc:"TRASTORNOS DEL METABOLISMO DE LIPOPROTEÍNAS" },
+  { name:"Dislipemia familiar", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar: Laboratorio con perfil lipídico","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E78", desc:"TRASTORNOS DEL METABOLISMO DE LIPOPROTEÍNAS" },
+  { name:"Drogadependencia", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z86.4", desc:"HISTORIA PERSONAL DE ABUSO DE SUSTANCIAS PSICOACTIVAS" },
+  { name:"Embarazo ectópico (1 episodio)", obs:"1 episodio", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Embarazo ectópico (más de 1 episodio)", obs:"Más de 1 episodio", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC con antecedentes gineco/obstétricos","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"O00.9", desc:"EMBARAZO ECTÓPICO, NO ESPECIFICADO" },
+  { name:"Endometriosis / antecedentes de esterilidad", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Ecografía, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N80", desc:"ENDOMETRIOSIS" },
+  { name:"Alzheimer / Demencias", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"F03", desc:"DEMENCIA NO ESPECIFICADA" },
+  { name:"Enfermedad de Meniere / Vértigo", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Enfermedad de Parkinson", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, HC, laboratorio","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"G20", desc:"ENFERMEDAD DE PARKINSON" },
+  { name:"Esclerosis múltiple / ELA", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"G37", desc:"OTRAS ENFERMEDADES DESMIELINIZANTES DEL SISTEMA NERVIOSO CENTRAL" },
+  { name:"Epilepsia", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: RMI de encéfalo, resumen HC neurológica, tratamientos FAE, último EEG y dosaje drogas en sangre","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"G40", desc:"EPILEPSIA" },
+  { name:"EPOC", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, EFR, TAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"J42", desc:"BRONQUITIS CRÓNICA NO ESPECIFICADA" },
+  { name:"Escoliosis con cirugía reparadora", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, espinograma, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M41", desc:"ESCOLIOSIS" },
+  { name:"Estrabismo hasta 9 años", obs:"Hasta 9 años de edad – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"H50.9", desc:"ESTRABISMO, NO ESPECIFICADO" },
+  { name:"Estrabismo a partir de 10 años", obs:"A partir de 10 años", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"H50.9", desc:"ESTRABISMO, NO ESPECIFICADO" },
+  { name:"Fibroadenoma (<35 años, simple, estable)", obs:"Edad <35 años, simple, control estable", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"D24X", desc:"TUMOR BENIGNO DE LA MAMA" },
+  { name:"Fibroadenoma (>35 años o complicado)", obs:"Edad >35 años o complicado, sin controles >2 años", color:"rojo", pasos:["Solicitar DDJJ","Precargar y adjuntar HC y anatomía patológica","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"D24X", desc:"TUMOR BENIGNO DE LA MAMA" },
+  { name:"Fibromialgia", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar HC","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"M79.1", desc:"MIALGIA" },
+  { name:"Fibrosis Hepática", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Biopsia, Ecografía, RMN, Fibroscan, TAC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"K74", desc:"FIBROSIS Y CIRROSIS DEL HÍGADO" },
+  { name:"Fibrosis Quística", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, laboratorio, TAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E84", desc:"FIBROSIS QUÍSTICA" },
+  { name:"Fracturas (una, >2 años, consolidada, sin secuelas)", obs:"Una única fractura, más de 2 años, consolidada, sin secuelas", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"T02.9", desc:"FRACTURAS MÚLTIPLES, NO ESPECIFICADAS" },
+  { name:"Fracturas (no cumple observaciones)", obs:"Si no cumple las observaciones anteriores", color:"rojo", pasos:["Solicitar DDJJ","Precargar y adjuntar: RX post (foto)","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"T02.9", desc:"FRACTURAS MÚLTIPLES, NO ESPECIFICADAS" },
+  { name:"Gastritis", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"K29.6", desc:"OTRAS GASTRITIS" },
+  { name:"Genu Valgo", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: fotos RX","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"M21.0", desc:"DEFORMIDAD EN VALGO, NCOP" },
+  { name:"Ginecomastia idiopática", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC + estudios (mamografía, eco)","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"N64", desc:"OTROS TRASTORNOS DE LA MAMA" },
+  { name:"Glaucoma con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"H40", desc:"GLAUCOMA" },
+  { name:"Glaucoma sin cirugía", obs:"Sin cirugía", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"H40", desc:"GLAUCOMA" },
+  { name:"Gota / Ácido úrico elevado (<5 años de diagnóstico o GF≥4)", obs:"<5 años de edad o GF≥4 integrantes", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"M10", desc:"GOTA" },
+  { name:"Gota / Ácido úrico elevado (GF≤3 integrantes)", obs:"GF de 3 o menos integrantes", color:"rojo", pasos:["Solicitar DDJJ","Precargar y adjuntar: HC y laboratorio","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Guillain-Barré", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC + estudios","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"G61.0", desc:"SÍNDROME DE GUILLAIN-BARRÉ" },
+  { name:"Hallux Valgus", obs:"Depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ al postulante","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"M20.1", desc:"HALLUX VALGUS" },
+  { name:"Hemofilia", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio (carga viral, alfafetoproteínas), HC, Fibroscan","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D68", desc:"OTROS DEFECTOS DE LA COAGULACIÓN" },
+  { name:"Hemorroides con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"I84", desc:"HEMORROIDES" },
+  { name:"Hemorroides sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"I84", desc:"HEMORROIDES" },
+  { name:"Hepatitis Autoinmune", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, Laboratorio, Biopsia Hepática","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"K75.4", desc:"HEPATITIS AUTOINMUNE" },
+  { name:"Hepatitis B", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio (carga viral, alfafetoproteínas), HC, Fibroscan","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"B18", desc:"HEPATITIS VIRAL CRÓNICA" },
+  { name:"Hepatitis C", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"B18", desc:"HEPATITIS VIRAL CRÓNICA" },
+  { name:"Hernia umbilical con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Hernia umbilical sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"-", desc:"-" },
+  { name:"Hernias cervicales/lumbares con cirugía", obs:"Tratamiento quirúrgico", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, HC, EMG","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M51", desc:"OTROS TRASTORNOS DE LOS DISCOS INTERVERTEBRALES" },
+  { name:"Hernias inguinales bilaterales con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Hernias inguinales bilaterales sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"-", desc:"-" },
+  { name:"Hernias inguinales unilaterales con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Hernias inguinales unilaterales sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"-", desc:"-" },
+  { name:"Hiperhidrosis primaria", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC por Dermatología (severidad y tratamientos)","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"R61.9", desc:"HIPERHIDROSIS, NO ESPECIFICADA" },
+  { name:"Hiperhidrosis secundaria", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar: HC por Dermatología (severidad y tratamientos)","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"R61.9", desc:"HIPERHIDROSIS, NO ESPECIFICADA" },
+  { name:"Hiperplasia prostática benigna", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC con PSA, Ecografía vesico-prostática, Uroflujometría","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"N40", desc:"HIPERPLASIA DE LA PRÓSTATA" },
+  { name:"Hipertensión arterial leve/moderada controlada", obs:"Leve o moderada, controlada (hasta 3 drogas), estable, sin complicaciones", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"I10", desc:"HIPERTENSIÓN ESENCIAL (PRIMARIA)" },
+  { name:"Hipertensión arterial no controlada o con complicaciones", obs:"No cumple observaciones anteriores o tuvo internaciones/guardias", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC, Laboratorio, Ecocardiograma","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"I10", desc:"HIPERTENSIÓN ESENCIAL (PRIMARIA)" },
+  { name:"Hipertensión pulmonar", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, Doppler, angioTAC, Centellograma, CCG, Cateterismo","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I27.0", desc:"HIPERTENSIÓN PULMONAR PRIMARIA" },
+  { name:"Hipertiroidismo", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, Ecografía, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E05", desc:"TIROTOXICOSIS [HIPERTIROIDISMO]" },
+  { name:"Hipoacusia adultos", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Audiometría, RMN, TAC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H90.1", desc:"HIPOACUSIA CONDUCTIVA UNILATERAL" },
+  { name:"Hipoacusia niños", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Audiometría, RMN, TAC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H90.0", desc:"HIPOACUSIA CONDUCTIVA BILATERAL" },
+  { name:"Hipospadia", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC con tratamientos realizados","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Q54", desc:"HIPOSPADIAS" },
+  { name:"Hipotiroidismo (ecografía normal)", obs:"Ecografía de tiroides normal, sin antecedentes de nódulos o biopsias", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"E03.9", desc:"HIPOTIROIDISMO, NO ESPECIFICADO" },
+  { name:"Hipotiroidismo (ecografía anormal o con nódulos)", obs:"Ecografía anormal o con antecedentes de nódulos/biopsias", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Ecografía, Biopsia","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"E03.9", desc:"HIPOTIROIDISMO, NO ESPECIFICADO" },
+  { name:"Histerectomía (cirugía >10 años)", obs:"Cirugía hace más de 10 años", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"N85.9", desc:"TRASTORNO NO INFLAMATORIO DEL ÚTERO, NO ESPECIFICADO" },
+  { name:"Histerectomía (cirugía <10 años)", obs:"Cirugía hace menos de 10 años – solicitar Anatomía Patológica", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Anatomía Patológica","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"N85.9", desc:"TRASTORNO NO INFLAMATORIO DEL ÚTERO, NO ESPECIFICADO" },
+  { name:"HIV / SIDA", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"B24", desc:"ENFERMEDAD POR VIRUS DE INMUNODEFICIENCIA HUMANA [VIH]" },
+  { name:"Insuficiencia Renal Crónica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC, ecografía","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N18", desc:"INSUFICIENCIA RENAL CRÓNICA" },
+  { name:"LCA (Ligamento Cruzado Anterior)", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Informe de RMN, HC, fotos de RX","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"S83.5", desc:"ESGUINCES Y TORCEDURAS DEL LIGAMENTO CRUZADO DE LA RODILLA" },
+  { name:"Linfomas", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Biopsias, HC, Laboratorios, TAC, RMN, PET","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"C84.5", desc:"OTROS LINFOMAS DE CÉLULAS NO ESPECIFICADOS" },
+  { name:"Liquen plano", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"L43", desc:"LIQUEN PLANO" },
+  { name:"Litiasis Renal", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, Ecografía, RX, TAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N20", desc:"CÁLCULO DEL RIÑÓN Y DEL URÉTER" },
+  { name:"Litiasis Vesicular con cirugía", obs:"Con cirugía (colecistectomía)", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"K80", desc:"COLELITIASIS" },
+  { name:"Litiasis Vesicular sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"K80", desc:"COLELITIASIS" },
+  { name:"Lupus Eritematoso Sistémico", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, laboratorio","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M32", desc:"LUPUS ERITEMATOSO SISTÉMICO" },
+  { name:"Maculopatía / Retinopatía", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC oftalmológica, OCT, angiografía","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H35.3", desc:"DEGENERACIÓN DE LA MÁCULA Y DEL POLO POSTERIOR DEL OJO" },
+  { name:"Melanoma", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, TAC, RMN, AP, PET, Centellograma","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"C43", desc:"MELANOMA MALIGNO DE LA PIEL" },
+  { name:"Miastenia Gravis", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, Laboratorio","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"G70", desc:"MIASTENIA GRAVIS Y OTROS TRASTORNOS NEUROMUSCULARES" },
+  { name:"Migraña episódica", obs:"Sin observaciones médicas", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"G43.9", desc:"MIGRAÑA, NO ESPECIFICADA" },
+  { name:"Migraña crónica", obs:"Pacientes con al menos 2 tratamientos, mayor riesgo anticuerpos monoclonales", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: resumen HC de migraña, neuroimagen, tratamientos realizados","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"G43.9", desc:"MIGRAÑA, NO ESPECIFICADA" },
+  { name:"Miocardiopatía Dilatada", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Doppler, RMN, CCG, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I50", desc:"INSUFICIENCIA CARDÍACA" },
+  { name:"Miomatosis uterina con cirugía", obs:"Con cirugía cualquier edad", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"D25", desc:"LEIOMIOMA DEL ÚTERO" },
+  { name:"Miomatosis uterina sin cirugía (<45 años)", obs:"Sin cirugía, menor a 45 años", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D25", desc:"LEIOMIOMA DEL ÚTERO" },
+  { name:"Miomatosis uterina sin cirugía (>45 años)", obs:"Sin cirugía, mayor a 45 años – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"D25", desc:"LEIOMIOMA DEL ÚTERO" },
+  { name:"Miopía magna / Maculopatía miópica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Refractometría","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H54.3", desc:"DISMINUCIÓN INDETERMINADA DE LA AGUDEZA VISUAL EN AMBOS OJOS" },
+  { name:"Necrosis aséptica cabeza de fémur", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, RMN, TAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M87.0", desc:"NECROSIS ASÉPTICA IDIOPÁTICA ÓSEA" },
+  { name:"Obesidad IMC 32-34,99", obs:"IMC entre 32 y 34,99", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"E66", desc:"OBESIDAD" },
+  { name:"Obesidad IMC >35", obs:"IMC mayor a 35", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E66", desc:"OBESIDAD" },
+  { name:"Patología oncológica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, TAC, RMN, AP, PET, Centellograma","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Define AM según tipo de patología", desc:"-" },
+  { name:"Orquiectomía (>10 años de cirugía)", obs:"Mayor a 10 años de cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"D29.2", desc:"TUMOR BENIGNO DE LOS TESTÍCULOS" },
+  { name:"Osteoartrosis con artroplastia futura", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M16/M17", desc:"COXARTROSIS/GONARTROSIS" },
+  { name:"Osteoporosis sin medicación", obs:"Sin medicación", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"M81.8", desc:"OTRAS OSTEOPOROSIS, SIN FRACTURA PATOLÓGICA" },
+  { name:"Osteoporosis con medicación", obs:"Con medicación", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Densitometría ósea, HC con esquema de tratamiento","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"M81.8", desc:"OTRAS OSTEOPOROSIS, SIN FRACTURA PATOLÓGICA" },
+  { name:"Patología del hombro (sin cirugía)", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RX, RMN, TAC, ECO","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M75.9", desc:"LESIONES DEL HOMBRO, NO ESPECIFICADA" },
+  { name:"Patología del hombro operada", obs:"Con cirugía previa", color:"rojo", pasos:["Solicitar HC del traumatólogo con fecha de cirugía","Solicitar DDJJ","Precargar y adjuntar RX post","Dictamina AM"], vol:"-", obl:"-", cod:"M75.9", desc:"LESIÓN DEL HOMBRO, NO ESPECIFICADA" },
+  { name:"Patología meniscal bilateral (con cirugía)", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"M23.3", desc:"OTROS TRASTORNOS DE LOS MENISCOS" },
+  { name:"Patología meniscal bilateral (sin cirugía)", obs:"Sin cirugía", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Informe de RMN, HC, fotos de RX","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M23.3", desc:"OTROS TRASTORNOS DE LOS MENISCOS" },
+  { name:"Patología meniscal unilateral (con cirugía)", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"M23.3", desc:"OTROS TRASTORNOS DE LOS MENISCOS" },
+  { name:"Patología meniscal unilateral (sin cirugía)", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"M23.3", desc:"OTROS TRASTORNOS DE LOS MENISCOS" },
+  { name:"Patologías mamarias BIRADS 1 y 2", obs:"BIRADS 1 y 2", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"-", desc:"-" },
+  { name:"Patologías mamarias BIRADS 3", obs:"BIRADS 3", color:"rojo", pasos:["Enviar al postulante al CDA","Precargar y adjuntar: HC ginecológica, mamografía, ecografía mamaria, biopsia (excluyente)","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N64.9", desc:"TRASTORNO DE LA MAMA, NO ESPECIFICADO" },
+  { name:"Patologías mamarias BIRADS ≥4", obs:"BIRADS ≥4", color:"rojo", pasos:["Enviar al postulante al CDA","Precargar y adjuntar: HC ginecológica, mamografía, ecografía mamaria, biopsia (excluyente)","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N64.9", desc:"TRASTORNO DE LA MAMA, NO ESPECIFICADO" },
+  { name:"Patologías vasculares arteriales", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Doppler, arteriografía, angioresonancia, angioTAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I77", desc:"OTROS TRASTORNOS ARTERIALES O ARTERIOLARES" },
+  { name:"Perforación timpánica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Audiometría, RMN, TAC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H72", desc:"PERFORACIÓN DE LA MEMBRANA TIMPÁNICA" },
+  { name:"Pie Bot", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC, fotos de RX","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"M21.5", desc:"PIE EQUINOVARO O ZAMBO ADQUIRIDOS" },
+  { name:"Pólipos colónicos (>45 años, <5 años evolución)", obs:"Mayor a 45 años, menos de 5 años de evolución", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Anatomía patológica","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"D12.6", desc:"TUMOR BENIGNO DEL COLON, PARTE NO ESPECIFICADA" },
+  { name:"Pólipos colónicos (<45 años)", obs:"Menor a 45 años", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, VCC, Anatomía patológica","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D12.6", desc:"TUMOR BENIGNO DEL COLON, PARTE NO ESPECIFICADA" },
+  { name:"Poliposis familiar", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: VCC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D37.4", desc:"TUMOR DE COMPORTAMIENTO INCIERTO DEL COLON" },
+  { name:"Poliquistosis ovárica", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Ecografía, HC, AP","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"E28.2", desc:"SÍNDROME DE OVARIO POLIQUÍSTICO" },
+  { name:"Poliquistosis Renal", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar: HC, laboratorio, ecografía renal","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Q61.3", desc:"RIÑÓN POLIQUÍSTICO, TIPO NO ESPECIFICADO" },
+  { name:"Prótesis Mamaria", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Firmar Nota de Antecedentes Prótesis mamaria","Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"Z44.3", desc:"PRUEBA Y AJUSTE DE PRÓTESIS MAMARIA" },
+  { name:"Psoriasis leve (2% SC, codos, rodillas)", obs:"2% S.C., codos, rodillas", color:"verde", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC con tamaño y localización","Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"L40", desc:"PSORIASIS" },
+  { name:"Psoriasis moderada a severa (cuero cabelludo)", obs:"En cuero cabelludo, moderada a severa", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC con tamaño y localización","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"L40", desc:"PSORIASIS" },
+  { name:"Púrpura Trombocitopénica Idiopática", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar estudios, HC","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D69", desc:"PÚRPURA Y OTRAS AFECCIONES HEMORRÁGICAS" },
+  { name:"Queratitis", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC oftalmológica, campo visual, cultivo","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H16", desc:"QUERATITIS" },
+  { name:"Queratocono", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, paquimetría, topografía corneal, refractometría","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H18.6", desc:"QUERATOCONO" },
+  { name:"Quiste Hepático", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC, Ecografía, estudios de diagnóstico","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"Q44.6", desc:"ENFERMEDAD QUÍSTICA DEL HÍGADO" },
+  { name:"Quiste tirogloso con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"Q89.2", desc:"QUISTE EN EL CONDUCTO TIROGLOSO" },
+  { name:"Quiste tirogloso sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ al postulante","Solicitar HC + estudios","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ + HC + estudios · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"Q89.2", desc:"QUISTE EN EL CONDUCTO TIROGLOSO" },
+  { name:"Reflujo vesico ureteral grado I-II", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"N13", desc:"UROPATÍA OBSTRUCTIVA Y POR REFLUJO" },
+  { name:"Reflujo vesico ureteral grado III-IV", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar HC + estudios","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"N13", desc:"UROPATÍA OBSTRUCTIVA Y POR REFLUJO" },
+  { name:"Síndrome de Apnea Obstructiva del Sueño", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: TAC, RMN, EFR, Polisomnografía","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"G47.3", desc:"APNEA DEL SUEÑO" },
+  { name:"Síndrome de Poland", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar: HC grado de afectación muscular y compromiso cardíaco","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Q89", desc:"OTRAS MALFORMACIONES CONGÉNITAS" },
+  { name:"Sinusopatía con antecedentes de apneas", obs:"Con antecedentes de apneas", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar DDJJ","Precargar y adjuntar: polisomnografía + HC","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"J01", desc:"SINUSITIS AGUDA" },
+  { name:"Sinusopatía sin antecedentes", obs:"Sin antecedentes – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"J01", desc:"SINUSITIS AGUDA" },
+  { name:"Sjogren primario", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M35.0", desc:"SÍNDROME SECO [SJÖGREN]" },
+  { name:"Sjogren secundario", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"M35.0", desc:"SÍNDROME SECO [SJÖGREN]" },
+  { name:"Síndrome de Túnel Carpiano con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"G56.0", desc:"SÍNDROME DEL TÚNEL CARPIANO" },
+  { name:"Síndrome de Túnel Carpiano sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ al postulante","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"G56.0", desc:"SÍNDROME DEL TÚNEL CARPIANO" },
+  { name:"Soplo cardíaco", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: HC y estudios cardiológicos","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"R01.1", desc:"SOPLO CARDÍACO NO ESPECIFICADO" },
+  { name:"Talasemia Minor (Anemia del mediterráneo)", obs:"-", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"D56.9", desc:"TALASEMIA, NO ESPECIFICADA" },
+  { name:"Tiroidectomía (cirugía >10 años)", obs:"Cirugía hace más de 10 años", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"E07.8", desc:"OTROS TRASTORNOS DE LA GLÁNDULA TIROIDES" },
+  { name:"Tiroidectomía (cirugía <10 años)", obs:"Cirugía hace menos de 10 años", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Biopsia, Anatomía patológica","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"E07.8", desc:"OTROS TRASTORNOS DE LA GLÁNDULA TIROIDES" },
+  { name:"Transplantado", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC con evolución","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Define AM según patología previa", desc:"-" },
+  { name:"Trastornos de alimentación", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: IMC, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"Z72.4", desc:"PROBLEMAS RELACIONADOS CON DIETA Y HÁBITOS ALIMENTARIOS" },
+  { name:"Trastorno de crecimiento / Pubertad precoz", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: HC, laboratorio, RMN","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"R62.0", desc:"RETARDO EN DESARROLLO" },
+  { name:"Trombofilias", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Laboratorio, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"D68", desc:"OTROS DEFECTOS DE LA COAGULACIÓN" },
+  { name:"Tumor de ovario benigno", obs:"-", color:"rojo", pasos:["Solicitar DDJJ al postulante","Precargar y adjuntar: Estudios + Anatomía Patológica","Enviar a Auditoría Médica","Dictamina AM el tipo de ingreso"], vol:"-", obl:"-", cod:"D39.1", desc:"TUMOR DE COMPORTAMIENTO INCIERTO DEL OVARIO" },
+  { name:"Tumores cerebrales", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: RMN, HC, TAC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"C71", desc:"TUMOR MALIGNO DEL ENCÉFALO" },
+  { name:"Valvulopatías que requieran cirugía", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Solicitar: Doppler, CCG, TAC, RMN, HC","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"I08", desc:"ENFERMEDADES VALVULARES MÚLTIPLES" },
+  { name:"Várices con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"I83", desc:"VENAS VARICOSAS DE LOS MIEMBROS INFERIORES" },
+  { name:"Várices sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"I83", desc:"VENAS VARICOSAS DE LOS MIEMBROS INFERIORES" },
+  { name:"Varicocele con cirugía", obs:"Con cirugía", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"I86.1", desc:"VÁRICES ESCROTALES" },
+  { name:"Varicocele sin cirugía", obs:"Sin cirugía – depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Solicitar HC","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ + HC · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"I86.1", desc:"VÁRICES ESCROTALES" },
+  { name:"Vicios de refracción leves (<±5,9 dioptrías)", obs:"Miopía, astigmatismo, hipermétrope hasta ±5,9 dioptrías", color:"verde", pasos:["Precargar","Enviar a Administración de Ventas"], vol:"-", obl:"-", cod:"H53", desc:"ALTERACIONES DE LA VISIÓN" },
+  { name:"Miopía mayor a ±6 dioptrías", obs:"-", color:"rojo", pasos:["Enviar al postulante al CDA","Precargar","Enviar a Auditoría Médica"], vol:"-", obl:"-", cod:"H53", desc:"ALTERACIONES DE LA VISIÓN" },
+  { name:"Vitiligo", obs:"Depende del segmento", color:"amarillo", pasos:["Solicitar DDJJ","Precargar","Enviar a Administración de Ventas"], vol:"Solicitar DDJJ · Precargar · Adm. Ventas", obl:"Precargar · Adm. Ventas", cod:"L80", desc:"VITILIGO" },
+];
+
+const colorLabels = {
+  verde: "Simple · Ingreso directo",
+  amarillo: "Media · Ingreso directo (a prueba 6 meses)",
+  rojo: "Alta complejidad · Ingreso por CDA"
+};
+
+const colorEmoji = { verde:"🟢", amarillo:"🟡", rojo:"🔴" };
+const colorVar = { verde:"var(--verde)", amarillo:"var(--amarillo)", rojo:"var(--rojo)" };
+
+const input = document.getElementById('searchInput');
+const suggestions = document.getElementById('suggestions');
+const resultCard = document.getElementById('resultCard');
+const noResult = document.getElementById('noResult');
+
+function normalize(str) {
+  return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function search(query) {
+  if (!query.trim()) {
+    suggestions.classList.remove('visible');
+    return;
+  }
+  const q = normalize(query);
+  const matches = DB.filter(p => normalize(p.name).includes(q)).slice(0, 8);
+  if (matches.length === 0) {
+    suggestions.classList.remove('visible');
+    return;
+  }
+  suggestions.innerHTML = matches.map(p => `
+    <div class="suggestion-item" onclick="showResult('${p.name.replace(/'/g,"\\'")}')">
+      <div class="sug-dot" style="background:${colorVar[p.color]}"></div>
+      <span>${p.name}</span>
+    </div>
+  `).join('');
+  suggestions.classList.add('visible');
+}
+
+function showResult(name) {
+  const p = DB.find(x => x.name === name);
+  suggestions.classList.remove('visible');
+  input.value = name;
+
+  if (!p) {
+    resultCard.classList.remove('visible');
+    noResult.classList.add('visible');
+    return;
+  }
+
+  noResult.classList.remove('visible');
+
+  const hasSegmento = p.vol !== "-" || p.obl !== "-";
+
+  resultCard.innerHTML = `
+    <div class="result-header">
+      <div style="flex:1">
+        <div class="result-title">${p.name}</div>
+        ${p.obs && p.obs !== "-" ? `<div class="result-obs">${p.obs}</div>` : ''}
+      </div>
+      <div class="badge ${p.color}">${colorEmoji[p.color]} ${colorLabels[p.color]}</div>
+    </div>
+    <div class="result-body">
+      <div class="section-label">Pasos a seguir</div>
+      <div class="steps">
+        ${p.pasos.map((s,i)=>`<div class="step"><div class="step-num">${i+1}</div><span>${s}</span></div>`).join('')}
+      </div>
+
+      ${hasSegmento ? `
+        <hr class="divider">
+        <div class="section-label">Por segmento</div>
+        <div class="seg-row">
+          ${p.vol !== "-" ? `<span class="seg-pill vol">📋 Voluntario: ${p.vol}</span>` : ''}
+          ${p.obl !== "-" ? `<span class="seg-pill ob">📋 Obligatorio: ${p.obl}</span>` : ''}
+        </div>
+      ` : ''}
+
+      ${p.cod && p.cod !== "-" ? `
+        <hr class="divider">
+        <div class="section-label">Diagnóstico CIE-10</div>
+        <div class="diag-box">
+          <span class="diag-code">${p.cod}</span>${p.desc}
+        </div>
+      ` : ''}
+
+      ${p.color === "verde" ? `
+        <hr class="divider">
+        <div class="tip-box">✅ Ingreso directo: no requiere CDA. Precargar y enviar a Administración de Ventas.</div>
+      ` : p.color === "rojo" ? `
+        <hr class="divider">
+        <div class="tip-box" style="background:#fff5f5;border-color:#fecaca;color:var(--rojo)">⚠️ Requiere CDA o dictamen de Auditoría Médica. Seguir todos los pasos indicados.</div>
+      ` : `
+        <hr class="divider">
+        <div class="tip-box" style="background:#fefce8;border-color:#fde68a;color:var(--amarillo)">📋 Ingreso directo con período a prueba de 6 meses. Verificar segmento y completar DDJJ si corresponde.</div>
+      `}
+    </div>
+  `;
+  resultCard.classList.add('visible');
+  resultCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+input.addEventListener('input', e => search(e.target.value));
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const q = normalize(input.value.trim());
+    const match = DB.find(p => normalize(p.name).includes(q));
+    if (match) showResult(match.name);
+    else {
+      suggestions.classList.remove('visible');
+      resultCard.classList.remove('visible');
+      noResult.classList.add('visible');
+    }
+  }
+  if (e.key === 'Escape') suggestions.classList.remove('visible');
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) suggestions.classList.remove('visible');
+});
+</script>
+</body>
+</html>

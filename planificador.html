@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificador Avalian</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F2ED; --surface: #FFFFFF; --surface2: #F9F8F5;
+    --border: #E2DED6; --text: #1A1816; --muted: #8A8480;
+    --accent: #2D5A3D; --accent-light: #EAF2EC;
+    --accent2: #C4793A; --accent2-light: #FDF3EA;
+    --red: #C23B3B; --red-light: #FDEAEA;
+    --yellow: #B8860B; --yellow-light: #FEF9E7;
+    --blue: #2563EB; --blue-light: #EFF6FF;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; }
+
+  /* ── LOGIN ── */
+  #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 3rem 2.5rem; width: 100%; max-width: 400px; text-align: center; }
+  .login-logo { width: 52px; height: 52px; background: var(--accent); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 22px; color: white; }
+  .login-card h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .login-card p { color: var(--muted); font-size: 14px; margin-bottom: 2rem; }
+  .input-group { margin-bottom: 1rem; text-align: left; }
+  .input-group label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .input-group input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 15px; background: var(--surface2); color: var(--text); outline: none; transition: border-color 0.2s; }
+  .input-group input:focus { border-color: var(--accent); }
+  .btn-primary { width: 100%; padding: 13px; background: var(--accent); color: white; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; margin-top: 0.5rem; }
+  .btn-primary:hover { opacity: 0.88; }
+  .login-error { color: var(--red); font-size: 13px; margin-top: 10px; display: none; }
+
+  /* ── TOPBAR ── */
+  #app { display: none; }
+  #admin-panel { display: none; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .topbar-logo { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; font-weight: 700; }
+  .topbar-name { font-weight: 600; font-size: 15px; }
+  .topbar-sub { font-size: 12px; color: var(--muted); }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .month-select { padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; background: var(--surface2); color: var(--text); outline: none; cursor: pointer; }
+  .btn-logout { padding: 7px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; background: transparent; color: var(--muted); cursor: pointer; }
+  .btn-logout:hover { background: var(--surface2); }
+  .btn-admin { padding: 7px 13px; border: 1.5px solid var(--accent); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 500; background: var(--accent-light); color: var(--accent); cursor: pointer; transition: all 0.15s; }
+  .btn-admin:hover { background: var(--accent); color: white; }
+  .admin-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--accent); color: white; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+
+  /* ── CONTENIDO ASESOR ── */
+  .main-content { padding: 1.5rem; max-width: 1050px; margin: 0 auto; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .stat-label { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .stat-value { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; line-height: 1; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .semaforo-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .semaforo-badge { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .s-green { background: var(--accent-light); color: var(--accent); }
+  .s-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .s-red { background: var(--red-light); color: var(--red); }
+  .s-gray { background: var(--surface2); color: var(--muted); }
+  .progress-wrap { flex: 1; }
+  .progress-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .progress-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.5s ease; }
+  .semaforo-info { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 1rem; }
+  .plan-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .plan-row:last-child { border-bottom: none; }
+  .plan-key { font-size: 13px; color: var(--muted); }
+  .plan-val { font-size: 15px; font-weight: 500; font-family: 'DM Mono', monospace; }
+  .plan-input { width: 80px; padding: 5px 8px; text-align: right; border: 1.5px solid var(--border); border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 15px; background: var(--accent-light); color: var(--accent); outline: none; }
+  .plan-input:focus { border-color: var(--accent); }
+  .tasas-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .tasas-row:last-child { border-bottom: none; }
+  .tasas-key { font-size: 13px; color: var(--muted); }
+  .tasas-input { width: 70px; padding: 5px 8px; text-align: right; border: 1.5px solid var(--border); border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 14px; background: var(--yellow-light); color: var(--yellow); outline: none; }
+  .tasas-input:focus { border-color: var(--yellow); }
+  .semana-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .semana-row:last-child { border-bottom: none; }
+  .semana-label { font-size: 13px; font-weight: 500; min-width: 80px; }
+  .semana-bar-wrap { flex: 1; }
+  .semana-bar-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .semana-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+  .semana-vals { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--muted); min-width: 90px; text-align: right; }
+  .semana-status { font-size: 12px; min-width: 55px; text-align: right; }
+
+  /* ── TABLA DIARIA ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .col-group-header th { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 6px 4px; text-align: center; border-bottom: none; }
+  .cg-cotiz { background: var(--accent2-light); color: var(--accent2); border-radius: 4px 4px 0 0; }
+  .cg-capitas { background: var(--blue-light); color: var(--blue); border-radius: 4px 4px 0 0; }
+  .cg-cerradas { background: var(--accent-light); color: var(--accent); border-radius: 4px 4px 0 0; }
+  .cg-empty { background: transparent; }
+  thead .subheader th { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; padding: 5px 5px 8px; border-bottom: 1.5px solid var(--border); }
+  thead .subheader th:first-child, thead .subheader th:nth-child(2) { text-align: left; }
+  .sep-left { border-left: 2px solid var(--border) !important; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  td { padding: 6px 5px; text-align: center; vertical-align: middle; }
+  td:first-child { text-align: left; font-family: 'DM Mono', monospace; color: var(--muted); font-size: 12px; }
+  td.fecha-col { font-size: 12px; color: var(--muted); min-width: 72px; }
+  td input[type="number"] { width: 46px; padding: 4px 5px; text-align: center; border: 1px solid var(--border); border-radius: 5px; font-family: 'DM Mono', monospace; font-size: 13px; background: var(--surface2); color: var(--text); outline: none; }
+  td input[type="number"]:focus { border-color: var(--accent); background: var(--accent-light); }
+  td input[type="number"].has-data-cotiz { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); }
+  td input[type="number"].has-data-cerradas { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .td-calc { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--blue); font-size: 12px; }
+  .td-acum { font-family: 'DM Mono', monospace; font-weight: 600; color: var(--accent); }
+  tfoot td { padding: 9px 5px; font-weight: 600; border-top: 2px solid var(--border); font-family: 'DM Mono', monospace; text-align: center; font-size: 13px; }
+  tfoot td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; }
+  .legend-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1rem; font-size: 12px; color: var(--muted); align-items: center; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+  .save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 1.5rem; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+  .save-msg { font-size: 13px; color: var(--muted); }
+  .save-msg.saved { color: var(--accent); }
+  .btn-save { padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-export { padding: 10px 18px; background: transparent; color: var(--accent); border: 1.5px solid var(--accent); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .btn-export:hover { background: var(--accent-light); }
+  .pb-safe { height: 72px; }
+
+  /* ── IMPORT ADMIN ── */
+  .import-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--surface2); margin-bottom: 1rem; }
+  .import-zone:hover, .import-zone.dragover { border-color: var(--accent); background: var(--accent-light); }
+  .import-zone-icon { font-size: 28px; margin-bottom: 8px; }
+  .import-zone-text { font-size: 14px; color: var(--muted); }
+  .import-zone-text strong { color: var(--accent); }
+  .import-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+  .import-item { display: flex; align-items: center; justify-content: space-between; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; }
+  .import-item.ok { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+  .import-item.error { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .import-item-name { font-weight: 500; }
+  .import-item-info { font-size: 12px; opacity: 0.8; }
+  .btn-import-confirm { width: 100%; padding: 11px; background: var(--accent); color: white; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 1rem; }
+  .btn-import-confirm:hover { opacity: 0.85; }
+  .btn-import-confirm:disabled { opacity: 0.4; cursor: not-allowed; }
+  .import-result { border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 500; margin-top: 10px; display: none; }
+  .import-result.success { background: var(--accent-light); color: var(--accent); }
+  .import-result.error { background: var(--red-light); color: var(--red); }
+
+  /* ── PANEL ADMIN / RESUMEN ── */
+  .admin-main { padding: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .team-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .admin-table thead th { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1.5px solid var(--border); }
+  .admin-table thead th.num { text-align: right; }
+  .admin-table tbody tr { border-bottom: 1px solid var(--border); }
+  .admin-table tbody tr:last-child { border-bottom: none; }
+  .admin-table tbody tr:hover { background: var(--surface2); }
+  .admin-table td { padding: 10px 10px; vertical-align: middle; }
+  .admin-table td.num { text-align: right; font-family: 'DM Mono', monospace; }
+  .admin-table tfoot td { padding: 10px; font-weight: 600; border-top: 2px solid var(--border); font-family: 'DM Mono', monospace; }
+  .admin-table tfoot td.lbl { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px; }
+  .asesor-info { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .asesor-name { font-weight: 500; font-size: 14px; }
+  .asesor-code { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .b-green { background: var(--accent-light); color: var(--accent); }
+  .b-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .b-red { background: var(--red-light); color: var(--red); }
+  .b-gray { background: var(--surface2); color: var(--muted); }
+  .bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; min-width: 60px; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-pct { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); min-width: 36px; text-align: right; }
+  .update-note { font-size: 12px; color: var(--muted); }
+  .refresh-btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; background: transparent; color: var(--muted); cursor: pointer; }
+  .refresh-btn:hover { background: var(--surface2); }
+  .empty-note { text-align: center; padding: 2rem; color: var(--muted); font-size: 14px; }
+
+  /* ── MODALES ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; align-items: center; justify-content: center; padding: 1.5rem; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; width: 100%; max-width: 430px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+  .modal-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; }
+  .modal-field { margin-bottom: 1rem; }
+  .modal-field label { display: block; font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .modal-field input, .modal-field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; background: var(--surface2); color: var(--text); outline: none; transition: border-color 0.2s; }
+  .modal-field input:focus, .modal-field select:focus { border-color: var(--accent); }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1.5rem; }
+  .btn-modal-cancel { padding: 9px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; background: transparent; color: var(--muted); cursor: pointer; }
+  .btn-modal-cancel:hover { background: var(--surface2); }
+  .btn-modal-confirm { padding: 9px 20px; background: var(--accent); color: white; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .btn-modal-confirm:hover { opacity: 0.85; }
+  .modal-msg { border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 500; margin-top: 1rem; display: none; }
+  .modal-msg.success { background: var(--accent-light); color: var(--accent); }
+  .modal-msg.error { background: var(--red-light); color: var(--red); }
+
+  @media (max-width: 640px) {
+    .stats-row, .team-stats { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .topbar-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ LOGIN ════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">A</div>
+    <h1>Planificador Avalian</h1>
+    <p>Ingresá tu código para continuar</p>
+    <div class="input-group">
+      <label>Código de acceso</label>
+      <input type="text" id="login-code" placeholder="Ej: AS01" autocomplete="off" />
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Ingresar</button>
+    <p class="login-error" id="login-error">Código incorrecto. Verificá con tu supervisor.</p>
+  </div>
+</div>
+
+<!-- ════════════════════ APP ASESOR ════════════════════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">A</div>
+      <div>
+        <div class="topbar-name" id="topbar-name">—</div>
+        <div class="topbar-sub">Planificador de objetivos</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <select class="month-select" id="month-select" onchange="onMonthChange()">
+        <option value="ENERO 2026">Enero 2026</option>
+        <option value="FEBRERO 2026">Febrero 2026</option>
+        <option value="MARZO 2026" selected>Marzo 2026</option>
+        <option value="ABRIL 2026">Abril 2026</option>
+        <option value="MAYO 2026">Mayo 2026</option>
+        <option value="JUNIO 2026">Junio 2026</option>
+        <option value="JULIO 2026">Julio 2026</option>
+        <option value="AGOSTO 2026">Agosto 2026</option>
+        <option value="SEPTIEMBRE 2026">Septiembre 2026</option>
+        <option value="OCTUBRE 2026">Octubre 2026</option>
+        <option value="NOVIEMBRE 2026">Noviembre 2026</option>
+        <option value="DICIEMBRE 2026">Diciembre 2026</option>
+      </select>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label">Capitas cerradas</div><div class="stat-value" id="st-logradas">0</div><div class="stat-sub">de <span id="st-objetivo">—</span> objetivo</div></div>
+      <div class="stat-card"><div class="stat-label">% Avance</div><div class="stat-value" id="st-pct">0%</div><div class="stat-sub" id="st-dias-trab">0 días trabajados</div></div>
+      <div class="stat-card"><div class="stat-label">Proyección fin de mes</div><div class="stat-value" id="st-proyeccion">—</div><div class="stat-sub">al ritmo actual</div></div>
+      <div class="stat-card"><div class="stat-label">Meta diaria</div><div class="stat-value" id="st-meta-diaria">—</div><div class="stat-sub">capitas cerradas / día</div></div>
+    </div>
+
+    <div class="semaforo-bar">
+      <span class="semaforo-badge s-gray" id="sem-badge">— Sin datos</span>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Avance mensual (capitas cerradas)</span><span id="prog-label">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="semaforo-info" id="sem-info">—</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Planificación del objetivo</div>
+        <div class="plan-row"><span class="plan-key">Objetivo mensual (capitas)</span><input class="plan-input" type="number" id="cfg-objetivo" value="21" min="1" onchange="recalc()" /></div>
+        <div class="plan-row"><span class="plan-key">Días hábiles del mes</span><span class="plan-val" id="cfg-dias-label">22</span></div>
+        <div class="plan-row"><span class="plan-key">Meta diaria (capitas)</span><span class="plan-val" id="cfg-meta">—</span></div>
+        <div class="plan-row"><span class="plan-key">Cotiz. diarias necesarias</span><span class="plan-val" id="cfg-cotiz-d">—</span></div>
+        <div class="plan-row"><span class="plan-key">Cotiz. semanales necesarias</span><span class="plan-val" id="cfg-cotiz-s">—</span></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:1.25rem">
+          <div class="card-title">Tasas de conversión (referencia)</div>
+          <div class="tasas-row"><span class="tasas-key">Tasa individual (% cotiz. → venta)</span><input class="tasas-input" type="number" id="cfg-tasa-ind" value="40" min="1" max="100" step="1" onchange="recalc()" /></div>
+          <div class="tasas-row"><span class="tasas-key">Tasa familiar (% cotiz. → grupo)</span><input class="tasas-input" type="number" id="cfg-tasa-fam" value="30" min="1" max="100" step="1" onchange="recalc()" /></div>
+          <div class="tasas-row"><span class="tasas-key">Promedio integrantes grupo</span><input class="tasas-input" type="number" id="cfg-prom-integ" value="2.5" min="1" step="0.5" onchange="recalc()" /></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Resumen semanal (capitas cerradas)</div>
+          <div id="semanas-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">Registro diario</div>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:var(--accent2-light);border:1px solid var(--accent2)"></span>Cotizaciones — lo que ofreciste</span>
+        <span><span class="legend-dot" style="background:var(--blue-light);border:1px solid var(--blue)"></span>Capitas cotizadas — estimación por tasas</span>
+        <span><span class="legend-dot" style="background:var(--accent-light);border:1px solid var(--accent)"></span>Capitas cerradas — ventas reales confirmadas</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr class="col-group-header">
+              <th colspan="2" class="cg-empty"></th>
+              <th colspan="2" class="cg-cotiz">COTIZACIONES</th>
+              <th colspan="3" class="cg-capitas sep-left">CAPITAS COTIZADAS</th>
+              <th colspan="2" class="cg-cerradas sep-left">CAPITAS CERRADAS</th>
+            </tr>
+            <tr class="subheader">
+              <th>Día</th><th>Fecha</th><th>Indiv.</th><th>Grupal</th>
+              <th class="sep-left">Cap. Indiv.</th><th>Cap. Grupal</th><th>Total cot.</th>
+              <th class="sep-left">Por día</th><th>Acum.</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL</td>
+              <td id="tot-ci">—</td><td id="tot-cg">—</td>
+              <td id="tot-ki" class="sep-left">—</td><td id="tot-kg">—</td><td id="tot-kt">—</td>
+              <td id="tot-kc" class="sep-left" style="color:var(--accent)">—</td>
+              <td id="tot-acum" style="color:var(--accent)">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="pb-safe"></div>
+  </div>
+
+  <div class="save-bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="save-msg" id="save-msg">Los cambios se guardan automáticamente</span>
+      <span id="sync-status" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-export" onclick="exportarDatos()" title="Exportar mis datos para enviar al administrador">⬇ Exportar mis datos</button>
+      <button class="btn-save" onclick="saveData()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ PANEL ADMIN ════════════════════ -->
+<div id="admin-panel">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">A</div>
+      <div>
+        <div class="topbar-name">Resumen General — Equipo</div>
+        <div class="topbar-sub">Vista del administrador</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-admin" onclick="openModalRenombrar()">✏️ Cambiar nombre</button>
+      <button class="btn-admin" onclick="openModalAgregar()">➕ Agregar asesor</button>
+      <button class="btn-admin" onclick="openModalImportar()">📂 Importar datos</button>
+      <span class="admin-badge">⚙ ADMIN</span>
+      <select class="month-select" id="admin-month-select" onchange="renderResumen()">
+        <option value="ENERO 2026">Enero 2026</option>
+        <option value="FEBRERO 2026">Febrero 2026</option>
+        <option value="MARZO 2026" selected>Marzo 2026</option>
+        <option value="ABRIL 2026">Abril 2026</option>
+        <option value="MAYO 2026">Mayo 2026</option>
+        <option value="JUNIO 2026">Junio 2026</option>
+        <option value="JULIO 2026">Julio 2026</option>
+        <option value="AGOSTO 2026">Agosto 2026</option>
+        <option value="SEPTIEMBRE 2026">Septiembre 2026</option>
+        <option value="OCTUBRE 2026">Octubre 2026</option>
+        <option value="NOVIEMBRE 2026">Noviembre 2026</option>
+        <option value="DICIEMBRE 2026">Diciembre 2026</option>
+      </select>
+      <button class="refresh-btn" onclick="renderResumen()">↺ Actualizar</button>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+
+  <div class="admin-main">
+    <div class="team-stats">
+      <div class="stat-card"><div class="stat-label">Capitas cerradas equipo</div><div class="stat-value" id="t-total">—</div><div class="stat-sub">del mes actual</div></div>
+      <div class="stat-card"><div class="stat-label">Objetivo total equipo</div><div class="stat-value" id="t-objetivo">—</div><div class="stat-sub">suma de objetivos</div></div>
+      <div class="stat-card"><div class="stat-label">% Avance promedio</div><div class="stat-value" id="t-pct">—</div><div class="stat-sub">promedio del equipo</div></div>
+      <div class="stat-card"><div class="stat-label">En camino / Total</div><div class="stat-value" id="t-encamino">—</div><div class="stat-sub">asesores en camino</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Estado del equipo</div>
+        <span class="update-note" id="update-note">—</span>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Asesor</th>
+            <th class="num">Cap. cerradas</th>
+            <th class="num">Objetivo</th>
+            <th>Avance</th>
+            <th class="num">Proyección</th>
+            <th class="num">Días trab.</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="resumen-body"></tbody>
+        <tfoot>
+          <tr>
+            <td class="lbl">TOTAL EQUIPO</td>
+            <td class="num" id="f-capitas">—</td>
+            <td class="num" id="f-objetivo">—</td>
+            <td></td>
+            <td class="num" id="f-proyeccion">—</td>
+            <td class="num" id="f-dias">—</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="empty-note" id="empty-note" style="display:none">
+        Ningún asesor ha cargado datos aún para este mes.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL CAMBIAR NOMBRE ── -->
+<div class="modal-overlay" id="modal-renombrar">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Cambiar nombre de asesor</div>
+    <div class="modal-sub">Seleccioná el asesor y escribí el nombre nuevo.</div>
+    <div class="modal-field"><label>Asesor</label><select id="rename-select"></select></div>
+    <div class="modal-field"><label>Nuevo nombre</label><input type="text" id="rename-nombre" placeholder="Ej: MARIANA" autocomplete="off" /></div>
+    <div class="modal-msg" id="rename-msg"></div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-renombrar')">Cancelar</button>
+      <button class="btn-modal-confirm" onclick="confirmarRenombrar()">Guardar cambio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL AGREGAR ASESOR ── -->
+<div class="modal-overlay" id="modal-agregar">
+  <div class="modal-box">
+    <div class="modal-title">➕ Agregar nuevo asesor</div>
+    <div class="modal-sub">Se generará un código automático. El asesor podrá iniciar sesión de inmediato.</div>
+    <div class="modal-field"><label>Nombre del asesor</label><input type="text" id="agregar-nombre" placeholder="Ej: LUCIA" autocomplete="off" /></div>
+    <div class="modal-field"><label>Código asignado (automático)</label><input type="text" id="agregar-codigo" readonly style="background:var(--surface2);color:var(--muted);cursor:default;" /></div>
+    <div class="modal-msg" id="agregar-msg"></div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-agregar')">Cancelar</button>
+      <button class="btn-modal-confirm" onclick="confirmarAgregar()">Agregar asesor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL IMPORTAR DATOS ── -->
+<div class="modal-overlay" id="modal-importar">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-title">📂 Importar datos de asesores</div>
+    <div class="modal-sub">Cargá los archivos JSON que te enviaron los asesores. Podés importar varios a la vez.</div>
+    <div class="import-zone" id="import-zone" onclick="document.getElementById('import-file-input').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+      <div class="import-zone-icon">📁</div>
+      <div class="import-zone-text">Hacé clic o arrastrá archivos JSON acá<br><strong>Podés seleccionar varios a la vez</strong></div>
+    </div>
+    <input type="file" id="import-file-input" accept=".json" multiple style="display:none" onchange="onFileSelect(event)" />
+    <ul class="import-list" id="import-list"></ul>
+    <div class="import-result" id="import-result"></div>
+    <button class="btn-import-confirm" id="btn-import-confirm" onclick="confirmarImportar()" disabled>Importar datos al panel</button>
+    <div class="modal-actions" style="margin-top:0.75rem">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-importar')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIGURACIÓN FIREBASE
+// ══════════════════════════════════════════════
+const ADMIN_CODE = "ADMIN2026";
+const FIREBASE_URL = "https://avalian-4c5eb-default-rtdb.firebaseio.com";
+
+const ASESORES_BASE = {
+  "AS01":"RAFAEL","AS02":"JOAQUIN","AS03":"JUAN JOSE","AS04":"CELESTE",
+  "AS05":"ERICA","AS06":"JULIA","AS07":"KATYA","AS08":"NATALIA",
+  "AS09":"RUPHAY","AS10":"SILVANA","AS11":"VIRGINIA","AS12":"SILVINA"
+};
+
+const DIAS_HABILES = {
+  "ENERO 2026":21,"FEBRERO 2026":19,"MARZO 2026":22,"ABRIL 2026":20,
+  "MAYO 2026":19,"JUNIO 2026":21,"JULIO 2026":22,"AGOSTO 2026":21,
+  "SEPTIEMBRE 2026":22,"OCTUBRE 2026":22,"NOVIEMBRE 2026":21,"DICIEMBRE 2026":22
+};
+const DIAS_MES = {
+  "ENERO 2026":31,"FEBRERO 2026":28,"MARZO 2026":31,"ABRIL 2026":30,
+  "MAYO 2026":31,"JUNIO 2026":30,"JULIO 2026":31,"AGOSTO 2026":31,
+  "SEPTIEMBRE 2026":30,"OCTUBRE 2026":31,"NOVIEMBRE 2026":30,"DICIEMBRE 2026":31
+};
+
+// ── Helpers Firebase ───────────────────────────
+function fbKey(str) { return str.replace(/[.#$/\[\]]/g, '_'); }
+
+async function fbGet(path) {
+  const resp = await fetch(`${FIREBASE_URL}/${path}.json`);
+  return resp.json();
+}
+
+async function fbSet(path, data) {
+  await fetch(`${FIREBASE_URL}/${path}.json`, {
+    method: 'PUT',
+    body: JSON.stringify(data)
+  });
+}
+
+// ── Asesores ───────────────────────────────────
+function loadAsesores() {
+  const raw = localStorage.getItem('avalian_asesores');
+  return raw ? JSON.parse(raw) : { ...ASESORES_BASE };
+}
+
+function saveAsesores(obj) {
+  localStorage.setItem('avalian_asesores', JSON.stringify(obj));
+  fbSet('asesores', obj).catch(() => {});
+}
+
+async function cargarAsesoresDesdeFirebase() {
+  try {
+    const data = await fbGet('asesores');
+    if (data && Object.keys(data).length > 0) {
+      localStorage.setItem('avalian_asesores', JSON.stringify(data));
+      ASESORES = data;
+    } else {
+      // Primera vez: subir asesores base a Firebase
+      await fbSet('asesores', loadAsesores());
+    }
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════════════
+//  ESTADO GLOBAL
+// ══════════════════════════════════════════════
+let ASESORES = loadAsesores();
+let currentCode = null;
+let currentAsesor = null;
+let currentMes = "MARZO 2026";
+let isAdmin = false;
+let autoSaveTimer = null;
+
+// ══════════════════════════════════════════════
+//  LOGIN / LOGOUT
+// ══════════════════════════════════════════════
+function doLogin() {
+  const code = document.getElementById('login-code').value.trim().toUpperCase();
+  ASESORES = loadAsesores();
+
+  if (code === ADMIN_CODE) {
+    isAdmin = true;
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    cargarAsesoresDesdeFirebase().then(() => renderResumen());
+  } else if (ASESORES[code]) {
+    isAdmin = false;
+    currentCode = code;
+    currentAsesor = ASESORES[code];
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('topbar-name').textContent = currentAsesor;
+    setSyncStatus('ok');
+    initApp();
+  } else {
+    // Intentar cargar asesores desde Firebase por si fue agregado recientemente
+    cargarAsesoresDesdeFirebase().then(() => {
+      ASESORES = loadAsesores();
+      if (ASESORES[code]) {
+        isAdmin = false;
+        currentCode = code;
+        currentAsesor = ASESORES[code];
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        document.getElementById('topbar-name').textContent = currentAsesor;
+        setSyncStatus('ok');
+        initApp();
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    });
+  }
+}
+
+document.getElementById('login-code').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  if (!isAdmin) saveData();
+  isAdmin = false; currentCode = null; currentAsesor = null;
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('login-code').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+// ══════════════════════════════════════════════
+//  ASESOR — INIT / TABLA / DATOS
+// ══════════════════════════════════════════════
+function storageKey(code, mes) { return `avalian_${code}_${mes}`; }
+
+function initApp() {
+  currentMes = document.getElementById('month-select').value;
+  buildTable(); loadData(); recalc();
+}
+
+function onMonthChange() {
+  saveData();
+  currentMes = document.getElementById('month-select').value;
+  buildTable(); loadData(); recalc();
+}
+
+function buildTable() {
+  const dias = DIAS_MES[currentMes] || 31;
+  const [mes, anio] = currentMes.split(' ');
+  const mesesNum = {"ENERO":0,"FEBRERO":1,"MARZO":2,"ABRIL":3,"MAYO":4,"JUNIO":5,
+                    "JULIO":6,"AGOSTO":7,"SEPTIEMBRE":8,"OCTUBRE":9,"NOVIEMBRE":10,"DICIEMBRE":11};
+  const tbody = document.getElementById('tabla-body');
+  tbody.innerHTML = '';
+  for (let d = 1; d <= dias; d++) {
+    const fecha = new Date(parseInt(anio), mesesNum[mes], d);
+    const esFinde = fecha.getDay() === 0 || fecha.getDay() === 6;
+    const fechaStr = fecha.toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit'});
+    const tr = document.createElement('tr');
+    if (esFinde) tr.style.opacity = '0.4';
+    tr.innerHTML = `
+      <td>${d}</td><td class="fecha-col">${fechaStr}</td>
+      <td><input type="number" min="0" step="1" value="0" id="ci_${d}" onchange="onInput(${d})" /></td>
+      <td><input type="number" min="0" step="1" value="0" id="cg_${d}" onchange="onInput(${d})" /></td>
+      <td class="td-calc sep-left" id="ki_${d}">0.0</td>
+      <td class="td-calc" id="kg_${d}">0.0</td>
+      <td class="td-calc" id="kt_${d}">0.0</td>
+      <td class="sep-left"><input type="number" min="0" step="0.5" value="0" id="kc_${d}" onchange="onInput(${d})" /></td>
+      <td class="td-acum" id="ka_${d}">0.0</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+function loadData() {
+  const raw = localStorage.getItem(storageKey(currentCode, currentMes));
+  const data = raw ? JSON.parse(raw) : {};
+  aplicarDatosAlFormulario(data);
+
+  setSyncStatus('syncing');
+  const mesKey = fbKey(currentMes);
+  fbGet(`datos/${currentCode}/${mesKey}`)
+    .then(dataFb => {
+      if (dataFb && dataFb.dias) {
+        localStorage.setItem(storageKey(currentCode, currentMes), JSON.stringify(dataFb));
+        aplicarDatosAlFormulario(dataFb);
+        recalc();
+      }
+      setSyncStatus('ok');
+    })
+    .catch(() => setSyncStatus('offline'));
+}
+
+function aplicarDatosAlFormulario(data) {
+  const dias = DIAS_MES[currentMes] || 31;
+  document.getElementById('cfg-objetivo').value = data.objetivo ?? 21;
+  document.getElementById('cfg-tasa-ind').value = data.tasaInd ?? 40;
+  document.getElementById('cfg-tasa-fam').value = data.tasaFam ?? 30;
+  document.getElementById('cfg-prom-integ').value = data.promInteg ?? 2.5;
+  for (let d = 1; d <= dias; d++) {
+    const row = (data.dias || {})[d] || {};
+    const ci = document.getElementById(`ci_${d}`);
+    const cg = document.getElementById(`cg_${d}`);
+    const kc = document.getElementById(`kc_${d}`);
+    if (ci) ci.value = row.ci ?? 0;
+    if (cg) cg.value = row.cg ?? 0;
+    if (kc) kc.value = row.kc ?? 0;
+    updateRowStyle(d);
+  }
+}
+
+function saveData() {
+  if (!currentCode) return;
+  const dias = DIAS_MES[currentMes] || 31;
+  const diasData = {};
+  for (let d = 1; d <= dias; d++) {
+    const ci = parseFloat(document.getElementById(`ci_${d}`)?.value) || 0;
+    const cg = parseFloat(document.getElementById(`cg_${d}`)?.value) || 0;
+    const kc = parseFloat(document.getElementById(`kc_${d}`)?.value) || 0;
+    if (ci > 0 || cg > 0 || kc > 0) diasData[d] = { ci, cg, kc };
+  }
+  const data = {
+    objetivo: parseFloat(document.getElementById('cfg-objetivo').value) || 21,
+    tasaInd: parseFloat(document.getElementById('cfg-tasa-ind').value) || 40,
+    tasaFam: parseFloat(document.getElementById('cfg-tasa-fam').value) || 30,
+    promInteg: parseFloat(document.getElementById('cfg-prom-integ').value) || 2.5,
+    nombre: currentAsesor,
+    dias: diasData
+  };
+
+  localStorage.setItem(storageKey(currentCode, currentMes), JSON.stringify(data));
+
+  const msg = document.getElementById('save-msg');
+  msg.textContent = '↻ Sincronizando...'; msg.className = 'save-msg';
+  setSyncStatus('syncing');
+
+  const mesKey = fbKey(currentMes);
+  fbSet(`datos/${currentCode}/${mesKey}`, data)
+    .then(() => {
+      setSyncStatus('ok');
+      msg.textContent = '✓ Guardado y sincronizado';
+      msg.className = 'save-msg saved';
+      setTimeout(() => { msg.textContent = 'Los cambios se guardan automáticamente'; msg.className = 'save-msg'; }, 2500);
+    })
+    .catch(() => {
+      setSyncStatus('offline');
+      msg.textContent = '✓ Guardado local (sin internet)';
+      msg.className = 'save-msg saved';
+      setTimeout(() => { msg.textContent = 'Los cambios se guardan automáticamente'; msg.className = 'save-msg'; }, 2500);
+    });
+}
+
+function setSyncStatus(estado) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  if (estado === 'syncing') { el.textContent = '↻ Sincronizando...'; el.style.color = 'var(--yellow)'; }
+  else if (estado === 'ok')  { el.textContent = '● En línea';        el.style.color = 'var(--accent)'; }
+  else                       { el.textContent = '○ Sin conexión';    el.style.color = 'var(--muted)'; }
+}
+
+function onInput(d) {
+  updateRowStyle(d);
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(() => { recalc(); saveData(); }, 400);
+}
+
+function updateRowStyle(d) {
+  const ci = parseFloat(document.getElementById(`ci_${d}`)?.value) || 0;
+  const cg = parseFloat(document.getElementById(`cg_${d}`)?.value) || 0;
+  const kc = parseFloat(document.getElementById(`kc_${d}`)?.value) || 0;
+  document.getElementById(`ci_${d}`)?.classList.toggle('has-data-cotiz', ci > 0);
+  document.getElementById(`cg_${d}`)?.classList.toggle('has-data-cotiz', cg > 0);
+  document.getElementById(`kc_${d}`)?.classList.toggle('has-data-cerradas', kc > 0);
+}
+
+// ══════════════════════════════════════════════
+//  ASESOR — RECALC
+// ══════════════════════════════════════════════
+function recalc() {
+  const diasHab = DIAS_HABILES[currentMes] || 22;
+  const diasMes = DIAS_MES[currentMes] || 31;
+  const objetivo = parseFloat(document.getElementById('cfg-objetivo').value) || 21;
+  const tasaInd = (parseFloat(document.getElementById('cfg-tasa-ind').value) || 40) / 100;
+  const tasaFam = (parseFloat(document.getElementById('cfg-tasa-fam').value) || 30) / 100;
+  const promInteg = parseFloat(document.getElementById('cfg-prom-integ').value) || 2.5;
+
+  document.getElementById('cfg-dias-label').textContent = diasHab;
+  const metaDiaria = objetivo / diasHab;
+  document.getElementById('cfg-meta').textContent = metaDiaria.toFixed(2);
+  const cotizD = (metaDiaria / (tasaInd + tasaFam * promInteg)).toFixed(2);
+  document.getElementById('cfg-cotiz-d').textContent = cotizD;
+  document.getElementById('cfg-cotiz-s').textContent = (parseFloat(cotizD) * 5).toFixed(1);
+
+  let acumCerradas = 0, diasTrabajados = 0;
+  let totCI = 0, totCG = 0, totKI = 0, totKG = 0, totKT = 0, totKC = 0;
+
+  for (let d = 1; d <= diasMes; d++) {
+    const ci = parseFloat(document.getElementById(`ci_${d}`)?.value) || 0;
+    const cg = parseFloat(document.getElementById(`cg_${d}`)?.value) || 0;
+    const kc = parseFloat(document.getElementById(`kc_${d}`)?.value) || 0;
+    const ki = ci * tasaInd, kg = cg * promInteg * tasaFam, kt = ki + kg;
+    acumCerradas += kc;
+    if (kc > 0 || ci > 0 || cg > 0) diasTrabajados++;
+    totCI += ci; totCG += cg; totKI += ki; totKG += kg; totKT += kt; totKC += kc;
+    if (document.getElementById(`ki_${d}`)) document.getElementById(`ki_${d}`).textContent = ki.toFixed(1);
+    if (document.getElementById(`kg_${d}`)) document.getElementById(`kg_${d}`).textContent = kg.toFixed(1);
+    if (document.getElementById(`kt_${d}`)) document.getElementById(`kt_${d}`).textContent = kt.toFixed(1);
+    if (document.getElementById(`ka_${d}`)) document.getElementById(`ka_${d}`).textContent = acumCerradas.toFixed(1);
+  }
+
+  document.getElementById('tot-ci').textContent = totCI;
+  document.getElementById('tot-cg').textContent = totCG;
+  document.getElementById('tot-ki').textContent = totKI.toFixed(1);
+  document.getElementById('tot-kg').textContent = totKG.toFixed(1);
+  document.getElementById('tot-kt').textContent = totKT.toFixed(1);
+  document.getElementById('tot-kc').textContent = totKC.toFixed(1);
+  document.getElementById('tot-acum').textContent = acumCerradas.toFixed(1);
+
+  const ritmo = diasTrabajados > 0 ? acumCerradas / diasTrabajados : 0;
+  const proyeccion = ritmo * diasHab;
+  const pct = objetivo > 0 ? acumCerradas / objetivo : 0;
+  const pctNum = Math.round(pct * 100);
+
+  document.getElementById('st-logradas').textContent = acumCerradas.toFixed(1);
+  document.getElementById('st-objetivo').textContent = objetivo;
+  document.getElementById('st-pct').textContent = pctNum + '%';
+  document.getElementById('st-dias-trab').textContent = diasTrabajados + ' días trabajados';
+  document.getElementById('st-proyeccion').textContent = diasTrabajados > 0 ? proyeccion.toFixed(1) : '—';
+  document.getElementById('st-meta-diaria').textContent = metaDiaria.toFixed(2);
+  document.getElementById('prog-label').textContent = pctNum + '%';
+  document.getElementById('prog-fill').style.width = Math.min(pctNum, 100) + '%';
+
+  const badge = document.getElementById('sem-badge');
+  const info = document.getElementById('sem-info');
+  const fill = document.getElementById('prog-fill');
+  if (diasTrabajados === 0) {
+    badge.className='semaforo-badge s-gray'; badge.textContent='— Sin datos';
+    info.textContent='Cargá tu primer día'; fill.style.background='#ccc';
+  } else if (pct >= 1) {
+    badge.className='semaforo-badge s-green'; badge.textContent='🏆 ¡Objetivo cumplido!';
+    info.textContent=`+${(acumCerradas-objetivo).toFixed(1)} sobre el objetivo`; fill.style.background='var(--accent)';
+  } else if (proyeccion >= objetivo) {
+    badge.className='semaforo-badge s-green'; badge.textContent='↑ En camino';
+    info.textContent=`Proyección: ${proyeccion.toFixed(1)} cap.`; fill.style.background='var(--accent)';
+  } else if (proyeccion >= objetivo * 0.75) {
+    badge.className='semaforo-badge s-yellow'; badge.textContent='⚠ En riesgo';
+    info.textContent=`Proyección: ${proyeccion.toFixed(1)} cap.`; fill.style.background='var(--yellow)';
+  } else {
+    badge.className='semaforo-badge s-red'; badge.textContent='✕ Estado crítico';
+    info.textContent=`Proyección: ${proyeccion.toFixed(1)} cap.`; fill.style.background='var(--red)';
+  }
+
+  buildSemanas(objetivo, diasHab);
+}
+
+function buildSemanas(objetivo, diasHab) {
+  const diasMes = DIAS_MES[currentMes] || 31;
+  const semanas = [
+    {label:'Semana 1', dias:range(1,5)}, {label:'Semana 2', dias:range(6,10)},
+    {label:'Semana 3', dias:range(11,15)}, {label:'Semana 4', dias:range(16,20)},
+    {label:'Resto', dias:range(21, diasMes)}
+  ];
+  const metaSemanal = objetivo / (diasHab / 5);
+  const container = document.getElementById('semanas-container');
+  container.innerHTML = '';
+  semanas.forEach(s => {
+    let cerradas = 0;
+    s.dias.forEach(d => { cerradas += parseFloat(document.getElementById(`kc_${d}`)?.value) || 0; });
+    const pct = metaSemanal > 0 ? Math.min(cerradas / metaSemanal, 1) : 0;
+    let color = 'var(--red)', estado = '✕';
+    if (cerradas >= metaSemanal) { color = 'var(--accent)'; estado = '✓'; }
+    else if (cerradas >= metaSemanal * 0.8) { color = 'var(--yellow)'; estado = '~'; }
+    const div = document.createElement('div');
+    div.className = 'semana-row';
+    div.innerHTML = `
+      <span class="semana-label">${s.label}</span>
+      <div class="semana-bar-wrap"><div class="semana-bar-track"><div class="semana-bar-fill" style="width:${Math.round(pct*100)}%;background:${color}"></div></div></div>
+      <span class="semana-vals">${cerradas.toFixed(1)} / ${metaSemanal.toFixed(1)}</span>
+      <span class="semana-status" style="color:${color}">${estado}</span>`;
+    container.appendChild(div);
+  });
+}
+
+function range(a, b) { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; }
+
+// ══════════════════════════════════════════════
+//  ADMIN — RESUMEN DEL EQUIPO
+// ══════════════════════════════════════════════
+function calcAsesorData(code, mes) {
+  const raw = localStorage.getItem(storageKey(code, mes));
+  if (!raw) return null;
+  const data = JSON.parse(raw);
+  const diasHab = DIAS_HABILES[mes] || 22;
+  const diasMes = DIAS_MES[mes] || 31;
+  const objetivo = data.objetivo || 21;
+  let acum = 0, diasTrabajados = 0;
+  for (let d = 1; d <= diasMes; d++) {
+    const row = (data.dias || {})[d];
+    if (!row) continue;
+    const kc = row.kc || 0;
+    acum += kc;
+    if (kc > 0 || (row.ci || 0) > 0 || (row.cg || 0) > 0) diasTrabajados++;
+  }
+  const ritmo = diasTrabajados > 0 ? acum / diasTrabajados : 0;
+  const proyeccion = ritmo * diasHab;
+  const pct = objetivo > 0 ? acum / objetivo : 0;
+  let estado = 'sin-datos';
+  if (diasTrabajados > 0) {
+    if (pct >= 1) estado = 'meta';
+    else if (proyeccion >= objetivo) estado = 'encamino';
+    else if (proyeccion >= objetivo * 0.75) estado = 'riesgo';
+    else estado = 'critico';
+  }
+  return { objetivo, acum, pct, proyeccion, diasTrabajados, estado };
+}
+
+function estadoBadge(e) {
+  const map = { 'meta':['b-green','🏆 Meta cumplida'], 'encamino':['b-green','↑ En camino'], 'riesgo':['b-yellow','⚠ En riesgo'], 'critico':['b-red','✕ Crítico'], 'sin-datos':['b-gray','— Sin datos'] };
+  const [cls, txt] = map[e] || ['b-gray','—'];
+  return `<span class="badge ${cls}">${txt}</span>`;
+}
+function barColor(e) {
+  if (e==='meta'||e==='encamino') return 'var(--accent)';
+  if (e==='riesgo') return 'var(--yellow)';
+  if (e==='critico') return 'var(--red)';
+  return 'var(--border)';
+}
+function initials(name) { return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+
+function renderResumen() {
+  ASESORES = loadAsesores();
+  const mes = document.getElementById('admin-month-select').value;
+  document.getElementById('update-note').textContent = '↻ Cargando datos...';
+
+  cargarAsesoresDesdeFirebase().then(() => {
+    ASESORES = loadAsesores();
+    const mesKey = fbKey(mes);
+    fbGet(`datos`).then(todosDatos => {
+      if (todosDatos) {
+        Object.entries(todosDatos).forEach(([code, meses]) => {
+          if (meses && meses[mesKey]) {
+            localStorage.setItem(storageKey(code, mes), JSON.stringify(meses[mesKey]));
+          }
+        });
+      }
+      _renderTablaResumen(mes);
+    }).catch(() => _renderTablaResumen(mes));
+  });
+}
+
+function _renderTablaResumen(mes) {
+  ASESORES = loadAsesores();
+  const tbody = document.getElementById('resumen-body');
+  tbody.innerHTML = '';
+  let totalCap=0, totalObj=0, totalDias=0, totalProy=0, encamino=0, conDatos=0;
+
+  Object.entries(ASESORES).forEach(([code, nombre]) => {
+    const r = calcAsesorData(code, mes);
+    const d = r || { objetivo:21, acum:0, pct:0, proyeccion:0, diasTrabajados:0, estado:'sin-datos' };
+    totalObj += d.objetivo;
+    if (d.estado !== 'sin-datos') {
+      totalCap += d.acum; totalDias += d.diasTrabajados; totalProy += d.proyeccion; conDatos++;
+      if (d.estado==='meta'||d.estado==='encamino') encamino++;
+    }
+    const pctNum = Math.round(d.pct * 100);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="asesor-info"><div class="avatar">${initials(nombre)}</div><div><div class="asesor-name">${nombre}</div><div class="asesor-code">${code}</div></div></div></td>
+      <td class="num">${d.acum.toFixed(1)}</td>
+      <td class="num">${d.objetivo}</td>
+      <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${Math.min(pctNum,100)}%;background:${barColor(d.estado)}"></div></div><span class="bar-pct">${pctNum}%</span></div></td>
+      <td class="num">${d.diasTrabajados > 0 ? d.proyeccion.toFixed(1) : '—'}</td>
+      <td class="num">${d.diasTrabajados}</td>
+      <td>${estadoBadge(d.estado)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const totalPct = totalObj > 0 ? Math.round((totalCap / totalObj) * 100) : 0;
+  document.getElementById('t-total').textContent = totalCap.toFixed(1);
+  document.getElementById('t-objetivo').textContent = totalObj;
+  document.getElementById('t-pct').textContent = totalPct + '%';
+  document.getElementById('t-encamino').textContent = encamino + ' / ' + Object.keys(ASESORES).length;
+  document.getElementById('f-capitas').textContent = totalCap.toFixed(1);
+  document.getElementById('f-objetivo').textContent = totalObj;
+  document.getElementById('f-proyeccion').textContent = conDatos > 0 ? totalProy.toFixed(1) : '—';
+  document.getElementById('f-dias').textContent = totalDias;
+  document.getElementById('update-note').textContent = 'Actualizado: ' + new Date().toLocaleTimeString('es-AR');
+  document.getElementById('empty-note').style.display = conDatos === 0 ? 'block' : 'none';
+}
+
+// ══════════════════════════════════════════════
+//  ADMIN — MODALES
+// ══════════════════════════════════════════════
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openModalRenombrar() {
+  ASESORES = loadAsesores();
+  const sel = document.getElementById('rename-select');
+  sel.innerHTML = '';
+  Object.entries(ASESORES).forEach(([code, nombre]) => {
+    const opt = document.createElement('option');
+    opt.value = code; opt.textContent = `${code} — ${nombre}`;
+    sel.appendChild(opt);
+  });
+  document.getElementById('rename-nombre').value = '';
+  const msg = document.getElementById('rename-msg');
+  msg.style.display = 'none'; msg.textContent = '';
+  document.getElementById('modal-renombrar').classList.add('open');
+}
+
+function confirmarRenombrar() {
+  const code = document.getElementById('rename-select').value;
+  const nuevoNombre = document.getElementById('rename-nombre').value.trim().toUpperCase();
+  const msg = document.getElementById('rename-msg');
+  if (!nuevoNombre || nuevoNombre.length < 2) {
+    msg.className = 'modal-msg error'; msg.style.display = 'block';
+    msg.textContent = '⚠ Escribí un nombre válido.'; return;
+  }
+  ASESORES = loadAsesores();
+  const anterior = ASESORES[code];
+  ASESORES[code] = nuevoNombre;
+  saveAsesores(ASESORES);
+  msg.className = 'modal-msg success'; msg.style.display = 'block';
+  msg.textContent = `✓ ${code}: "${anterior}" → "${nuevoNombre}" guardado.`;
+  setTimeout(() => { closeModal('modal-renombrar'); renderResumen(); }, 1800);
+}
+
+function openModalAgregar() {
+  ASESORES = loadAsesores();
+  const numeros = Object.keys(ASESORES).filter(k=>k.startsWith('AS')).map(k=>parseInt(k.replace('AS',''))).filter(n=>!isNaN(n));
+  const siguiente = numeros.length > 0 ? Math.max(...numeros) + 1 : 1;
+  document.getElementById('agregar-codigo').value = 'AS' + String(siguiente).padStart(2,'0');
+  document.getElementById('agregar-nombre').value = '';
+  const msg = document.getElementById('agregar-msg');
+  msg.style.display = 'none'; msg.textContent = '';
+  document.getElementById('modal-agregar').classList.add('open');
+}
+
+function confirmarAgregar() {
+  const nombre = document.getElementById('agregar-nombre').value.trim().toUpperCase();
+  const codigo = document.getElementById('agregar-codigo').value.trim();
+  const msg = document.getElementById('agregar-msg');
+  if (!nombre || nombre.length < 2) {
+    msg.className = 'modal-msg error'; msg.style.display = 'block';
+    msg.textContent = '⚠ Escribí el nombre del asesor.'; return;
+  }
+  ASESORES = loadAsesores();
+  ASESORES[codigo] = nombre;
+  saveAsesores(ASESORES);
+  msg.className = 'modal-msg success'; msg.style.display = 'block';
+  msg.textContent = `✓ ${nombre} agregado con código ${codigo}. Ya puede iniciar sesión.`;
+  setTimeout(() => { closeModal('modal-agregar'); renderResumen(); }, 2000);
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════
+//  EXPORTAR DATOS (ASESOR)
+// ══════════════════════════════════════════════
+function exportarDatos() {
+  saveData();
+  const exportObj = {};
+  // Exportar todos los meses que tenga guardados este asesor
+  Object.keys(DIAS_MES).forEach(mes => {
+    const key = storageKey(currentCode, mes);
+    const raw = localStorage.getItem(key);
+    if (raw) exportObj[mes] = JSON.parse(raw);
+  });
+  if (Object.keys(exportObj).length === 0) {
+    alert('No tenés datos cargados para exportar todavía.');
+    return;
+  }
+  const payload = { code: currentCode, nombre: currentAsesor, datos: exportObj, exportadoEn: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `avalian_${currentCode}_${currentAsesor.replace(/ /g,'_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  const msg = document.getElementById('save-msg');
+  msg.textContent = '✓ Archivo exportado — enviáselo al administrador';
+  msg.className = 'save-msg saved';
+  setTimeout(() => { msg.textContent = 'Los cambios se guardan automáticamente'; msg.className = 'save-msg'; }, 3500);
+}
+
+// ══════════════════════════════════════════════
+//  IMPORTAR DATOS (ADMIN)
+// ══════════════════════════════════════════════
+let importPendiente = []; // array de { payload, valido, nombre, info }
+
+function openModalImportar() {
+  importPendiente = [];
+  document.getElementById('import-list').innerHTML = '';
+  document.getElementById('import-file-input').value = '';
+  const res = document.getElementById('import-result');
+  res.style.display = 'none'; res.textContent = '';
+  document.getElementById('btn-import-confirm').disabled = true;
+  document.getElementById('modal-importar').classList.add('open');
+}
+
+function onDragOver(e) { e.preventDefault(); document.getElementById('import-zone').classList.add('dragover'); }
+function onDragLeave(e) { document.getElementById('import-zone').classList.remove('dragover'); }
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('import-zone').classList.remove('dragover');
+  procesarArchivos(Array.from(e.dataTransfer.files));
+}
+function onFileSelect(e) { procesarArchivos(Array.from(e.target.files)); }
+
+function procesarArchivos(files) {
+  const jsonFiles = files.filter(f => f.name.endsWith('.json'));
+  if (jsonFiles.length === 0) { alert('Seleccioná archivos .json exportados por los asesores.'); return; }
+  let leidos = 0;
+  jsonFiles.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      let item = { nombre: file.name, valido: false, info: '', payload: null };
+      try {
+        const payload = JSON.parse(e.target.result);
+        if (payload.code && payload.nombre && payload.datos) {
+          item.valido = true;
+          item.payload = payload;
+          const meses = Object.keys(payload.datos).join(', ');
+          item.info = `${payload.code} — ${payload.nombre} | Meses: ${meses}`;
+        } else {
+          item.info = 'Formato inválido';
+        }
+      } catch(err) {
+        item.info = 'Error al leer el archivo';
+      }
+      // evitar duplicados por código
+      const idx = importPendiente.findIndex(x => x.payload?.code === item.payload?.code);
+      if (idx >= 0) importPendiente[idx] = item; else importPendiente.push(item);
+      leidos++;
+      if (leidos === jsonFiles.length) renderImportList();
+    };
+    reader.readAsText(file);
+  });
+}
+
+function renderImportList() {
+  const ul = document.getElementById('import-list');
+  ul.innerHTML = '';
+  importPendiente.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'import-item ' + (item.valido ? 'ok' : 'error');
+    li.innerHTML = `<span class="import-item-name">${item.valido ? '✓' : '✕'} ${item.nombre}</span><span class="import-item-info">${item.info}</span>`;
+    ul.appendChild(li);
+  });
+  const hayValidos = importPendiente.some(x => x.valido);
+  document.getElementById('btn-import-confirm').disabled = !hayValidos;
+}
+
+function confirmarImportar() {
+  let importados = 0, errores = 0;
+  importPendiente.forEach(item => {
+    if (!item.valido) { errores++; return; }
+    const { code, nombre, datos } = item.payload;
+    // Registrar asesor si no existe
+    ASESORES = loadAsesores();
+    if (!ASESORES[code]) { ASESORES[code] = nombre; saveAsesores(ASESORES); }
+    // Guardar datos por mes
+    Object.entries(datos).forEach(([mes, mesData]) => {
+      localStorage.setItem(storageKey(code, mes), JSON.stringify(mesData));
+    });
+    importados++;
+  });
+  const res = document.getElementById('import-result');
+  if (importados > 0) {
+    res.className = 'import-result success';
+    res.textContent = `✓ Se importaron datos de ${importados} asesor${importados > 1 ? 'es' : ''} correctamente.`;
+    res.style.display = 'block';
+    document.getElementById('btn-import-confirm').disabled = true;
+    renderResumen();
+    setTimeout(() => { closeModal('modal-importar'); }, 2200);
+  } else {
+    res.className = 'import-result error';
+    res.textContent = `✕ No se pudo importar ningún archivo. Verificá que sean los JSON exportados por los asesores.`;
+    res.style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>

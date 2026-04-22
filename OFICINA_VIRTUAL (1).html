@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Oficina Virtual</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh}
+
+/* LOGIN */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lcard{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:40px 32px;width:100%;max-width:400px;text-align:center}
+.llogo{width:64px;height:64px;background:#1a8a4a;border-radius:16px;font-size:30px;line-height:64px;margin:0 auto 20px}
+.lcard h1{font-size:22px;margin-bottom:8px}
+.lcard p{color:#8b949e;font-size:14px;margin-bottom:28px;line-height:1.6}
+.lcard input{display:block;width:100%;padding:14px;border:2px solid #30363d;border-radius:10px;font-size:18px;background:#21262d;color:#e6edf3;margin-bottom:14px;text-align:center;letter-spacing:3px;font-family:Arial}
+.lcard input:focus{outline:none;border-color:#1a8a4a}
+.lcard button{display:block;width:100%;padding:14px;background:#238636;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;font-family:Arial}
+.lcard button:hover{background:#2ea043}
+.lerr{color:#f87171;font-size:14px;margin-top:12px;min-height:18px}
+.lhint{color:#444;font-size:11px;margin-top:16px}
+
+/* VENCIDA */
+#vencida{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.vcard{background:#161b22;border:2px solid #da3633;border-radius:16px;padding:40px 32px;width:100%;max-width:400px;text-align:center}
+.vcard h2{color:#f87171;font-size:22px;margin:12px 0 10px}
+.vcard p{color:#8b949e;font-size:14px;margin-bottom:24px;line-height:1.5}
+.vcard input{display:block;width:100%;padding:13px;border:2px solid #30363d;border-radius:10px;font-size:15px;background:#21262d;color:#e6edf3;margin-bottom:12px;text-align:center;font-family:Arial}
+.vcard button{display:block;width:100%;padding:13px;background:#d29922;color:#0d1117;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;font-family:Arial}
+.verr{color:#f87171;font-size:13px;margin-top:10px;min-height:18px}
+
+/* APP */
+#app{display:none;min-height:100vh;flex-direction:column}
+.topbar{background:#161b22;border-bottom:1px solid #30363d;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:10}
+.tl{display:flex;align-items:center;gap:12px}
+.tlogo{width:36px;height:36px;background:#1a8a4a;border-radius:9px;font-size:18px;line-height:36px;text-align:center;flex-shrink:0}
+.tnm{font-size:14px;font-weight:bold}
+.tsb{font-size:11px;color:#8b949e}
+.tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tbadge{background:#21262d;border:1px solid #30363d;border-radius:20px;padding:4px 10px;font-size:11px;color:#8b949e}
+.tbadge.warn{border-color:#d29922;color:#d29922}
+.tbadge.danger{border-color:#da3633;color:#da3633}
+.tuser{font-size:12px;font-weight:bold;color:#e6edf3}
+.bsalir{padding:7px 14px;border:1px solid #30363d;border-radius:8px;background:transparent;color:#8b949e;font-size:12px;cursor:pointer;font-family:Arial}
+.bsalir:hover{background:#21262d}
+
+/* CONTENIDO */
+.contenido{padding:24px;max-width:1000px;margin:0 auto;width:100%}
+
+/* BIENVENIDA */
+.bienvenida{text-align:center;margin-bottom:32px}
+.bienvenida h2{font-size:22px;margin-bottom:6px}
+.bienvenida p{color:#8b949e;font-size:14px}
+
+/* SECCIONES */
+.seccion{margin-bottom:32px}
+.seccion-titulo{font-size:11px;font-weight:bold;color:#555;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #30363d}
+
+/* GRID DE HERRAMIENTAS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.herramienta{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:border-color .15s,background .15s}
+.herramienta:hover{border-color:#1a8a4a;background:rgba(26,138,74,.08)}
+.herramienta:active{background:rgba(26,138,74,.15)}
+.h-ico{font-size:26px;flex-shrink:0}
+.h-txt{}
+.h-tit{font-size:13px;font-weight:bold;margin-bottom:3px}
+.h-sub{font-size:11px;color:#8b949e}
+
+/* LINKS */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.lnk{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;text-decoration:none;color:#e6edf3;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+.lnk:hover{border-color:#1a8a4a}
+.lnk.az:hover{border-color:#60a5fa}
+.lnk-ico{font-size:22px;flex-shrink:0}
+.lnk-tit{font-size:13px;font-weight:bold;margin-bottom:2px}
+.lnk-url{font-size:10px;color:#1a8a4a}
+.lnk.az .lnk-url{color:#60a5fa}
+
+/* CALCULADORA */
+#sec-calc{display:none}
+.cform{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;max-width:480px}
+.cform h3{font-size:16px;margin-bottom:16px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:11px;color:#8b949e;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.campo input{width:100%;padding:11px 13px;border:2px solid #30363d;border-radius:8px;font-size:15px;background:#21262d;color:#e6edf3;font-family:Arial}
+.campo input:focus{outline:none;border-color:#1a8a4a}
+.resultado{display:none;margin-top:16px;background:#21262d;border:1px solid #30363d;border-radius:10px;padding:16px}
+.rrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #30363d;font-size:14px}
+.rrow:last-child{border:none}
+.rl{color:#8b949e}
+.rv{font-weight:bold}
+.rv.grande{color:#1a8a4a;font-size:18px}
+.bcalc{margin-top:4px;padding:10px 20px;background:#238636;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;font-family:Arial}
+
+/* VENTAS */
+#sec-ventas{display:none}
+.vheader{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.vheader h3{font-size:16px}
+.vbotones{display:flex;gap:8px;flex-wrap:wrap}
+.bverde{padding:9px 16px;background:#238636;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;font-family:Arial}
+.bazul{padding:9px 16px;background:#1d3a7a;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;font-family:Arial}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:13px}
+.stat-lbl{font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.stat-val{font-size:20px;font-weight:bold;color:#1a8a4a}
+.vtabla{background:#161b22;border:1px solid #30363d;border-radius:12px;overflow:hidden}
+.vbarra{padding:12px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #30363d}
+.vbarra input,.vbarra select{padding:8px 10px;border:1px solid #30363d;border-radius:8px;font-size:12px;background:#21262d;color:#e6edf3;font-family:Arial}
+.vbarra input{flex:1;min-width:120px}
+.bnueva{padding:8px 14px;background:#238636;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;font-family:Arial}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+th{background:#1a8a4a;color:#fff;padding:10px 8px;text-align:left;font-size:11px}
+td{padding:9px 8px;border-bottom:1px solid #21262d;vertical-align:middle}
+tr:hover td{background:rgba(26,138,74,.07)}
+.ttot td{font-weight:bold;color:#1a8a4a;border-top:2px solid #1a8a4a!important;background:rgba(26,138,74,.1)!important}
+.bdel{padding:3px 8px;background:rgba(218,54,51,.2);color:#f87171;border:none;border-radius:5px;cursor:pointer;font-family:Arial;font-size:11px}
+.vacio{text-align:center;padding:30px;color:#555;font-style:italic}
+.vtip{font-size:11px;color:#555;margin-top:8px}
+
+/* MODAL */
+.modalbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modalbg.abierto{display:flex}
+.modalbox{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:24px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto}
+.modalbox h3{font-size:15px;font-weight:bold;margin-bottom:20px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mgrid .ancho{grid-column:1/-1}
+.mf{display:flex;flex-direction:column;gap:4px}
+.mf label{font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.04em}
+.mf input,.mf select{padding:10px 12px;border:2px solid #30363d;border-radius:8px;font-size:13px;background:#21262d;color:#e6edf3;font-family:Arial;width:100%}
+.mf input:focus,.mf select:focus{outline:none;border-color:#1a8a4a}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.mcancelar{padding:10px 18px;border:1px solid #30363d;border-radius:8px;background:transparent;color:#8b949e;cursor:pointer;font-family:Arial;font-size:13px}
+.mguardar{padding:10px 20px;background:#238636;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;font-family:Arial}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr}
+  .mgrid .ancho{grid-column:1}
+  .stats{grid-template-columns:1fr 1fr}
+  .vheader{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lcard">
+    <div class="llogo">&#127970;</div>
+    <h1>Oficina Virtual</h1>
+    <p>Asesores Comerciales<br>Ingresa tu clave de acceso.</p>
+    <input type="text" id="ic" placeholder="Tu clave de acceso"
+      autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"
+      onkeydown="if(event.keyCode==13)entrar()">
+    <button onclick="entrar()">Ingresar</button>
+    <div class="lerr" id="em"></div>
+    <div class="lhint">Acceso protegido con licencia temporal</div>
+  </div>
+</div>
+
+<!-- LICENCIA VENCIDA -->
+<div id="vencida">
+  <div class="vcard">
+    <div style="font-size:48px">&#128274;</div>
+    <h2>Licencia Vencida</h2>
+    <p>El periodo de uso expiro.<br><br>Comunicate con el administrador<br>para renovar tu acceso.</p>
+    <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;font-size:13px;color:#8b949e">Tu acceso sera renovado mediante<br>un archivo actualizado.</div>
+  </div>
+</div>
+
+<!-- MODAL NUEVA VENTA -->
+<div class="modalbg" id="modal">
+  <div class="modalbox">
+    <h3>Registrar Nueva Venta</h3>
+    <div class="mgrid">
+      <div class="mf ancho"><label>Cliente</label><input id="mn" placeholder="Apellido y Nombre" type="text"></div>
+      <div class="mf"><label>DNI / CUIL</label><input id="md" placeholder="Sin guiones" type="text"></div>
+      <div class="mf"><label>Fecha</label><input id="mf" type="date"></div>
+      <div class="mf"><label>Prepaga</label>
+        <select id="mp">
+          <option value="">Selecciona...</option>
+          <option>Avalian</option>
+        </select>
+      </div>
+      <div class="mf ancho"><label>Plan</label><input id="mpl" placeholder="Ej: AS300" type="text"></div>
+      <div class="mf"><label>Cuota ($)</label><input id="mc" type="number" placeholder="0" inputmode="decimal"></div>
+      <div class="mf"><label>% Comision</label><input id="mk" type="number" step="0.5" placeholder="Ej: 8" inputmode="decimal"></div>
+      <div class="mf"><label>Estado</label>
+        <select id="me">
+          <option>Activo</option><option>Pendiente</option><option>En tramite</option><option>Baja</option>
+        </select>
+      </div>
+      <div class="mf"><label>Asesor</label><input id="ma" placeholder="Tu nombre" type="text"></div>
+      <div class="mf ancho"><label>Observaciones</label><input id="mo" placeholder="Notas..." type="text"></div>
+    </div>
+    <div class="mbtns">
+      <button class="mcancelar" onclick="cerrarModal()">Cancelar</button>
+      <button class="mguardar" onclick="guardarVenta()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tl">
+      <div class="tlogo">&#127970;</div>
+      <div>
+        <div class="tnm">Oficina Virtual</div>
+        <div class="tsb">Asesores Comerciales</div>
+      </div>
+    </div>
+    <div class="tr">
+      <span class="tbadge" id="bvence"></span>
+      <span class="tuser" id="busr"></span>
+      <button class="bsalir" onclick="salir()">Salir</button>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="bienvenida">
+      <div style="font-size:36px;margin-bottom:8px">&#127970;</div>
+      <h2>Bienvenido a la Oficina Virtual</h2>
+      <p>Selecciona una herramienta para comenzar</p>
+    </div>
+
+    <!-- HERRAMIENTAS PRINCIPALES -->
+    <div class="seccion">
+      <div class="seccion-titulo">Consultas</div>
+      <div class="grid">
+        <div class="herramienta" onclick="abrirTool('comparador')">
+          <div class="h-ico">&#9878;&#65039;</div>
+          <div class="h-txt"><div class="h-tit">Comparador de Prepagas</div><div class="h-sub">Compara planes y coberturas</div></div>
+        </div>
+        <div class="herramienta" onclick="abrirTool('cartilla')">
+          <div class="h-ico">&#128203;</div>
+          <div class="h-txt"><div class="h-tit">Cartilla CBA Sur</div><div class="h-sub">Prestadores por especialidad</div></div>
+        </div>
+        <div class="herramienta" onclick="abrirTool('preexistencias')">
+          <div class="h-ico">&#127973;</div>
+          <div class="h-txt"><div class="h-tit">Patologias / Preex.</div><div class="h-sub">Preexistencias y coberturas</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion">
+      <div class="seccion-titulo">Gestion</div>
+      <div class="grid">
+        <div class="herramienta" onclick="abrirTool('planificador')">
+          <div class="h-ico">&#128197;</div>
+          <div class="h-txt"><div class="h-tit">Planificador</div><div class="h-sub">Objetivos y visitas</div></div>
+        </div>
+        <div class="herramienta" onclick="toggleSeccion('sec-ventas')">
+          <div class="h-ico">&#128188;</div>
+          <div class="h-txt"><div class="h-tit">Ventas y Comisiones</div><div class="h-sub">Registra y exporta</div></div>
+        </div>
+        <div class="herramienta" onclick="toggleSeccion('sec-calc')">
+          <div class="h-ico">&#129518;</div>
+          <div class="h-txt"><div class="h-tit">Calc. Sueldo Bruto</div><div class="h-sub">Bruto, neto y aportes</div></div>
+        </div>
+        <div class="herramienta" onclick="abrirTool('trivia')">
+          <div class="h-ico">&#127919;</div>
+          <div class="h-txt"><div class="h-tit">Trivia</div><div class="h-sub">Conocimientos</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion">
+      <div class="seccion-titulo">Recursos</div>
+      <div class="grid">
+        <div class="herramienta" onclick="abrirTool('publicidad')">
+          <div class="h-ico">&#128227;</div>
+          <div class="h-txt"><div class="h-tit">Creador de Publicidad</div><div class="h-sub">Textos con IA</div></div>
+        </div>
+        <div class="herramienta" onclick="abrirTool('instructivo')">
+          <div class="h-ico">&#128196;</div>
+          <div class="h-txt"><div class="h-tit">Instructivo Ingresos</div><div class="h-sub">Formulario Avalian</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCULADORA (inline) -->
+    <div id="sec-calc" class="seccion">
+      <div class="seccion-titulo">Calculadora de Sueldo Bruto</div>
+      <div class="cform">
+        <div class="campo"><label>Haberes Remunerativos ($)</label><input type="number" id="cr" placeholder="Ej: 1143742" inputmode="decimal" oninput="calcular()"></div>
+        <div class="campo"><label>Haberes No Remunerativos ($)</label><input type="number" id="cn" placeholder="Ej: 267083" inputmode="decimal" oninput="calcular()"></div>
+        <div class="campo"><label>Deducciones ($)</label><input type="number" id="cd" placeholder="Ej: 43332" inputmode="decimal" oninput="calcular()"></div>
+        <div class="resultado" id="resbox">
+          <div class="rrow"><span class="rl">Sueldo BRUTO</span><span class="rv grande" id="rb"></span></div>
+          <div class="rrow"><span class="rl">Sueldo NETO</span><span class="rv" id="rn"></span></div>
+          <div class="rrow"><span class="rl">Jubilacion 11%</span><span class="rv" id="rj"></span></div>
+          <div class="rrow"><span class="rl">Obra Social 3%</span><span class="rv" id="ro"></span></div>
+          <div class="rrow"><span class="rl">PAMI 3%</span><span class="rv" id="rp"></span></div>
+          <div class="rrow"><span class="rl">Desempleo 1%</span><span class="rv" id="rd"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VENTAS (inline) -->
+    <div id="sec-ventas" class="seccion">
+      <div class="seccion-titulo">Ventas y Comisiones</div>
+      <div class="vheader">
+        <h3>Registro de Ventas</h3>
+        <div class="vbotones">
+          <button class="bverde" onclick="csvDown()">Exportar CSV</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-lbl">Total</div><div class="stat-val" id="st">0</div></div>
+        <div class="stat"><div class="stat-lbl">Activas</div><div class="stat-val" id="sa">0</div></div>
+        <div class="stat"><div class="stat-lbl">Cuotas/mes</div><div class="stat-val" id="sc">$0</div></div>
+        <div class="stat"><div class="stat-lbl">Comisiones</div><div class="stat-val" id="sk">$0</div></div>
+      </div>
+      <div class="vtabla">
+        <div class="vbarra">
+          <input type="text" id="vb" placeholder="Buscar..." oninput="renderVentas()">
+          <select id="vp" onchange="renderVentas()">
+            <option value="">Todas las prepagas</option>
+            <option>Avalian</option>
+          </select>
+          <select id="ve" onchange="renderVentas()">
+            <option value="">Todos los estados</option>
+            <option>Activo</option><option>Pendiente</option><option>En tramite</option><option>Baja</option>
+          </select>
+          <button class="bnueva" onclick="abrirModal()">+ Nueva Venta</button>
+        </div>
+        <div class="tscroll">
+          <table>
+            <thead><tr>
+              <th>N</th><th>Fecha</th><th>Cliente</th><th>Prepaga</th><th>Plan</th>
+              <th>Cuota</th><th>Estado</th><th>Com%</th><th>Comision</th><th>Asesor</th><th></th>
+            </tr></thead>
+            <tbody id="vtb"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="vtip">Exporta regularmente para no perder los datos de esta sesion.</div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="seccion">
+      <div class="seccion-titulo">Prepagas</div>
+      <div class="lgrid">
+        <a class="lnk" href="https://www.avalian.com" target="_blank"><div class="lnk-ico">&#127807;</div><div><div class="lnk-tit">Avalian</div><div class="lnk-url">www.avalian.com.ar</div></div></a>
+        <a class="lnk" href="https://www.osde.com.ar" target="_blank"><div class="lnk-ico">&#127973;</div><div><div class="lnk-tit">OSDE</div><div class="lnk-url">www.osde.com.ar</div></div></a>
+        <a class="lnk" href="https://www.swissmedical.com.ar" target="_blank"><div class="lnk-ico">&#128309;</div><div><div class="lnk-tit">Swiss Medical</div><div class="lnk-url">www.swissmedical.com.ar</div></div></a>
+        <a class="lnk" href="https://www.galeno.com.ar" target="_blank"><div class="lnk-ico">&#128992;</div><div><div class="lnk-tit">Galeno</div><div class="lnk-url">www.galeno.com.ar</div></div></a>
+        <a class="lnk" href="https://www.medife.com.ar" target="_blank"><div class="lnk-ico">&#128995;</div><div><div class="lnk-tit">Medife</div><div class="lnk-url">www.medife.com.ar</div></div></a>
+        <a class="lnk" href="https://www.sancorsalud.com.ar" target="_blank"><div class="lnk-ico">&#128994;</div><div><div class="lnk-tit">Sancor Salud</div><div class="lnk-url">www.sancorsalud.com.ar</div></div></a>
+        <a class="lnk" href="https://www.luispasteur.com.ar" target="_blank"><div class="lnk-ico">&#128993;</div><div><div class="lnk-tit">Luis Pasteur</div><div class="lnk-url">www.luispasteur.com.ar</div></div></a>
+        <a class="lnk" href="https://www.omint.com.ar" target="_blank"><div class="lnk-ico">&#9899;</div><div><div class="lnk-tit">Omint</div><div class="lnk-url">www.omint.com.ar</div></div></a>
+        <a class="lnk" href="https://borealsalud.com.ar" target="_blank"><div class="lnk-ico">&#127774;</div><div><div class="lnk-tit">Boreal Salud</div><div class="lnk-url">borealsalud.com.ar</div></div></a>
+        <a class="lnk" href="http://www.andessalud.com.ar" target="_blank"><div class="lnk-ico">&#9968;&#65039;</div><div><div class="lnk-tit">Andes Salud</div><div class="lnk-url">andessalud.com.ar</div></div></a>
+        <a class="lnk" href="https://jerarquicos.com" target="_blank"><div class="lnk-ico">&#127970;</div><div><div class="lnk-tit">Jerarquicos Salud</div><div class="lnk-url">jerarquicos.com</div></div></a>
+        <a class="lnk" href="https://nobis.com.ar" target="_blank"><div class="lnk-ico">&#128154;</div><div><div class="lnk-tit">Nobis</div><div class="lnk-url">nobis.com.ar</div></div></a>
+        <a class="lnk" href="https://www.prevencionsalud.com.ar" target="_blank"><div class="lnk-ico">&#128142;</div><div><div class="lnk-tit">Prevencion Salud</div><div class="lnk-url">prevencionsalud.com.ar</div></div></a>
+      </div>
+      <div class="seccion-titulo" style="margin-top:20px">Organismos del Estado</div>
+      <div class="lgrid">
+        <a class="lnk az" href="https://www.arca.gob.ar" target="_blank"><div class="lnk-ico">&#127963;</div><div><div class="lnk-tit">ARCA (ex-AFIP)</div><div class="lnk-url">www.arca.gob.ar</div></div></a>
+        <a class="lnk az" href="https://www.anses.gob.ar" target="_blank"><div class="lnk-ico">&#128116;</div><div><div class="lnk-tit">ANSES</div><div class="lnk-url">www.anses.gob.ar</div></div></a>
+        <a class="lnk az" href="https://www.argentina.gob.ar/sssalud" target="_blank"><div class="lnk-ico">&#9877;&#65039;</div><div><div class="lnk-tit">Superintendencia Salud</div><div class="lnk-url">argentina.gob.ar/sssalud</div></div></a>
+        <a class="lnk az" href="https://www.argentina.gob.ar/trabajar" target="_blank"><div class="lnk-ico">&#128203;</div><div><div class="lnk-tit">Min. Trabajo</div><div class="lnk-url">argentina.gob.ar/trabajar</div></div></a>
+        <a class="lnk az" href="https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=168804" target="_blank"><div class="lnk-ico">&#9878;&#65039;</div><div><div class="lnk-tit">Ley 26.682</div><div class="lnk-url">infoleg.gob.ar</div></div></a>
+      </div>
+    </div>
+
+  
+  <div style="text-align:center;padding:24px 20px 32px;border-top:1px solid #30363d;margin-top:8px"><span style="font-size:12px;color:#444">Creado por <strong style="color:#1a8a4a">Human AI Consulting</strong></span></div>
+</div><!-- /contenido -->
+</div><!-- /app -->
+
+<script>
+var LIC = {
+  "ASESOR2024":"2026-05-21",
+  "AVALIAN001":"2026-05-21",
+  "AVALIAN002":"2026-05-21",
+  "AVALIAN003":"2026-05-21",
+  "AVALIAN004":"2026-05-21",
+  "AVALIAN005":"2026-05-21",
+  "AVALIAN006":"2026-05-21",
+  "AVALIAN007":"2026-05-21",
+  "AVALIAN008":"2026-05-21",
+  "AVALIAN009":"2026-05-21",
+  "AVALIAN010":"2026-05-21",
+  "AVALIAN011":"2026-05-21",
+  "AVALIAN012":"2026-05-21",
+  "AVALIAN013":"2026-05-21",
+  "AVALIAN014":"2026-05-21",
+  "AVALIAN015":"2026-05-21",
+  "AVALIAN016":"2026-05-21",
+  "AVALIAN017":"2026-05-21",
+  "AVALIAN018":"2026-05-21",
+  "AVALIAN019":"2026-05-21",
+  "AVALIAN020":"2026-05-21",
+  "AVALIAN021":"2026-05-21",
+  "AVALIAN022":"2026-05-21",
+  "AVALIAN023":"2026-05-21",
+  "AVALIAN024":"2026-05-21",
+  "AVALIAN025":"2026-05-21",
+  "AVALIAN026":"2026-05-21",
+  "AVALIAN027":"2026-05-21",
+  "AVALIAN028":"2026-05-21",
+  "AVALIAN029":"2026-05-21",
+  "AVALIAN030":"2026-05-21",
+  "AVALIAN031":"2026-05-21",
+  "AVALIAN032":"2026-05-21",
+  "AVALIAN033":"2026-05-21",
+  "AVALIAN034":"2026-05-21",
+  "AVALIAN035":"2026-05-21",
+  "AVALIAN036":"2026-05-21",
+  "AVALIAN037":"2026-05-21",
+  "AVALIAN038":"2026-05-21",
+  "AVALIAN039":"2026-05-21",
+  "AVALIAN040":"2026-05-21",
+  "AVALIAN041":"2026-05-21",
+  "AVALIAN042":"2026-05-21",
+  "AVALIAN043":"2026-05-21",
+  "AVALIAN044":"2026-05-21",
+  "AVALIAN045":"2026-05-21",
+  "AVALIAN046":"2026-05-21",
+  "AVALIAN047":"2026-05-21",
+  "AVALIAN048":"2026-05-21",
+  "AVALIAN049":"2026-05-21"
+};
+var MK = "AVALIAN2024MASTER#";
+var lic = null;
+var ventas = [];
+
+function dias(f) {
+  var h = new Date(); h.setHours(0,0,0,0);
+  var e = new Date(f); e.setHours(0,0,0,0);
+  return Math.floor((e - h) / 86400000);
+}
+
+function entrar() {
+  var c = document.getElementById("ic").value.trim().toUpperCase();
+  var em = document.getElementById("em");
+  em.textContent = "";
+  if (!c) { em.textContent = "Ingresa tu clave."; return; }
+  if (!LIC[c]) { em.textContent = "Clave incorrecta."; return; }
+  var d = dias(LIC[c]);
+  if (d < 0) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("vencida").style.display = "flex";
+    return;
+  }
+  lic = { c: c, d: d, v: LIC[c] };
+  document.getElementById("login").style.display = "none";
+  document.getElementById("app").style.display = "flex";
+  var bv = document.getElementById("bvence");
+  bv.textContent = d <= 10 ? "Vence en " + d + " dias" : "Vence: " + lic.v;
+  bv.className = "tbadge" + (d <= 3 ? " danger" : d <= 10 ? " warn" : "");
+  document.getElementById("busr").textContent = lic.c;
+}
+
+function renovar() {
+  var v = document.getElementById("im").value.trim();
+  if (v !== MK) { document.getElementById("vm").textContent = "Clave maestra incorrecta."; return; }
+  var ne = new Date(); ne.setFullYear(ne.getFullYear() + 1);
+  var ns = ne.toISOString().split("T")[0];
+  for (var k in LIC) { if (dias(LIC[k]) < 0) LIC[k] = ns; }
+  document.getElementById("vencida").style.display = "none";
+  document.getElementById("login").style.display = "flex";
+  document.getElementById("em").textContent = "Renovado. Ingresa tu clave.";
+}
+
+function salir() {
+  lic = null;
+  document.getElementById("ic").value = "";
+  document.getElementById("em").textContent = "";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("login").style.display = "flex";
+}
+
+var TOOLS = {
+  comparador: "comparador.html",
+  cartilla: "cartilla.html",
+  preexistencias: "preexistencias.html",
+  planificador: "planificador.html",
+  trivia: "trivia.html",
+  publicidad: "publicidad.html",
+  instructivo: "instructivo.pdf"
+};
+
+function abrirTool(nombre) {
+  var url = TOOLS[nombre];
+  if (url) window.open(url, "_blank");
+}
+
+function toggleSeccion(id) {
+  var el = document.getElementById(id);
+  el.style.display = (el.style.display === "none" || el.style.display === "") ? "block" : "none";
+  if (id === "sec-ventas" && el.style.display === "block") renderVentas();
+}
+
+function calcular() {
+  var r = parseFloat(document.getElementById("cr").value) || 0;
+  var n = parseFloat(document.getElementById("cn").value) || 0;
+  var d = parseFloat(document.getElementById("cd").value) || 0;
+  var br = r + n, ne = br - d;
+  var res = document.getElementById("resbox");
+  res.style.display = "block";
+  function fmt(x) { return "$" + Math.round(x).toLocaleString("es-AR"); }
+  document.getElementById("rb").textContent = fmt(br);
+  document.getElementById("rn").textContent = fmt(ne);
+  document.getElementById("rj").textContent = fmt(r * 0.11);
+  document.getElementById("ro").textContent = fmt(r * 0.03);
+  document.getElementById("rp").textContent = fmt(r * 0.03);
+  document.getElementById("rd").textContent = fmt(r * 0.01);
+}
+
+function abrirModal() {
+  var h = new Date();
+  document.getElementById("mf").value = h.toISOString().split("T")[0];
+  document.getElementById("modal").className = "modalbg abierto";
+}
+function cerrarModal() { document.getElementById("modal").className = "modalbg"; }
+
+function guardarVenta() {
+  var v = {
+    id: Date.now(),
+    fecha: document.getElementById("mf").value,
+    nombre: document.getElementById("mn").value.trim(),
+    dni: document.getElementById("md").value.trim(),
+    prepaga: document.getElementById("mp").value,
+    plan: document.getElementById("mpl").value.trim(),
+    cuota: parseFloat(document.getElementById("mc").value) || 0,
+    estado: document.getElementById("me").value,
+    pct: parseFloat(document.getElementById("mk").value) || 0,
+    asesor: document.getElementById("ma").value.trim(),
+    obs: document.getElementById("mo").value.trim()
+  };
+  v.com = v.cuota * v.pct / 100;
+  if (!v.nombre || !v.prepaga) { alert("Completa Nombre y Prepaga."); return; }
+  ventas.push(v);
+  cerrarModal();
+  renderVentas();
+  var ids = ["mn","md","mpl","mc","mk","ma","mo"];
+  for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).value = "";
+  document.getElementById("mp").value = "";
+  document.getElementById("me").value = "Activo";
+}
+
+function borrarVenta(id) {
+  if (!confirm("Eliminar esta venta?")) return;
+  for (var i = 0; i < ventas.length; i++) {
+    if (ventas[i].id === id) { ventas.splice(i, 1); break; }
+  }
+  renderVentas();
+}
+
+function fD(f) { if (!f) return "-"; var p = f.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function fM(n) { return "$" + Math.round(n).toLocaleString("es-AR"); }
+
+function renderVentas() {
+  var q = (document.getElementById("vb").value || "").toLowerCase();
+  var fp = document.getElementById("vp").value;
+  var fe = document.getElementById("ve").value;
+  var fil = [];
+  for (var i = 0; i < ventas.length; i++) {
+    var v = ventas[i];
+    var t = (v.nombre + v.prepaga + v.plan + v.asesor).toLowerCase();
+    if ((!q || t.indexOf(q) >= 0) && (!fp || v.prepaga === fp) && (!fe || v.estado === fe))
+      fil.push(v);
+  }
+  var tb = document.getElementById("vtb");
+  if (!fil.length) {
+    tb.innerHTML = "<tr><td colspan='11' class='vacio'>Sin ventas. Haz clic en + Nueva Venta.</td></tr>";
+    updStats(); return;
+  }
+  var h = "";
+  for (var i = 0; i < fil.length; i++) {
+    var v = fil[i];
+    h += "<tr>" +
+      "<td style='color:#555;font-size:11px'>" + (i+1) + "</td>" +
+      "<td>" + fD(v.fecha) + "</td>" +
+      "<td style='font-weight:bold'>" + v.nombre + "</td>" +
+      "<td style='color:#1a8a4a;font-weight:bold'>" + v.prepaga + "</td>" +
+      "<td>" + v.plan + "</td>" +
+      "<td style='text-align:right'>" + fM(v.cuota) + "</td>" +
+      "<td>" + v.estado + "</td>" +
+      "<td style='text-align:center'>" + v.pct + "%</td>" +
+      "<td style='text-align:right;font-weight:bold;color:#1a8a4a'>" + fM(v.com) + "</td>" +
+      "<td style='color:#555;font-size:11px'>" + v.asesor + "</td>" +
+      "<td><button class='bdel' onclick='borrarVenta(" + v.id + ")'>X</button></td>" +
+      "</tr>";
+  }
+  var tc = 0, tm = 0;
+  for (var i = 0; i < fil.length; i++) { tc += fil[i].cuota; tm += fil[i].com; }
+  h += "<tr class='ttot'>" +
+    "<td colspan='5' style='text-align:right;font-size:11px'>TOTALES (" + fil.length + ")</td>" +
+    "<td style='text-align:right'>" + fM(tc) + "</td>" +
+    "<td></td><td></td>" +
+    "<td style='text-align:right'>" + fM(tm) + "</td>" +
+    "<td colspan='2'></td></tr>";
+  tb.innerHTML = h;
+  updStats();
+}
+
+function updStats() {
+  var t = ventas.length, a = 0, tc = 0, tm = 0;
+  for (var i = 0; i < ventas.length; i++) {
+    if (ventas[i].estado === "Activo") a++;
+    tc += ventas[i].cuota; tm += ventas[i].com;
+  }
+  document.getElementById("st").textContent = t;
+  document.getElementById("sa").textContent = a;
+  document.getElementById("sc").textContent = fM(tc);
+  document.getElementById("sk").textContent = fM(tm);
+}
+
+function csvDown() {
+  if (!ventas.length) { alert("No hay ventas registradas."); return; }
+  var cols = ["Nro","Fecha","Cliente","DNI","Prepaga","Plan","Cuota","Estado","Com%","Comision","Asesor","Obs"];
+  var rows = [cols.join(",")];
+  for (var i = 0; i < ventas.length; i++) {
+    var v = ventas[i];
+    rows.push([i+1,fD(v.fecha),v.nombre,v.dni,v.prepaga,v.plan,v.cuota,v.estado,v.pct+"%",v.com.toFixed(2),v.asesor,v.obs]
+      .map(function(c) { return '"' + ("" + (c || "")).replace(/"/g, '""') + '"'; }).join(","));
+  }
+  var blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ventas_" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>

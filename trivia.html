@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia Avalian</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--gd:#007a4d;--gm:#2eaa62;--gl:#6dc46e;--gp:#e8f7ee;--w:#fff;--gr:#f4f7f5;--bd:#cdd8d2;--dk:#1a2e23;--md:#4a6358;--rd:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;background:linear-gradient(145deg,#d8f0e4,#b8e4cc,#98d6b4);min-height:100vh;color:var(--dk)}
+.screen{display:none}.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px 16px}
+.topbar{position:fixed;top:0;left:0;width:100%;background:var(--w);box-shadow:0 2px 12px rgba(0,122,77,.12);display:flex;align-items:center;justify-content:center;padding:12px 24px;z-index:200;gap:12px}
+.topbar-logo{width:40px;height:40px;background:var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;font-family:Montserrat,sans-serif}
+.topbar-name{font-family:Montserrat,sans-serif;font-weight:900;font-size:1.2rem;color:var(--gd);letter-spacing:1px}
+#s-start{padding-top:80px}
+.start-card{background:var(--w);border-radius:24px;box-shadow:0 8px 32px rgba(0,122,77,.14);max-width:580px;width:100%;padding:44px 36px;text-align:center;margin-top:20px}
+.start-icon{width:80px;height:80px;background:var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2.2rem}
+.start-hook{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(1.2rem,3.5vw,1.8rem);color:var(--gd);line-height:1.2;margin-bottom:10px}
+.start-sub{color:var(--md);font-size:.93rem;line-height:1.65;margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px}
+.pill{background:var(--gp);border:1.5px solid var(--gm);border-radius:50px;padding:6px 16px;font-size:.78rem;font-weight:600;color:var(--gd)}
+.btn-main{background:linear-gradient(135deg,var(--gd),var(--gm));color:var(--w);border:none;border-radius:50px;padding:14px 40px;font-family:Montserrat,sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 18px rgba(0,122,77,.35);transition:transform .15s}
+.btn-main:hover{transform:translateY(-2px)}
+#s-quiz{padding-top:80px}
+.quiz-wrap{max-width:700px;width:100%;margin-top:16px}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.plabel{font-size:.78rem;font-weight:600;color:var(--md)}
+.sbadge{background:var(--w);border-radius:50px;padding:4px 14px;font-size:.8rem;font-weight:700;color:var(--gd);box-shadow:0 2px 8px rgba(0,122,77,.1)}
+.progbar{background:rgba(255,255,255,.7);border-radius:50px;height:8px;margin-bottom:16px;overflow:hidden}
+.progfill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gd),var(--gl));transition:width .45s ease}
+.qcard{background:var(--w);border-radius:20px;box-shadow:0 8px 32px rgba(0,122,77,.14);padding:30px 30px 24px}
+.qcat{display:inline-block;background:var(--gp);color:var(--gd);font-size:.7rem;font-weight:700;border-radius:50px;padding:4px 12px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+.qtext{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(.95rem,2.3vw,1.12rem);line-height:1.45;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--gr);border:2px solid var(--bd);border-radius:12px;padding:12px 16px;text-align:left;font-size:.9rem;font-weight:600;color:var(--dk);cursor:pointer;transition:all .15s;line-height:1.4}
+.opt:hover:not(:disabled){background:var(--gp);border-color:var(--gm);color:var(--gd);transform:translateX(3px)}
+.opt.correct{background:#d4f5e2;border-color:var(--gd);color:var(--gd)}
+.opt.wrong{background:#fde8e8;border-color:var(--rd);color:var(--rd)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.55;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e6f9ed;color:#1a5e35;border:1px solid var(--gl)}
+.fb.err{background:#fde8e8;color:#7a1a1a;border:1px solid var(--rd)}
+.fb .ca{font-weight:700;color:var(--gd)}
+.btn-nx{margin-top:18px;background:linear-gradient(135deg,var(--gd),var(--gm));color:var(--w);border:none;border-radius:50px;padding:11px 30px;font-family:Montserrat,sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;display:none;transition:transform .15s}
+.btn-nx.show{display:inline-block}
+.btn-nx:hover{transform:translateY(-2px)}
+#s-result{padding-top:80px}
+.rcard{background:var(--w);border-radius:24px;box-shadow:0 8px 32px rgba(0,122,77,.14);max-width:660px;width:100%;padding:40px 32px;text-align:center;margin-top:20px}
+.rbig{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(2.6rem,8vw,4rem);color:var(--gd);line-height:1}
+.rtitle{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(1.1rem,2.8vw,1.6rem);color:var(--gd);margin:6px 0}
+.rmsg{color:var(--md);font-size:.92rem;line-height:1.6;margin-bottom:24px}
+.sumtable{width:100%;border-collapse:collapse;margin-bottom:24px;text-align:left;font-size:.8rem}
+.sumtable th{background:var(--gp);color:var(--gd);font-weight:700;text-transform:uppercase;font-size:.68rem;letter-spacing:.6px;padding:8px 10px}
+.sumtable td{padding:7px 10px;border-bottom:1px solid #e4efe8;vertical-align:top}
+.sumtable tr:last-child td{border:none}
+.ok{color:var(--gd);font-weight:700}.err{color:var(--rd);font-weight:700}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn-sec{background:var(--w);color:var(--gd);border:2px solid var(--gd);border-radius:50px;padding:11px 26px;font-family:Montserrat,sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-sec:hover{background:var(--gp)}
+@media(max-width:480px){.start-card,.qcard,.rcard{padding:22px 14px}.rbtns{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">AV</div>
+  <span class="topbar-name">avalian</span>
+</div>
+
+<div id="s-start" class="screen active">
+  <div class="start-card">
+    <div class="start-icon">🏥</div>
+    <p class="start-hook">¿CUÁNTO SABÉS DEL PRODUCTO QUE VENDÉS?</p>
+    <p class="start-sub">Trivia de capacitación para asesores comerciales de Avalian. Planes, documentación y patologías preexistentes. ¡Cada ronda trae preguntas distintas!</p>
+    <div class="pills">
+      <span class="pill">📋 15 preguntas por ronda</span>
+      <span class="pill">🎯 Múltiple opción y V/F</span>
+      <span class="pill">🔀 Preguntas aleatorias</span>
+      <span class="pill">📄 Descargá tus resultados en PDF</span>
+    </div>
+    <button class="btn-main" onclick="startQ()">¡Empezar Trivia!</button>
+  </div>
+</div>
+
+<div id="s-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="prow">
+      <span class="plabel" id="qnum">Pregunta 1 de 15</span>
+      <span class="sbadge" id="slive">✅ 0 correctas</span>
+    </div>
+    <div class="progbar"><div class="progfill" id="pf" style="width:0%"></div></div>
+    <div class="qcard">
+      <span class="qcat" id="qcat"></span>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn-nx" id="btn-nx" onclick="nextQ()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<div id="s-result" class="screen">
+  <div class="rcard">
+    <div style="font-size:2.8rem;margin-bottom:8px" id="rem">🏆</div>
+    <p class="rtitle" id="rtitle"></p>
+    <div class="rbig" id="rbig">0</div>
+    <p style="color:var(--md);font-size:.9rem;margin:4px 0 8px">correctas de 15</p>
+    <div style="font-size:1.7rem;letter-spacing:4px;margin-bottom:12px" id="rstars"></div>
+    <p class="rmsg" id="rmsg"></p>
+    <table class="sumtable">
+      <thead><tr><th>#</th><th>Pregunta</th><th>Tu respuesta</th><th>Resultado</th></tr></thead>
+      <tbody id="rtbody"></tbody>
+    </table>
+    <div class="rbtns">
+      <button class="btn-main" onclick="startQ()">🔀 Nueva Ronda</button>
+      <button class="btn-sec" onclick="dlPDF()">📄 Descargar PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q=[
+  {c:"Planes y Coberturas",q:"¿Qué cobertura tiene el Plan Hoy para la internación clínica o quirúrgica simple?",o:["50% SC - ST - SL","100% SC - ST - SL","100% CC - ST - SL","80% SC con tope anual"],a:1,e:"El Plan Hoy cubre la internación clínica o quirúrgica simple al 100% SC (Sin Copago), Sin Tope y Sin Límite."},
+  {c:"Planes y Coberturas",q:"V/F: En el Plan Cerca (AS100), los medicamentos tienen cobertura del 40% sin copago.",o:["Verdadero","Falso"],a:0,e:"Correcto. En el Plan Cerca AS100, los medicamentos tienen cobertura del 40% SC (Sin Copago)."},
+  {c:"Planes y Coberturas",q:"¿Cuántas sesiones de psicoterapia por año cubre el Plan Superior AS300?",o:["30 sesiones CC","48 sesiones SC","45 sesiones (30 SC + 15 CC Especial)","25 sesiones CC"],a:2,e:"El Plan Superior AS300 cubre 45 sesiones: 30 sin copago y 15 con copago especial."},
+  {c:"Planes y Coberturas",q:"En el Plan Selecta AS400, ¿qué porcentaje cubre los medicamentos?",o:["40% precio venta al público","50% precio venta al público","75% precio venta al público","100% SC"],a:1,e:"El Plan Selecta AS400 cubre los medicamentos al 50% del precio de venta al público."},
+  {c:"Planes y Coberturas",q:"V/F: El Plan Clásico Plan 3 cubre la consulta médica en consultorio.",o:["Verdadero","Falso"],a:1,e:"Falso. El Plan Clásico Plan 3 NO tiene cobertura para consulta médica en consultorio."},
+  {c:"Planes y Coberturas",q:"¿Cuál es el rango de edad para ortodoncia en los Planes Selecta (AS400 y AS500)?",o:["Entre 5 y 17 años","Entre 5 y 30 años","Entre 5 y 50 años","Entre 5 y 35 años"],a:2,e:"En el Plan Selecta, la ortodoncia cubre por única vez entre los 5 y 50 años con autorización previa."},
+  {c:"Planes y Coberturas",q:"¿Cuántas sesiones de kinesioterapia por año cubre el Plan Superior AS300?",o:["25 sesiones CC","40 sesiones (25 SC + 15 CC esp)","45 sesiones (30 SC + 15 CC Especial)","35 sesiones CC"],a:2,e:"El Plan Superior AS300 cubre 45 sesiones: 30 sin copago y 15 con copago especial."},
+  {c:"Planes y Coberturas",q:"V/F: En todos los planes de Avalian, el tipo de habitación en internación es individual.",o:["Verdadero","Falso"],a:1,e:"Falso. Por ejemplo, el Plan Cerca (AS100) tiene habitación compartida, no individual."},
+  {c:"Planes y Coberturas",q:"En el Plan Hoy, ¿qué cobertura tienen las prótesis implantables importadas sin alternativa nacional?",o:["100% SC según PMO","Sin cobertura","40% del presupuesto importado de menor valor","50% del presupuesto nacional más bajo"],a:2,e:"En el Plan Hoy, las prótesis implantables importadas tienen cobertura del 40% del presupuesto importado de menor valor."},
+  {c:"Planes y Coberturas",q:"¿Cuántas sesiones de flebología cubre el Plan Cerca AS100 por año?",o:["4 sesiones","6 sesiones","8 sesiones","12 sesiones"],a:2,e:"El Plan Cerca AS100 cubre 8 sesiones de flebología por asociado por año, hasta 2 sesiones mensuales."},
+  {c:"Planes y Coberturas",q:"V/F: El Plan Integral AS200 cubre las consultas médicas con copago (CC).",o:["Verdadero","Falso"],a:0,e:"Verdadero. El Plan Integral AS200 cubre la consulta al 100% pero CON Copago, a diferencia del AS200SC que es Sin Copago."},
+  {c:"Planes y Coberturas",q:"¿Hasta qué edad cubre el acompañante en internación en el Plan Superior?",o:["Hasta 10 años","Hasta 12 años","Hasta 15 años","Sin límite de edad"],a:2,e:"El Plan Superior cubre al 100% el acompañante en internación para menores de hasta 15 años inclusive."},
+  {c:"Planes y Coberturas",q:"En el Plan Selecta AS500, ¿cuántas sesiones de psicoterapia por año están cubiertas?",o:["48 sesiones SC","80 sesiones (60 SC + 20 CC)","70 sesiones (60 SC + 10 CC)","30 sesiones SC"],a:2,e:"El Plan Selecta AS500 cubre 70 sesiones de psicoterapia: 60 sin copago y 10 con copago especial."},
+  {c:"Planes y Coberturas",q:"¿Qué cobertura tiene la hemodiálisis en el Plan Hoy?",o:["Sin cobertura","50% SC","100% SC - ST - SL","Según PMO"],a:2,e:"La hemodiálisis en el Plan Hoy tiene cobertura del 100% SC, Sin Tope y Sin Límite."},
+  {c:"Planes y Coberturas",q:"¿Cuántos meses de permanencia requiere el Plan Hoy para la cirugía refractiva?",o:["6 meses","12 meses","18 meses","24 meses"],a:1,e:"En el Plan Hoy, la cirugía refractiva tiene cobertura a partir de los 12 meses de permanencia."},
+  {c:"Planes y Coberturas",q:"V/F: En el Plan Integral AS200SC la consulta médica en consultorio es Sin Copago.",o:["Verdadero","Falso"],a:0,e:"Verdadero. La variante AS200SC del Plan Integral cubre la consulta médica al 100% sin copago."},
+  {c:"Planes y Coberturas",q:"¿Qué rango de edad cubre la ortodoncia en el Plan Hoy?",o:["5 a 17 años","5 a 30 años","5 a 40 años","5 a 50 años"],a:2,e:"En el Plan Hoy, la ortodoncia cubre entre los 5 y 40 años inclusive con autorización previa."},
+  {c:"Planes y Coberturas",q:"¿Qué rango de edad cubre la ortodoncia en el Plan Superior AS300?",o:["5 a 17 años","5 a 35 años","5 a 40 años","5 a 50 años"],a:1,e:"En el Plan Superior AS300, la ortodoncia cubre por única vez entre los 5 y 35 años inclusive."},
+  {c:"Planes y Coberturas",q:"¿Cuántas sesiones de fonoaudiología por año cubre el Plan Cerca AS100?",o:["15 sesiones CC","20 sesiones SC","25 sesiones CC","30 sesiones SC"],a:2,e:"El Plan Cerca AS100 cubre 25 sesiones de fonoaudiología por asociado por año calendario con copago."},
+  {c:"Planes y Coberturas",q:"¿Qué cobertura tienen los análisis bioquímicos complejos (tomografías, RMN) en el Plan Hoy?",o:["Sin cobertura","50% CC","100% CC","100% SC"],a:2,e:"En el Plan Hoy, los análisis bioquímicos complejos tienen cobertura del 100% con copago (CC)."},
+  {c:"Documentación",q:"¿Cuáles son los documentos OBLIGATORIOS para generar la precarga en todos los segmentos?",o:["Solo DNI","Solicitud de ingreso (DDJJ) y copia/foto del DNI","Recibo de sueldo y DNI","Partida de nacimiento y DNI"],a:1,e:"La documentación obligatoria para todos los segmentos es: (1) Solicitud de ingreso – Declaración Jurada, y (2) Copia o foto del DNI."},
+  {c:"Documentación",q:"V/F: Para adhesión al débito automático, siempre alcanza con la foto del anverso de la tarjeta.",o:["Verdadero","Falso"],a:1,e:"Falso. Si el pago lo realiza un tercero, también se necesita foto del DNI del titular y el formulario GV-F-02.03."},
+  {c:"Documentación",q:"Para ingresar un menor de 12 a 17 años en forma individual, ¿en qué planes está permitido?",o:["En todos los planes","Solo en Clásica y Hoy","Solo en Selecta o Superior (si el menor es titular)","Solo en Integral"],a:2,e:"El ingreso individual de menores de 12 a 17 años solo está permitido en Selecta o Superior, y solo si el menor es titular."},
+  {c:"Documentación",q:"Para hijos de 21 a 25 años sin aportes en el segmento OBLIGATORIO, ¿qué documento adicional se requiere?",o:["Recibo de sueldo","Certificado de nacimiento","Certificado de alumno regular","Testimonio de guarda judicial"],a:2,e:"Para hijos de 21 a 25 años sin aportes en el segmento obligatorio se requiere el certificado de alumno regular."},
+  {c:"Documentación",q:"V/F: El mínimo de cápitas para el Alta Administrativa de una empresa VOLEMP es de 3.",o:["Verdadero","Falso"],a:1,e:"Falso. El límite mínimo de cápitas para el Alta Administrativa de una empresa VOLEMP es de 5 (cinco)."},
+  {c:"Documentación",q:"¿Qué formulario se completa para el ingreso de menores de 12 a 17 años?",o:["GV-F-02.03","GV-F-02.04","GV-F-02.05","Formulario 152"],a:1,e:"Para el ingreso de menores entre 12 y 17 años se debe completar el GV-F-02.04 Ingresos de Menores."},
+  {c:"Documentación",q:"Para un cónyuge monotributista que deriva aportes, ¿qué formularios se requieren?",o:["Solo recibo de sueldo","Formulario 152, Formulario 184 y último pago monotributo","Solo constancia AFIP","Declaración jurada de ingresos"],a:1,e:"Para cónyuges monotributistas: Formulario 152, Formulario 184 y el último pago de monotributo."},
+  {c:"Documentación",q:"V/F: Para ingresos con antecedentes de prótesis mamarias se presenta el formulario GV-F-02.05.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Para ingresos con prótesis mamarias con operación previa se debe presentar el GV-F-02.05."},
+  {c:"Documentación",q:"¿Qué documento reemplaza al DNI del adulto responsable cuando el cuidador es un tutor?",o:["Poder notarial","Testimonio de Guarda Judicial","Certificado de tutela escolar","Acta de adopción"],a:1,e:"En caso de tutela, se debe presentar el Testimonio de Guarda Judicial en lugar del DNI del adulto responsable."},
+  {c:"Documentación",q:"Para el cambio de efector de un asociado OBLIGATORIO, ¿qué documento se adjunta?",o:["Formulario 152","Recibo de sueldo","Solicitud o Nota de ingreso OS","Certificado de residencia"],a:2,e:"Para los casos de cambio de efector se debe adjuntar la Solicitud o Nota de ingreso OS."},
+  {c:"Documentación",q:"V/F: Para el ingreso de un cónyuge en relación de dependencia en el segmento obligatorio, se requiere recibo de sueldo.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Para cónyuges en relación de dependencia que deriven aportes se requiere presentar el recibo de sueldo."},
+  {c:"Documentación",q:"Para asociados OBLEMP, ¿qué documento específico adicional se debe adjuntar?",o:["Recibo de sueldo del empleador","Contrato social donde figure el firmante de la nota de autorización","Formulario 184 de AFIP","Declaración Jurada de ingresos"],a:1,e:"Para casos de OBLEMP se debe adjuntar el contrato social donde figure el firmante de la nota de autorización."},
+  {c:"Patologías Preexistentes",q:"Un postulante declara ACNÉ. ¿Cuál es la resolución para el segmento voluntario?",o:["Enviar al CDA","Precargar y enviar a Administración de Ventas","Enviar a Auditoría Médica","Sin ingreso posible"],a:1,e:"El acné es complejidad simple: se precarga y se envía a Administración de Ventas directamente."},
+  {c:"Patologías Preexistentes",q:"V/F: La Diabetes Mellitus tipo 1 insulinorrequiriente requiere envío al CDA y a Auditoría Médica.",o:["Verdadero","Falso"],a:0,e:"Verdadero. La Diabetes tipo 1 es alta complejidad: CDA, laboratorio e HC, precarga y Auditoría Médica."},
+  {c:"Patologías Preexistentes",q:"Un postulante tiene anginas a repetición CON cirugía. ¿Cuál es el procedimiento?",o:["Enviar al CDA y Auditoría Médica","Precargar y enviar a Administración de Ventas","Depende del segmento","Rechazar el ingreso"],a:1,e:"Anginas con cirugía previa es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"¿Qué estudios se solicitan para el ingreso con Artritis Reumatoidea?",o:["Solo laboratorio","Radiografías y HC","RX, HC, RMN y laboratorio","Ecocardio y Holter"],a:2,e:"Para Artritis Reumatoidea se solicitan: RX, Historia Clínica (HC), RMN y laboratorio."},
+  {c:"Patologías Preexistentes",q:"V/F: El asma leve controlada con medicación tiene ingreso directo sin pasar por CDA.",o:["Verdadero","Falso"],a:0,e:"Verdadero. El asma leve controlado es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"Un postulante tiene HTA leve controlada con 2 drogas sin complicaciones. ¿Qué se hace?",o:["Enviar al CDA obligatoriamente","Precargar y enviar a Administración de Ventas","Solicitar ecocardiograma y enviar a AM","Rechazar el ingreso"],a:1,e:"La HTA leve o moderada controlada sin complicaciones se precarga y envía a Administración de Ventas directamente."},
+  {c:"Patologías Preexistentes",q:"Para el ingreso con Epilepsia, ¿qué instancia decide el tipo de ingreso?",o:["El asesor comercial","Administración de Ventas","Auditoría Médica (AM)","El postulante"],a:2,e:"Para la epilepsia, luego de presentar todos los estudios (RMI, HC neurológica, EEG, etc.), la Auditoría Médica dictamina el ingreso."},
+  {c:"Patologías Preexistentes",q:"V/F: La litiasis vesicular sin cirugía tiene el mismo procedimiento para el segmento voluntario y el obligatorio.",o:["Verdadero","Falso"],a:1,e:"Falso. En voluntario se pide completar la DDJJ antes de precargar; en obligatorio se precarga directamente."},
+  {c:"Patologías Preexistentes",q:"¿Cuál es el procedimiento para una COLECISTECTOMÍA ya realizada?",o:["Enviar al CDA y Auditoría Médica","Precargar y enviar a Administración de Ventas","Solo completar DDJJ","Rechazar"],a:1,e:"Litiasis vesicular CON cirugía previa es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"Para una Dislipemia controlada con medicación estable, ¿cuál es el procedimiento?",o:["Enviar al CDA","Precargar y enviar a Administración de Ventas","Enviar a AM con laboratorio","Depende del segmento"],a:1,e:"Las dislipemias controladas son complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"V/F: La Celiaquía puede ingresar en plan inferior si el grupo familiar tiene 4 o más integrantes.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Se indica el Plan Superior, o se acepta plan inferior cuando el grupo familiar sea de 4 o más integrantes."},
+  {c:"Patologías Preexistentes",q:"Un postulante declara Hipotiroidismo con ecografía normal y sin nódulos. ¿Qué se hace?",o:["Enviar al CDA","Precargar y enviar a Administración de Ventas","Solicitar biopsia y enviar a AM","Completar DDJJ y enviar a AM"],a:1,e:"Hipotiroidismo con ecografía normal y sin nódulos es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"¿Qué estudios se solicitan para el ingreso con Cardiopatía Isquémica?",o:["Solo electrocardiograma","Ecocardiograma y laboratorio","Ergometría, Eco stress, cámara gamma, SPECT, CCG","Holter y Doppler"],a:2,e:"Para cardiopatía isquémica se solicitan: ergometría, eco stress, cámara gamma, SPECT y cinecoronariografía (CCG)."},
+  {c:"Patologías Preexistentes",q:"V/F: El COVID-19 sin internación requiere ser enviado a Auditoría Médica.",o:["Verdadero","Falso"],a:1,e:"Falso. El COVID-19 sin internación es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"Para una Obesidad con IMC entre 32 y 34.99, ¿cuál es el procedimiento?",o:["Enviar al CDA y a Auditoría Médica","Precargar y enviar a Administración de Ventas","Rechazar el ingreso","Completar DDJJ y enviar a AM"],a:1,e:"Obesidad IMC 32-34.99 es complejidad simple: se precarga y envía a Administración de Ventas. IMC mayor a 35 sí va al CDA."},
+  {c:"Patologías Preexistentes",q:"¿Cuál es la resolución para hemorroides CON cirugía en el segmento voluntario?",o:["Enviar al CDA","Precargar y enviar a Administración de Ventas","Depende del dictamen de AM","Completar DDJJ"],a:1,e:"Hemorroides con cirugía previa es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"V/F: El HIV-SIDA puede ingresar directamente a Administración de Ventas sin CDA ni Auditoría Médica.",o:["Verdadero","Falso"],a:1,e:"Falso. El HIV-SIDA es alta complejidad: CDA, laboratorio e HC, precarga y Auditoría Médica."},
+  {c:"Patologías Preexistentes",q:"Una migraña episódica sin observaciones médicas especiales, ¿qué procedimiento tiene?",o:["Enviar al CDA","Completar DDJJ y enviar a AM","Precargar y enviar a Administración de Ventas","Requiere RMN cerebral"],a:2,e:"La migraña episódica sin observaciones especiales es complejidad simple: se precarga y envía a Administración de Ventas."},
+  {c:"Patologías Preexistentes",q:"¿Cuántos días de internación psiquiátrica por año cubre el Plan Hoy?",o:["15 días","20 días","30 días","Sin límite"],a:2,e:"El Plan Hoy cubre 30 días de internación psiquiátrica por año calendario."},
+  {c:"Patologías Preexistentes",q:"V/F: La Fibromialgia tiene ingreso directo sin necesidad de pasar por Auditoría Médica.",o:["Verdadero","Falso"],a:1,e:"Falso. La Fibromialgia requiere completar DDJJ y adjuntar HC; la Auditoría Médica dictamina el tipo de ingreso."},
+  {c:"Patologías Preexistentes",q:"¿Qué se debe hacer ante el ingreso de un postulante con Lupus Eritematoso Sistémico?",o:["Precargar y enviar a Administración de Ventas","Enviar al CDA, solicitar HC y laboratorio, precargar y enviar a AM","Solo completar DDJJ","Rechazar el ingreso"],a:1,e:"El Lupus ES es alta complejidad: CDA, HC y laboratorio, precarga y Auditoría Médica."},
+];
+
+let sel=[],cur=0,pts=0,log_=[];
+function shw(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function startQ(){sel=shuf(Q).slice(0,15);cur=0;pts=0;log_=[];shw('s-quiz');renderQ();}
+function renderQ(){
+  const q=sel[cur];
+  document.getElementById('pf').style.width=(cur/15*100)+'%';
+  document.getElementById('qnum').textContent='Pregunta '+(cur+1)+' de 15';
+  document.getElementById('slive').textContent='✅ '+pts+' correctas';
+  document.getElementById('qcat').textContent=q.c;
+  document.getElementById('qtext').textContent=q.q;
+  const w=document.getElementById('opts');w.innerHTML='';
+  q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>ans(i);w.appendChild(b);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  const nx=document.getElementById('btn-nx');nx.className='btn-nx';nx.textContent=cur===14?'Ver Resultados 🎯':'Siguiente →';
+}
+function ans(i){
+  const q=sel[cur];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const ok=i===q.a;if(ok)pts++;
+  document.querySelectorAll('.opt')[q.a].classList.add('correct');
+  if(!ok)document.querySelectorAll('.opt')[i].classList.add('wrong');
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(ok?'ok':'err');
+  fb.innerHTML=ok?'✅ <strong>¡Correcto!</strong> '+q.e:'❌ <strong>Incorrecto.</strong> La respuesta correcta es: <span class="ca">'+q.o[q.a]+'</span>. '+q.e;
+  log_.push({n:cur+1,q:q.q,u:q.o[i],ok});
+  document.getElementById('btn-nx').classList.add('show');
+}
+function nextQ(){cur++;if(cur>=15){showRes();return;}renderQ();}
+function showRes(){
+  shw('s-result');
+  const p=pts/15;
+  let em,ti,st,ms;
+  if(p===1){em='🏆';ti='¡PERFECTO! Sos un crack de Avalian';st='⭐⭐⭐⭐⭐';ms='Conocés el producto a la perfección. ¡Así se vende con confianza y seguridad!';}
+  else if(p>=.8){em='🥇';ti='¡Excelente resultado!';st='⭐⭐⭐⭐';ms='Manejás muy bien el producto. Repasá los temas donde erraste y vas a ser imbatible.';}
+  else if(p>=.6){em='💪';ti='¡Muy bien! Vas por buen camino';st='⭐⭐⭐';ms='Buen nivel general. Enfocate en los temas con dudas para cerrar mejor cada venta.';}
+  else if(p>=.4){em='📚';ti='En proceso de aprendizaje';st='⭐⭐';ms='Recomendamos repasar los diagramas de cobertura y el listado de patologías.';}
+  else{em='🔍';ti='¡A estudiar más!';st='⭐';ms='No te desanimés. Cada ronda es una oportunidad de aprender. ¡Volvé a intentarlo!';}
+  document.getElementById('rem').textContent=em;
+  document.getElementById('rtitle').textContent=ti;
+  document.getElementById('rbig').textContent=pts;
+  document.getElementById('rstars').textContent=st;
+  document.getElementById('rmsg').textContent=ms;
+  const tb=document.getElementById('rtbody');tb.innerHTML='';
+  log_.forEach(r=>{
+    const tr=document.createElement('tr');
+    const qs=r.q.length>55?r.q.substring(0,55)+'…':r.q;
+    tr.innerHTML='<td>'+r.n+'</td><td>'+qs+'</td><td>'+r.u+'</td><td class="'+(r.ok?'ok':'err')+'">'+(r.ok?'✅ Correcto':'❌ Incorrecto')+'</td>';
+    tb.appendChild(tr);
+  });
+}
+function dlPDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+  doc.setFillColor(0,122,77);doc.rect(0,0,210,28,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('TRIVIA AVALIAN – RESULTADOS',14,12);
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text('¿Cuánto sabés del producto que vendés?',14,20);
+  const d=new Date();doc.text('Fecha: '+d.toLocaleDateString('es-AR')+'  Hora: '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),120,20);
+  doc.setFillColor(232,247,238);doc.roundedRect(14,34,182,22,3,3,'F');
+  doc.setTextColor(0,122,77);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(pts+'/15',105,46,{align:'center'});
+  doc.setFontSize(10);doc.text(document.getElementById('rtitle').textContent,105,53,{align:'center'});
+  let y=62;
+  doc.setFillColor(0,122,77);doc.rect(14,y,182,7,'F');
+  doc.setTextColor(255,255,255);doc.setFontSize(8);doc.setFont('helvetica','bold');
+  doc.text('#',17,y+5);doc.text('Pregunta',25,y+5);doc.text('Tu respuesta',127,y+5);doc.text('Resultado',168,y+5);
+  y+=7;
+  log_.forEach((r,i)=>{
+    if(y+9>282){doc.addPage();y=14;}
+    doc.setFillColor(i%2===0?248:255,i%2===0?252:255,i%2===0?250:255);doc.rect(14,y,182,9,'F');
+    doc.setTextColor(26,46,35);doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+    doc.text(String(r.n),17,y+5.8);
+    doc.text(doc.splitTextToSize(r.q,96)[0],25,y+5.8);
+    doc.text(doc.splitTextToSize(r.u,36)[0],127,y+5.8);
+    if(r.ok){doc.setTextColor(0,122,77);doc.setFont('helvetica','bold');doc.text('Correcto',168,y+5.8);}
+    else{doc.setTextColor(192,57,43);doc.setFont('helvetica','bold');doc.text('Incorrecto',168,y+5.8);}
+    y+=9;
+  });
+  doc.setFillColor(0,122,77);doc.rect(0,285,210,12,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+  doc.text('avalian.com  |  0810 222 72583  |  Cobertura Médica Avalian',105,292,{align:'center'});
+  doc.save('Trivia_Avalian_'+d.toLocaleDateString('es-AR').replace(/\//g,'-')+'.pdf');
+}
+</script>
+</body>
+</html>

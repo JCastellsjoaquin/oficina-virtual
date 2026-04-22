@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social AI Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131a;
+  --surface2: #1c1c27;
+  --border: rgba(255,255,255,0.07);
+  --border-h: rgba(255,255,255,0.14);
+  --text: #f0f0f5;
+  --muted: #7a7a8e;
+  --gold: #f0c040;
+  --gold2: #ff9a3c;
+  --fb: #1877F2;
+  --ig: #E1306C;
+  --li: #0A66C2;
+  --r: 14px;
+  --rl: 20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 10%,rgba(24,119,242,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 35% at 80% 80%,rgba(225,48,108,.07) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+
+/* HEADER */
+header{text-align:center;padding:2.5rem 0 3rem;}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;padding:5px 16px;font-size:11px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-bottom:1.4rem;}
+.badge span{color:var(--gold);}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:.9rem;background:linear-gradient(135deg,#f0f0f5 30%,#7a7a8e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sub{color:var(--muted);font-size:1rem;line-height:1.65;max-width:500px;margin:0 auto;font-weight:300;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem;}
+.step-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:12px;padding:1rem 1.3rem;border-bottom:1px solid var(--border);}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;color:#0a0a0f;flex-shrink:0;}
+.step-head h3{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;}
+.step-body{padding:1.3rem;}
+
+/* Upload */
+.drop-zone{border:2px dashed var(--border);border-radius:var(--r);padding:2.2rem 1.5rem;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.drop-zone:hover,.drop-zone.over{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.03);}
+.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.drop-icon{font-size:2rem;margin-bottom:.7rem;}
+.drop-zone h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+.drop-zone p{color:var(--muted);font-size:.82rem;}
+.preview-row{display:none;align-items:center;gap:1rem;background:var(--surface2);border-radius:10px;padding:.85rem 1rem;}
+.preview-row.on{display:flex;}
+.prev-img{width:54px;height:54px;border-radius:9px;object-fit:cover;border:1px solid var(--border);}
+.prev-info{flex:1;min-width:0;}
+.prev-name{font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prev-size{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.btn-rm{background:rgba(255,80,80,.1);border:none;border-radius:7px;color:#ff6b6b;cursor:pointer;font-size:17px;width:33px;height:33px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.btn-rm:hover{background:rgba(255,80,80,.2);}
+
+/* Form fields */
+label.lbl{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:500;margin-bottom:.55rem;}
+input[type=text],select,textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.92rem;padding:.7rem 1rem;outline:none;transition:border .2s;}
+input[type=text]:focus,select:focus,textarea:focus{border-color:rgba(240,192,64,.4);}
+select option{background:#1c1c27;}
+textarea{resize:vertical;min-height:80px;line-height:1.5;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.field{margin-bottom:1rem;}
+.field:last-child{margin-bottom:0;}
+
+/* Network buttons */
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.net-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r);padding:1rem;cursor:pointer;text-align:center;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;overflow:hidden;}
+.net-btn::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.net-btn.fb::after{background:radial-gradient(ellipse at 50% 0%,rgba(24,119,242,.14) 0%,transparent 70%);}
+.net-btn.ig::after{background:radial-gradient(ellipse at 50% 0%,rgba(225,48,108,.14) 0%,transparent 70%);}
+.net-btn.li::after{background:radial-gradient(ellipse at 50% 0%,rgba(10,102,194,.14) 0%,transparent 70%);}
+.net-btn:hover::after,.net-btn.active::after{opacity:1;}
+.net-btn:hover{border-color:var(--border-h);transform:translateY(-2px);}
+.net-btn.fb.active{border-color:var(--fb);box-shadow:0 0 0 1px var(--fb),0 4px 22px rgba(24,119,242,.2);}
+.net-btn.ig.active{border-color:var(--ig);box-shadow:0 0 0 1px var(--ig),0 4px 22px rgba(225,48,108,.2);}
+.net-btn.li.active{border-color:var(--li);box-shadow:0 0 0 1px var(--li),0 4px 22px rgba(10,102,194,.2);}
+.net-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.net-btn.fb .net-icon{background:rgba(24,119,242,.15);}
+.net-btn.ig .net-icon{background:rgba(225,48,108,.15);}
+.net-btn.li .net-icon{background:rgba(10,102,194,.15);}
+.net-name{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;position:relative;z-index:1;}
+.net-tag{font-size:.68rem;color:var(--muted);position:relative;z-index:1;}
+
+/* Generate button */
+.gen-btn{width:100%;padding:1.05rem;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:var(--r);font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#0a0a0f;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:1.5rem;}
+.gen-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(240,192,64,.3);}
+.gen-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+/* RESULTS */
+.results{display:none;flex-direction:column;gap:1.5rem;margin-top:2rem;animation:fadeUp .5s ease;}
+.results.on{display:flex;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;}
+.rcard-head{display:flex;align-items:center;gap:11px;padding:1rem 1.3rem;border-bottom:1px solid var(--border);}
+.rcard-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.rcard-head h2{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;flex:1;}
+.rcard-body{padding:1.3rem;}
+
+.slabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.65rem;font-weight:500;display:flex;align-items:center;gap:5px;}
+.rtext{font-size:.92rem;line-height:1.75;background:var(--surface2);border-radius:10px;padding:.95rem 1.1rem;margin-bottom:1.2rem;white-space:pre-wrap;word-break:break-word;}
+.htags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.1rem;}
+.htag{font-size:.8rem;padding:5px 13px;border-radius:100px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.htag:hover{transform:translateY(-1px);}
+.htag.fb{background:rgba(24,119,242,.12);color:#6baeff;border-color:rgba(24,119,242,.2);}
+.htag.ig{background:rgba(225,48,108,.12);color:#ff7aac;border-color:rgba(225,48,108,.2);}
+.htag.li{background:rgba(10,102,194,.12);color:#6ba8f5;border-color:rgba(10,102,194,.2);}
+
+.seg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.2rem;}
+.seg-item{background:var(--surface2);border-radius:10px;padding:.8rem .95rem;}
+.seg-key{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px;}
+.seg-val{font-size:.86rem;font-weight:500;line-height:1.4;}
+
+.tips-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.tips-list li{font-size:.87rem;color:#c8c8d8;line-height:1.55;display:flex;align-items:flex-start;gap:8px;}
+.tips-list li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:1px;}
+
+.copy-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;color:var(--muted);cursor:pointer;font-size:11px;padding:5px 12px;transition:all .2s;font-family:'DM Sans',sans-serif;font-weight:500;display:inline-flex;align-items:center;gap:5px;}
+.copy-btn:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.copy-btn.ok{color:#4ade80;border-color:rgba(74,222,128,.3);}
+
+.divider{height:1px;background:var(--border);margin:.2rem 0 1.2rem;}
+
+.alg-box{background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:.9rem 1rem;margin-bottom:1.2rem;font-size:.87rem;line-height:1.6;color:#c8c8d8;}
+
+@media(max-width:600px){
+  .net-grid{grid-template-columns:1fr;}
+  .grid2{grid-template-columns:1fr;}
+  .seg-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="badge">✦ <span>Social AI Studio</span> — Estrategia de contenido</div>
+  <h1>De tu flyer a<br><em>leads de calidad.</em></h1>
+  <p class="sub">Completá los datos de tu campaña, elegí la red social y te generamos el texto, hashtags y segmentación paga optimizada.</p>
+</header>
+
+<div class="steps">
+
+  <!-- STEP 1: Flyer -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <h3>Subí tu flyer (opcional — para referencia visual)</h3>
+    </div>
+    <div class="step-body">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="drop-icon">🖼️</div>
+        <h4>Arrastrá tu flyer aquí</h4>
+        <p>o hacé clic para seleccionarlo · PNG, JPG, WEBP</p>
+      </div>
+      <div class="preview-row" id="prevRow">
+        <img class="prev-img" id="prevImg" src="" alt="">
+        <div class="prev-info">
+          <div class="prev-name" id="prevName">—</div>
+          <div class="prev-size" id="prevSize">—</div>
+        </div>
+        <button class="btn-rm" id="btnRm">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Info -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <h3>Contanos sobre tu negocio y campaña</h3>
+    </div>
+    <div class="step-body">
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl">Rubro / industria *</label>
+          <select id="rubro">
+            <option value="">— Seleccioná —</option>
+            <option value="gastronomia">Gastronomía / Restaurante / Bar</option>
+            <option value="moda">Moda / Indumentaria / Accesorios</option>
+            <option value="salud">Salud / Bienestar / Fitness</option>
+            <option value="belleza">Belleza / Estética / Peluquería</option>
+            <option value="inmobiliaria">Inmobiliaria / Real Estate</option>
+            <option value="educacion">Educación / Cursos / Capacitación</option>
+            <option value="tecnologia">Tecnología / Software / App</option>
+            <option value="servicios">Servicios profesionales / Consultoría</option>
+            <option value="retail">Retail / Comercio / Tienda</option>
+            <option value="turismo">Turismo / Viajes / Hotelería</option>
+            <option value="automotriz">Automotriz / Vehículos</option>
+            <option value="construccion">Construcción / Arquitectura / Diseño</option>
+            <option value="entretenimiento">Entretenimiento / Eventos / Cultura</option>
+            <option value="ong">ONG / Causa social</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl">Nombre del negocio / marca *</label>
+          <input type="text" id="marca" placeholder="Ej: Café del Centro, TechSol, FitLife...">
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">¿Qué estás promocionando? *</label>
+        <input type="text" id="promo" placeholder="Ej: 30% de descuento en ropa de verano, Curso de marketing digital, Apertura de nuevo local...">
+      </div>
+      <div class="field">
+        <label class="lbl">¿Cuál es tu objetivo principal?</label>
+        <select id="objetivo">
+          <option value="ventas">Generar ventas directas</option>
+          <option value="leads">Captar leads / consultas</option>
+          <option value="visitas">Llevar tráfico a mi web o local</option>
+          <option value="marca">Aumentar reconocimiento de marca</option>
+          <option value="eventos">Promocionar un evento</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl">Público objetivo</label>
+          <input type="text" id="publico" placeholder="Ej: Mujeres 25-40 años, empresas PyME...">
+        </div>
+        <div class="field">
+          <label class="lbl">Zona geográfica</label>
+          <input type="text" id="zona" placeholder="Ej: Córdoba Capital, Buenos Aires, Argentina...">
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">Presupuesto mensual en publicidad (USD)</label>
+        <select id="presupuesto">
+          <option value="bajo">Menos de $100</option>
+          <option value="medio" selected>$100 – $500</option>
+          <option value="alto">$500 – $2.000</option>
+          <option value="premium">Más de $2.000</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Red -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <h3>Elegí la red social</h3>
+    </div>
+    <div class="step-body">
+      <div class="net-grid">
+        <button class="net-btn fb" data-net="facebook">
+          <div class="net-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </div>
+          <div class="net-name">Facebook</div>
+          <div class="net-tag">Alcance masivo · Leads</div>
+        </button>
+        <button class="net-btn ig" data-net="instagram">
+          <div class="net-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><path fill="url(#ig)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="net-name">Instagram</div>
+          <div class="net-tag">Visual · Engagement</div>
+        </button>
+        <button class="net-btn li" data-net="linkedin">
+          <div class="net-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div class="net-name">LinkedIn</div>
+          <div class="net-tag">B2B · Profesional</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button class="gen-btn" id="genBtn" disabled>
+  ✦ &nbsp;Generar estrategia de contenido
+</button>
+
+<!-- RESULTS -->
+<div class="results" id="results"></div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const rubros = {
+  gastronomia:{emoji:'🍽️',kw:['gastronomia','foodie','restaurante','comida','chef','cocina','menu','delivery','brunch','cafeteria'],tone:'cálido y apetitoso'},
+  moda:{emoji:'👗',kw:['moda','fashion','style','tendencia','outfit','ropa','indumentaria','looks','coleccion','streetstyle'],tone:'aspiracional y visual'},
+  salud:{emoji:'💪',kw:['salud','bienestar','fitness','gym','workout','saludable','nutricion','ejercicio','vida','deporte'],tone:'motivador y energético'},
+  belleza:{emoji:'✨',kw:['belleza','estetica','beauty','skincare','makeup','peluqueria','cabello','tratamiento','glow','spa'],tone:'sofisticado y sensorial'},
+  inmobiliaria:{emoji:'🏠',kw:['inmobiliaria','realestate','propiedad','casa','departamento','inversion','hogar','metros','alquiler','venta'],tone:'confiable y aspiracional'},
+  educacion:{emoji:'📚',kw:['educacion','aprendizaje','curso','capacitacion','formacion','habilidades','certificacion','online','conocimiento','futuro'],tone:'inspirador y profesional'},
+  tecnologia:{emoji:'💻',kw:['tecnologia','tech','software','digital','innovacion','startup','app','automatizacion','ia','soluciones'],tone:'innovador y preciso'},
+  servicios:{emoji:'🤝',kw:['servicios','consultoria','profesional','negocio','empresa','soluciones','asesoramiento','resultado','estrategia','experto'],tone:'profesional y confiable'},
+  retail:{emoji:'🛍️',kw:['oferta','descuento','compras','tienda','producto','calidad','precio','coleccion','novedad','sale'],tone:'dinámico y tentador'},
+  turismo:{emoji:'✈️',kw:['viaje','turismo','destino','escapada','aventura','travel','vacaciones','hotel','experiencia','descubri'],tone:'evocador y soñador'},
+  automotriz:{emoji:'🚗',kw:['autos','vehiculos','automotriz','0km','financiacion','cuotas','tecnologia','seguridad','rendimiento','modelo'],tone:'dinámico y aspiracional'},
+  construccion:{emoji:'🏗️',kw:['construccion','arquitectura','diseño','obra','hogar','espacio','calidad','materiales','proyecto','reforma'],tone:'sólido y confiable'},
+  entretenimiento:{emoji:'🎉',kw:['evento','show','experiencia','entretenimiento','cultura','arte','musica','diversión','comunidad','vibra'],tone:'energético y convocante'},
+  ong:{emoji:'💚',kw:['solidaridad','comunidad','causa','voluntariado','impacto','social','ayuda','transformacion','juntos','futuro'],tone:'emotivo y comprometido'},
+  otro:{emoji:'⭐',kw:['novedad','calidad','servicio','oferta','especial','exclusivo','premium','profesional','confianza','resultado'],tone:'versátil y atractivo'}
+};
+
+const netData = {
+  facebook:{
+    name:'Facebook',cls:'fb',color:'#1877F2',bg:'rgba(24,119,242,.12)',icon:'📘',
+    hashtagCount:15,
+    postIntro:['¡Atención, ', '¡No te pierdas esto, ', '✨ Grandes noticias para ', '🔥 Llegó lo que estabas esperando, '],
+    formato:'Publicación de imagen + texto largo (hasta 63.206 caracteres). Ideal carrusel o video corto para mayor alcance orgánico.',
+    horario:'Martes a jueves: 13 a 15 hs y 19 a 21 hs. Evitar domingos a la mañana.',
+    algoritmo:'El algoritmo de Facebook (EdgeRank + ML) prioriza publicaciones que generan comentarios y conversaciones genuinas. Penaliza el clickbait y los links externos en el cuerpo del post. Publicá el link en los comentarios para no perder alcance.',
+    tips:[
+      'Usá la pregunta al final del post para disparar comentarios — el algoritmo lo premia con más alcance.',
+      'Subí el video o imagen de forma nativa (no compartas desde YouTube o Drive).',
+      'Respondé todos los comentarios en la primera hora — eso le dice al algoritmo que tu post está activo.',
+      'Usá Facebook Audience Insights para validar el tamaño de tu audiencia antes de invertir.',
+      'Probá el formato Carrusel: tiene el mejor CTR en campañas de conversión.',
+      'Creá un Evento de Facebook si tu promo tiene fecha límite — genera recordatorios automáticos.'
+    ],
+    segmentacion:{
+      plataforma:'Facebook Ads Manager',
+      formato_anuncio:'Imagen única, Carrusel o Video (menos de 15 seg para mayor retención)',
+      puja:'CPC (costo por clic) para tráfico; CPM para brand awareness; CPA para conversiones',
+      publico_extra:'Lookalike Audiences 1-3% basadas en tu lista de clientes o visitantes del sitio',
+      remarketing:'Pixel de Facebook instalado en tu web para retargeting de visitantes',
+      exclusion:'Excluir a clientes actuales del conjunto de anuncios de captación'
+    }
+  },
+  instagram:{
+    name:'Instagram',cls:'ig',color:'#E1306C',bg:'rgba(225,48,108,.12)',icon:'📸',
+    hashtagCount:20,
+    postIntro:['✨ ', '🔥 ', '💥 ¡Nuevo! ', '👀 '],
+    formato:'Imagen cuadrada (1080x1080) o vertical (1080x1350). Para Reels: 9:16 vertical. El caption puede tener hasta 2.200 caracteres pero se corta a las 3 líneas — el gancho inicial es clave.',
+    horario:'Lunes, miércoles y viernes: 11 a 13 hs y 19 a 21 hs. Stories: cualquier hora del día.',
+    algoritmo:'Instagram prioriza el contenido con alto engagement en las primeras 2 horas. Los Reels tienen el mayor alcance orgánico actual. El algoritmo mide: tiempo de visualización, guardados, compartidos y comentarios (en ese orden de importancia). Los hashtags mixtos (masivos + de nicho) amplían el descubrimiento.',
+    tips:[
+      'Los "guardados" son la señal más fuerte para el algoritmo — creá contenido que la gente quiera guardar.',
+      'Usá entre 20-25 hashtags mixtos: 5 masivos (+500k), 10 medianos (10k-500k), 5-10 de nicho (-10k).',
+      'Publicá un Reel aunque sea simple — el alcance orgánico es 3x mayor que una imagen estática.',
+      'Las Stories con sticker de pregunta o encuesta aumentan la interacción y mejoran tu posicionamiento.',
+      'El primer comentario de tu propio post con más hashtags o contexto ayuda al alcance.',
+      'Usá la función "Collab" con otros creadores o marcas para duplicar el alcance del post.'
+    ],
+    segmentacion:{
+      plataforma:'Meta Ads Manager (Instagram)',
+      formato_anuncio:'Reels Ads, Stories Ads o Feed (imagen/carrusel)',
+      puja:'Optimización para "Alcance" o "Interacciones" en branding; "Conversiones" o "Mensajes" para leads',
+      publico_extra:'Segmentación por intereses visuales, comportamiento de compra online y lookalike audiences',
+      remarketing:'Retargeting a usuarios que interactuaron con tu perfil o posts en los últimos 30 días',
+      exclusion:'Excluir seguidores actuales en campañas de adquisición para llegar a público nuevo'
+    }
+  },
+  linkedin:{
+    name:'LinkedIn',cls:'li',color:'#0A66C2',bg:'rgba(10,102,194,.12)',icon:'💼',
+    hashtagCount:5,
+    postIntro:['Quiero compartir algo importante con mi red. ', 'Una reflexión que vale la pena leer. ', 'Algo que aprendimos y queremos compartir. ', 'Hay una oportunidad que no podés dejar pasar. '],
+    formato:'Post de texto + imagen (1200x627px). El texto puede tener hasta 3.000 caracteres. El "Ver más" aparece a los 210 caracteres — el gancho inicial es crítico. Los documentos PDF tipo carrusel tienen altísimo engagement.',
+    horario:'Martes a jueves: 8 a 10 hs y 12 a 13 hs. Lunes a la mañana también funciona bien. Evitar fines de semana.',
+    algoritmo:'El algoritmo de LinkedIn evalúa el contenido en 3 fases: primero lo muestra a una muestra pequeña, mide el engagement, y si supera el umbral lo amplifica. Penaliza los links externos en el cuerpo del post. Los comentarios largos y reflexivos valen más que los likes. El contenido personal + profesional supera al puramente corporativo.',
+    tips:[
+      'Empezá el post con una frase que genere curiosidad o un dato impactante — es lo único que se ve antes del "Ver más".',
+      'Nunca pongas el link en el cuerpo del post — poné "Link en comentarios" y lo publicás abajo.',
+      'Los documentos PDF subidos como carrusel tienen 3x más alcance que las imágenes estáticas.',
+      'Etiquetá a personas relevantes (no a empresas) para amplificar el alcance de forma orgánica.',
+      'Usá máximo 3-5 hashtags muy específicos de tu industria — LinkedIn no funciona como Instagram.',
+      'Respondé cada comentario con una respuesta de al menos 2 oraciones para activar el algoritmo.'
+    ],
+    segmentacion:{
+      plataforma:'LinkedIn Campaign Manager',
+      formato_anuncio:'Sponsored Content (imagen/carrusel/video), Message Ads o Lead Gen Forms nativos',
+      puja:'CPC para tráfico; CPM para brand awareness. El CPL (costo por lead) suele ser mayor pero la calidad también.',
+      publico_extra:'Segmentación por cargo, industria, tamaño de empresa, función laboral y nivel de seniority',
+      remarketing:'Retargeting a visitantes del sitio web vía Insight Tag de LinkedIn',
+      exclusion:'Excluir empleados de tu propia empresa y competidores del targeting'
+    }
+  }
+};
+
+const objetivos = {
+  ventas:{cta:'¡Comprá ahora!',gancho:'oferta irresistible',foco:'conversión directa'},
+  leads:{cta:'¡Consultá gratis!',gancho:'solución a un problema',foco:'captación de contactos'},
+  visitas:{cta:'¡Visitanos!',gancho:'invitación cercana',foco:'tráfico y presencia'},
+  marca:{cta:'Seguinos para más',gancho:'historia de marca',foco:'reconocimiento'},
+  eventos:{cta:'¡Reservá tu lugar!',gancho:'urgencia y exclusividad',foco:'inscripciones'}
+};
+
+const presupuestos = {
+  bajo:{recom:'Comenzar con Facebook/Instagram con segmentación geográfica muy acotada. Priorizar el objetivo "Alcance" o "Interacciones". Testar con conjuntos de $5-10/día durante 7 días antes de escalar.',budgetTip:'Con menos de $100/mes, concentrá todo en UNA sola red y UNA sola segmentación. Menos es más.'},
+  medio:{recom:'Dividir el presupuesto: 60% en conversiones/leads, 40% en remarketing. Correr A/B test de creatividades. Escalar los conjuntos ganadores semana a semana.',budgetTip:'Con $100-500/mes podés correr campañas de tráfico + remarketing en simultáneo. Es el rango ideal para empezar a ver resultados consistentes.'},
+  alto:{recom:'Funnel completo: TOFU (awareness) → MOFU (consideración) → BOFU (conversión). Lookalike audiences + remarketing + retargeting. Testear videos cortos vs imágenes.',budgetTip:'Con $500-2000/mes podés armar un funnel completo de 3 etapas. Invertí en un buen creativo — es lo que más impacta en el CPL.'},
+  premium:{recom:'Estrategia multicanal completa. Automatizaciones de remarketing. Segmentación avanzada con datos de CRM. Campaña siempre activa + burst campaigns por lanzamientos.',budgetTip:'Con más de $2000/mes necesitás un media buyer dedicado y tracking de conversiones avanzado. El foco debe estar en el ROAS, no en el CPM.'}
+};
+
+// ── UI STATE ──────────────────────────────────────────────────────────────────
+let selNet = null;
+
+document.querySelectorAll('.net-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.net-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    selNet = b.dataset.net;
+    checkReady();
+  });
+});
+
+['rubro','marca','promo'].forEach(id => {
+  document.getElementById(id).addEventListener('input', checkReady);
+  document.getElementById(id).addEventListener('change', checkReady);
+});
+
+function checkReady(){
+  const ok = selNet && document.getElementById('rubro').value && document.getElementById('marca').value.trim() && document.getElementById('promo').value.trim();
+  document.getElementById('genBtn').disabled = !ok;
+}
+
+// Upload
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const prevRow = document.getElementById('prevRow');
+dropZone.addEventListener('dragover', e=>{e.preventDefault();dropZone.classList.add('over');});
+dropZone.addEventListener('dragleave', ()=>dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e=>{e.preventDefault();dropZone.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadFile(f);});
+fileInput.addEventListener('change', ()=>{if(fileInput.files[0])loadFile(fileInput.files[0]);});
+document.getElementById('btnRm').addEventListener('click',()=>{
+  fileInput.value='';prevRow.classList.remove('on');dropZone.style.display='';
+});
+function loadFile(f){
+  const r=new FileReader();
+  r.onload=e=>{
+    document.getElementById('prevImg').src=e.target.result;
+    document.getElementById('prevName').textContent=f.name;
+    document.getElementById('prevSize').textContent=(f.size/1024).toFixed(1)+' KB';
+    prevRow.classList.add('on');dropZone.style.display='none';
+  };r.readAsDataURL(f);
+}
+
+// ── GENERATE ──────────────────────────────────────────────────────────────────
+document.getElementById('genBtn').addEventListener('click', generate);
+
+function generate(){
+  const rubroKey = document.getElementById('rubro').value;
+  const marca    = document.getElementById('marca').value.trim();
+  const promo    = document.getElementById('promo').value.trim();
+  const objetivo = document.getElementById('objetivo').value;
+  const publico  = document.getElementById('publico').value.trim() || 'público general';
+  const zona     = document.getElementById('zona').value.trim() || 'Argentina';
+  const presup   = document.getElementById('presupuesto').value;
+  const net      = netData[selNet];
+  const rubro    = rubros[rubroKey];
+  const obj      = objetivos[objetivo];
+  const budg     = presupuestos[presup];
+
+  const post    = buildPost(net, rubro, marca, promo, obj, zona, publico);
+  const tags    = buildHashtags(net, rubro, zona, promo);
+  const segData = buildSegmentacion(net, rubro, publico, zona, objetivo, obj);
+
+  renderResults(net, rubro, marca, promo, post, tags, segData, budg, obj);
+}
+
+function buildPost(net, rubro, marca, promo, obj, zona, publico){
+  const intro = net.postIntro[Math.floor(Math.random()*net.postIntro.length)];
+  const emoji = rubro.emoji;
+
+  if(selNet === 'facebook'){
+    return `${intro}${publico} de ${zona}! ${emoji}\n\n` +
+      `En ${marca} tenemos algo especial para vos: ${promo}.\n\n` +
+      `Sabemos que buscás ${obj.gancho}, y esta es exactamente la oportunidad que necesitás.\n\n` +
+      `✅ Calidad garantizada\n✅ Atención personalizada\n✅ ${zona} y alrededores\n\n` +
+      `No dejes pasar esta oportunidad. ${obj.cta}\n\n` +
+      `📩 Escribinos por privado o dejá tu comentario y te contactamos.\n` +
+      `📍 ${zona}`;
+  }
+  if(selNet === 'instagram'){
+    return `${intro}${emoji}\n\n` +
+      `${promo} — y lo estamos haciendo realidad en ${marca}.\n\n` +
+      `Si sos de ${zona} y buscás ${obj.gancho}, esto es para vos. 👇\n\n` +
+      `🔗 Link en bio para más info.\n` +
+      `💬 Comentá "INFO" y te respondemos al toque.\n\n` +
+      `Guardá este post para no olvidarlo ${emoji}`;
+  }
+  // linkedin
+  return `${intro}\n\n` +
+    `En ${marca} estamos lanzando: ${promo}.\n\n` +
+    `Trabajamos todos los días para aportar valor a ${publico} en ${zona}. Este lanzamiento es el resultado de escuchar a nuestra comunidad y entender qué necesitan.\n\n` +
+    `Si tu empresa o equipo busca ${obj.gancho}, me gustaría que conectemos.\n\n` +
+    `¿Conocés a alguien que pueda beneficiarse? Etiquetalo en los comentarios. 👇\n\n` +
+    `(Link completo en el primer comentario)`;
+}
+
+function buildHashtags(net, rubro, zona, promo){
+  const zonaNorm = zona.toLowerCase().replace(/\s+/g,'');
+  const base = [...rubro.kw];
+  const geo = [zonaNorm, 'argentina', 'emprendedores'];
+  const genericos = ['marketing','publicidad','redes','leads','negocio','emprendimiento','pyme','oferta','novedad','lanzamiento','descuento','promo','calidad','servicios'];
+  const all = [...base, ...geo, ...genericos];
+  const shuffled = all.sort(()=>Math.random()-.5);
+  return shuffled.slice(0, net.hashtagCount);
+}
+
+function buildSegmentacion(net, rubro, publico, zona, objetivo, obj){
+  return {
+    publico: publico,
+    zona: zona,
+    objetivo: obj.foco,
+    cta: obj.cta,
+    segPlatform: net.segmentacion.plataforma,
+    formato: net.segmentacion.formato_anuncio,
+    puja: net.segmentacion.puja,
+    publico_extra: net.segmentacion.publico_extra,
+    remarketing: net.segmentacion.remarketing,
+    exclusion: net.segmentacion.exclusion
+  };
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function renderResults(net, rubro, marca, promo, post, tags, seg, budg, obj){
+  const tagsHtml = tags.map(t=>`<span class="htag ${net.cls}" onclick="copyOne('#'+this.textContent.replace('#',''),this)">#${t}</span>`).join('');
+  const tipsHtml = net.tips.map(t=>`<li>${t}</li>`).join('');
+
+  document.getElementById('results').innerHTML = `
+
+    <!-- POST -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <div class="rcard-icon" style="background:${net.bg}">${net.icon}</div>
+        <h2>Texto del post para ${net.name}</h2>
+        <button class="copy-btn" onclick="copyFull('postTxt',this)">⧉ Copiar</button>
+      </div>
+      <div class="rcard-body">
+        <div class="slabel">✦ Post listo para publicar</div>
+        <div class="rtext" id="postTxt">${post}</div>
+        <div class="slabel">✦ Hashtags recomendados <span style="font-size:.68rem;color:var(--muted);text-transform:none;letter-spacing:0">(clic para copiar uno)</span></div>
+        <div class="htags">${tagsHtml}</div>
+        <button class="copy-btn" onclick="copyAll(${JSON.stringify(tags)},this)">⧉ Copiar todos</button>
+        <div class="divider" style="margin-top:1.2rem"></div>
+        <div class="slabel">✦ Formato recomendado</div>
+        <div class="alg-box">${net.formato}</div>
+        <div class="slabel">✦ Mejor horario para publicar</div>
+        <div class="alg-box">${net.horario}</div>
+      </div>
+    </div>
+
+    <!-- SEGMENTACIÓN -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <div class="rcard-icon" style="background:${net.bg}">🎯</div>
+        <h2>Segmentación paga — ${net.segmentacion.plataforma}</h2>
+      </div>
+      <div class="rcard-body">
+        <div class="seg-grid">
+          <div class="seg-item"><div class="seg-key">Público objetivo</div><div class="seg-val">${seg.publico}</div></div>
+          <div class="seg-item"><div class="seg-key">Zona geográfica</div><div class="seg-val">${seg.zona}</div></div>
+          <div class="seg-item"><div class="seg-key">Objetivo de campaña</div><div class="seg-val">${seg.objetivo}</div></div>
+          <div class="seg-item"><div class="seg-key">Llamada a la acción</div><div class="seg-val">${seg.cta}</div></div>
+          <div class="seg-item"><div class="seg-key">Formato de anuncio</div><div class="seg-val">${seg.formato}</div></div>
+          <div class="seg-item"><div class="seg-key">Estrategia de puja</div><div class="seg-val">${seg.puja}</div></div>
+        </div>
+        <div class="slabel">✦ Audiencias adicionales recomendadas</div>
+        <div class="alg-box">${seg.publico_extra}</div>
+        <div class="slabel">✦ Remarketing</div>
+        <div class="alg-box">${seg.remarketing}</div>
+        <div class="slabel">✦ Exclusiones sugeridas</div>
+        <div class="alg-box">${seg.exclusion}</div>
+      </div>
+    </div>
+
+    <!-- ALGORITMO -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <div class="rcard-icon" style="background:${net.bg}">⚙️</div>
+        <h2>Cómo funciona el algoritmo de ${net.name}</h2>
+      </div>
+      <div class="rcard-body">
+        <div class="alg-box" style="margin-bottom:1.2rem">${net.algoritmo}</div>
+        <div class="slabel">✦ Tips para maximizar el alcance orgánico y pago</div>
+        <ul class="tips-list">${tipsHtml}</ul>
+      </div>
+    </div>
+
+    <!-- PRESUPUESTO -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <div class="rcard-icon" style="background:rgba(240,192,64,.12)">💰</div>
+        <h2>Estrategia según tu presupuesto</h2>
+      </div>
+      <div class="rcard-body">
+        <div class="slabel">✦ Recomendación general</div>
+        <div class="alg-box" style="margin-bottom:1.2rem">${budg.recom}</div>
+        <div class="slabel">✦ Consejo clave</div>
+        <div class="alg-box" style="border-color:var(--gold)">${budg.budgetTip}</div>
+      </div>
+    </div>
+
+  `;
+
+  const r = document.getElementById('results');
+  r.classList.add('on');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyOne(text, el){
+  navigator.clipboard.writeText(text).then(()=>{
+    const o=el.textContent; el.style.opacity='.5';
+    setTimeout(()=>el.style.opacity='1',700);
+  });
+}
+function copyFull(id, btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    const o=btn.textContent; btn.textContent='✓ Copiado'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok');},1800);
+  });
+}
+function copyAll(arr, btn){
+  navigator.clipboard.writeText(arr.map(h=>'#'+h).join(' ')).then(()=>{
+    const o=btn.textContent; btn.textContent='✓ Copiado'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok');},1800);
+  });
+}
+</script>
+</body>
+</html>

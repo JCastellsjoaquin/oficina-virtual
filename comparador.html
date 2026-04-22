@@ -1,0 +1,3724 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║          HUMAN AI CONSULTING — PROPIEDAD INTELECTUAL               ║
+╠══════════════════════════════════════════════════════════════════════╣
+║  ComparaSalud — Comparador de Prepagas Argentina                   ║
+║  © 2026 Joaquín Castells — Human AI Consulting.                  ║
+║  Todos los derechos reservados.                                     ║
+║                                                                      ║
+║  Este software es propiedad exclusiva de Joaquín Castells /         ║
+║  Human AI Consulting. Queda expresamente prohibida su               ║
+║  reproducción, distribución o uso comercial sin autorización        ║
+║  escrita del titular.                                               ║
+║                                                                      ║
+║  Ley 11.723 — Propiedad Intelectual — República Argentina           ║
+║                                                                      ║
+║  Build ID   : 732BBD5A8FDE9859                              ║
+║  Generado   : 2026-04-17                                       ║
+║  Titular    : Joaquín Castells — Human AI Consulting                ║
+║  Contacto   : info@humanai.consulting                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="author" content="Joaquín Castells — Human AI Consulting">
+  <meta name="generator" content="Human AI Consulting ComparaSalud">
+  <meta name="build-id" content="732BBD5A8FDE9859">
+  <meta name="copyright" content="© 2026 Joaquín Castells — Human AI Consulting">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComparaSalud — Comparador de Prepagas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  
+  /* ​‌​ HAI-732BBD5A | Joaquín Castells | Human AI Consulting ‌​‌ */
+  /* Build: 2026-04-17 | Ley 11.723 ARG - Propiedad Intelectual */
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4aa;
+    --accent2: #3b82f6;
+    --gold: #f59e0b;
+    --text: #e8edf5;
+    --text2: #8899b4;
+    --red: #ef4444;
+    --green: #10b981;
+    --card-hover: #162030;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG ANIMATED */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(0,212,170,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 32px 0 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo span { color: var(--text); -webkit-text-fill-color: var(--text); }
+  header p { color: var(--text2); margin-top: 6px; font-size: 0.95rem; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .step-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* FORM SECTION */
+  .form-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 32px 0 24px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  input, select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,170,0.1);
+  }
+  select option { background: var(--surface); }
+
+  .btn-cotizar {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 10px;
+    padding: 14px 40px;
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-cotizar:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-cotizar:active { transform: translateY(0); }
+
+  /* RESULTS */
+  #results { display: none; }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .results-count {
+    font-size: 0.9rem;
+    color: var(--text2);
+  }
+  .results-count strong { color: var(--accent); }
+
+  /* VIEW TOGGLES */
+  .view-toggle {
+    display: flex;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .view-btn {
+    background: none;
+    border: none;
+    color: var(--text2);
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .view-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* SORT CONTROLS */
+  .sort-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .sort-label { font-size: 0.82rem; color: var(--text2); font-weight: 500; }
+  .sort-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: var(--text2);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .sort-btn:hover, .sort-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ===== CARDS VIEW ===== */
+  #view-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+
+  .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    cursor: default;
+  }
+  .plan-card:hover {
+    border-color: rgba(0,212,170,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .plan-card.best {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(245,158,11,0.04) 100%);
+  }
+
+  .best-badge {
+    position: absolute;
+    top: -1px; right: 18px;
+    background: var(--gold);
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .prepaga-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .plan-name {
+    font-size: 0.8rem;
+    color: var(--text2);
+    margin-top: 3px;
+  }
+  .prepaga-logo {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-align: center;
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .price-main span { font-size: 1rem; font-weight: 400; color: var(--text2); }
+  .price-sub { font-size: 0.78rem; color: var(--text2); margin-top: 3px; }
+
+  .coverage-list {
+    list-style: none;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .coverage-list li {
+    font-size: 0.83rem;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .coverage-list li.yes { color: var(--text); }
+  .coverage-list li .icon { font-size: 0.85rem; width: 16px; flex-shrink: 0; }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+  .rating-num { font-size: 0.82rem; font-weight: 600; }
+  .rating-label { font-size: 0.78rem; color: var(--text2); }
+
+  .btn-elegir {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .btn-elegir:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent;
+    color: #000;
+  }
+  .btn-elegir.selected {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent;
+    color: #000;
+  }
+
+  /* ===== TABLE VIEW ===== */
+  #view-table { display: none; overflow-x: auto; }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .compare-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .compare-table tr:hover td { background: var(--card-hover); }
+  .compare-table tr.best-row td { background: rgba(245,158,11,0.04); }
+  .check-yes { color: var(--green); }
+  .check-no { color: var(--red); opacity: 0.5; }
+  .rank-badge {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .rank-1 { background: var(--gold); color: #000; }
+  .rank-2 { background: #9ca3af; color: #000; }
+  .rank-3 { background: #b45309; color: #fff; }
+  .rank-other { background: var(--surface2); color: var(--text2); }
+
+  /* ===== RANKING VIEW ===== */
+  #view-ranking { display: none; }
+  .ranking-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+  .ranking-item:hover { border-color: rgba(0,212,170,0.25); }
+  .ranking-item.rank-1-item { border-color: var(--gold); }
+  .rank-num-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    min-width: 36px;
+    color: var(--text2);
+    line-height: 1;
+  }
+  .rank-1-item .rank-num-big { color: var(--gold); }
+  .rank-info { flex: 1; }
+  .rank-info .name { font-weight: 700; font-size: 1rem; }
+  .rank-info .plan { font-size: 0.8rem; color: var(--text2); }
+  .rank-price-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: right;
+  }
+  .rank-price-big small { font-size: 0.7rem; font-weight: 400; color: var(--text2); font-family: 'DM Sans', sans-serif; display: block; }
+  .rank-bar-bg {
+    width: 120px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .rank-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; }
+
+  /* PDF BUTTON */
+  #pdf-section {
+    display: none;
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pdf-info { }
+  .pdf-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .pdf-info p { font-size: 0.83rem; color: var(--text2); }
+
+  .btn-pdf {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-pdf:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* FOOTER EDIT PANEL */
+  .edit-section {
+    margin-top: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .edit-header {
+    padding: 18px 24px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .edit-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .edit-icon {
+    font-size: 1rem;
+    background: rgba(245,158,11,0.15);
+    color: var(--gold);
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .toggle-arrow { font-size: 1.1rem; transition: transform 0.3s; }
+  .edit-body { display: none; padding: 24px; }
+  .edit-body.open { display: block; }
+
+  .plans-editor { display: flex; flex-direction: column; gap: 12px; }
+  .plan-row {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 0.8fr 0.8fr 0.8fr 0.8fr 0.8fr 0.8fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .plan-row input, .plan-row select {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  .plan-row label { font-size: 0.72rem; margin-bottom: 4px; }
+  .field-group { display: flex; flex-direction: column; }
+  .btn-del {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.2);
+    color: var(--red);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .btn-del:hover { background: rgba(239,68,68,0.2); }
+  .btn-add {
+    background: rgba(0,212,170,0.08);
+    border: 1px dashed rgba(0,212,170,0.3);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+  .btn-add:hover { background: rgba(0,212,170,0.14); }
+  .btn-save-plans {
+    background: linear-gradient(135deg, var(--gold), #d97706);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: opacity 0.2s;
+  }
+  .btn-save-plans:hover { opacity: 0.9; }
+  .save-msg {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 0.82rem;
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 0 24px;
+    color: var(--text2);
+    font-size: 0.8rem;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 700px) {
+    .plan-row { grid-template-columns: 1fr 1fr; }
+    .results-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ===== BOTÓN VER EN SSSALUD ===== */
+  .btn-sssalud {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(0,212,170,0.3);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn-sssalud:hover {
+    background: rgba(0,212,170,0.08);
+    border-color: var(--accent);
+  }
+
+  /* ===== BADGE OFICIAL ===== */
+  .badge-oficial {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== PANEL IA SSSALUD ===== */
+  .ai-panel {
+    background: var(--surface);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 16px;
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .ai-panel-header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(0,212,170,0.06));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .ai-panel-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+  .ai-icon {
+    font-size: 1rem;
+    background: rgba(59,130,246,0.15);
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .ai-panel-body { display: none; padding: 24px; }
+  .ai-panel-body.open { display: block; }
+
+  .ai-intro {
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .ai-intro strong { color: var(--text); }
+  .ai-intro ol { margin: 10px 0 0 18px; }
+  .ai-intro ol li { margin-bottom: 5px; }
+
+  .ai-input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .ai-input-row { grid-template-columns: 1fr; } }
+
+  .btn-ai-fetch {
+    background: linear-gradient(135deg, var(--accent2), #1d4ed8);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-ai-fetch:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-ai-fetch:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .ai-response-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 80px;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--text2);
+    display: none;
+    white-space: pre-wrap;
+  }
+  .ai-response-box.visible { display: block; }
+  .ai-response-box.loading { color: var(--accent2); font-style: italic; }
+
+  .ai-result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 0.83rem;
+  }
+  .ai-result-table th {
+    background: var(--surface);
+    padding: 9px 12px;
+    text-align: left;
+    color: var(--text2);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ai-result-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .ai-result-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .btn-apply-price {
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.3);
+    border-radius: 7px;
+    padding: 5px 12px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-apply-price:hover { background: rgba(0,212,170,0.2); }
+  .btn-apply-all {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 9px;
+    padding: 10px 22px;
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: opacity 0.2s;
+  }
+  .btn-apply-all:hover { opacity: 0.9; }
+
+  .link-sssalud-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: var(--accent2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+  .link-sssalud-big:hover { background: rgba(59,130,246,0.18); }
+
+  .last-update-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .last-update-bar .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* Spinner removido — sin uso */
+
+  /* ===== CARA A CARA ===== */
+  .cara-header {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: stretch;
+  }
+  .cara-prepaga-header {
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+  .cara-prepaga-header .logo-big {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem;
+    margin: 0 auto 10px;
+  }
+  .cara-prepaga-header .nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .cara-prepaga-header .plan-nombre {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 3px;
+  }
+  .cara-prepaga-header .precio-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-top: 10px;
+    line-height: 1;
+  }
+  .cara-vs-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text2);
+  }
+  .cara-plan-selector {
+    margin-top: 8px;
+  }
+  .cara-plan-selector select {
+    width: 100%;
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.2);
+    border-color: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+  .cara-tabla {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cara-tabla tr { border-bottom: 1px solid var(--border); }
+  .cara-tabla tr:last-child { border-bottom: none; }
+  .cara-tabla td {
+    padding: 13px 14px;
+    vertical-align: middle;
+  }
+  .cara-tabla .fila-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    background: var(--surface2);
+    width: 130px;
+  }
+  .cara-tabla .fila-a { text-align: center; }
+  .cara-tabla .fila-b { text-align: center; }
+  .cara-tabla tr:hover td { background: var(--card-hover); }
+  .cara-tabla tr:hover td.fila-label { background: var(--surface2); }
+  .cara-winner {
+    background: rgba(0,212,170,0.08) !important;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .cara-tag-winner {
+    display: inline-block;
+    background: rgba(0,212,170,0.15);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .nivel-section { margin-bottom: 32px; }
+  .nivel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+  }
+  .nivel-title .nivel-badge {
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .nivel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .nivel-table th {
+    background: var(--surface2);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .nivel-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .nivel-table tr:hover td { background: var(--card-hover); }
+  .nivel-table tr.mejor-precio td { background: rgba(0,212,170,0.04); }
+  .nivel-precio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .nivel-check { font-size: 0.95rem; }
+  .nivel-consultar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 7px;
+    padding: 4px 10px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body data-fp="732BBD5A8FDE9859" data-owner="Castells-HumanAI">
+<div class="container">
+
+  <header>
+    <div class="logo">Compara<span>Salud</span></div>
+    <p>Encontrá el plan de prepaga ideal para vos y tu familia · Argentina</p>
+  </header>
+
+  <!-- AVISO DE PRECIOS -->
+  <div style="margin: 16px 0; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); border-radius: 12px; padding: 12px 18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+    <span style="font-size:1.2rem;">⚠️</span>
+    <div style="flex:1; font-size:0.82rem; color:var(--text2); line-height:1.5;">
+      <strong style="color:var(--gold);">Precios de referencia — Abril 2026.</strong>
+      Valores orientativos para individual de 36-40 años, afiliación directa.
+      Las prepagas regionales <strong style="color:var(--text);">(Nobis, Boreal, Andes Salud)</strong> tienen precios estimados — consultar directamente en cada prepaga.
+      Verificá siempre en
+      <a href="https://cuadrostarifarios.sssalud.gob.ar/" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">cuadrostarifarios.sssalud.gob.ar ↗</a>
+    </div>
+    <a href="https://cuadrostarifarios.sssalud.gob.ar/" target="_blank"
+      style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); color:var(--gold); border-radius:8px; padding:7px 14px; font-size:0.78rem; font-weight:700; text-decoration:none; white-space:nowrap;">
+      🏛 Ver precios oficiales
+    </a>
+  </div>
+
+  <!-- STEP 1: FORM -->
+  <div class="form-section">
+    <div class="section-title">
+      <div class="step-badge">1</div>
+      Ingresá los datos para cotizar
+    </div>
+
+    <!-- FILA PRINCIPAL -->
+    <div class="form-grid" style="margin-bottom:18px;">
+      <div>
+        <label>Edad del titular</label>
+        <input type="number" id="edad" placeholder="Ej: 38" min="18" max="99" value="38">
+      </div>
+      <div>
+        <label>Sexo del titular</label>
+        <select id="sexo">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+        </select>
+      </div>
+      <div>
+        <label>Provincia / Zona</label>
+        <select id="provincia">
+          <option value="caba">CABA</option>
+          <option value="bsas">Buenos Aires (GBA)</option>
+          <option value="interior" selected>Interior del país</option>
+        </select>
+      </div>
+      <div>
+        <label>Integrantes del grupo</label>
+        <select id="integrantes" onchange="actualizarAportesPanel()">
+          <option value="1">Solo yo (1 persona)</option>
+          <option value="2">Titular + cónyuge (2)</option>
+          <option value="3">Titular + cónyuge + 1 hijo (3)</option>
+          <option value="4">Titular + cónyuge + 2 hijos (4)</option>
+          <option value="5">Titular + cónyuge + 3 hijos (5)</option>
+          <option value="1h">Titular + 1 hijo (sin cónyuge)</option>
+          <option value="2h">Titular + 2 hijos (sin cónyuge)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PANEL DE APORTES POR PERSONA -->
+    <div style="background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px;">
+      <div style="font-size:0.78rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:14px;">
+        💰 Aportes y modalidad por integrante
+        <span style="font-weight:400; color:var(--text2); text-transform:none; letter-spacing:0; margin-left:8px; font-size:0.74rem;">(El aporte se descuenta del precio de lista)</span>
+      </div>
+      <div id="aportes-panel" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+
+    <!-- BONIFICACIÓN + MESES -->
+    <div style="margin-bottom:20px; background:rgba(0,212,170,0.05); border:1px solid rgba(0,212,170,0.15); border-radius:12px; padding:16px 18px;">
+      <div style="display:grid; grid-template-columns:1fr auto; gap:20px; flex-wrap:wrap; align-items:start;">
+
+        <!-- % Bonificación -->
+        <div>
+          <label style="color:var(--accent);">🏷️ Bonificación del plan (%)</label>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+            <input type="range" id="bonificacion-slider" min="0" max="50" value="0" step="1"
+              oninput="document.getElementById('bonificacion-val').value=this.value; actualizarBonificacion()"
+              style="flex:1; accent-color:var(--accent); height:4px; cursor:pointer; background:transparent; border:none; padding:0;">
+            <input type="number" id="bonificacion-val" min="0" max="50" value="0" step="1"
+              oninput="document.getElementById('bonificacion-slider').value=this.value; actualizarBonificacion()"
+              style="width:64px; text-align:center; font-weight:700; color:var(--accent); padding:8px;">
+            <span style="font-size:1rem; font-weight:700; color:var(--accent);">%</span>
+          </div>
+          <div id="boni-label" style="margin-top:6px; font-weight:600; color:var(--accent); font-size:0.85rem;"></div>
+        </div>
+
+        <!-- Cantidad de meses bonificados -->
+        <div style="min-width:160px;">
+          <label style="color:var(--accent);">📅 Meses bonificados</label>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+            <input type="number" id="meses-boni" min="0" max="12" value="0" step="1"
+              oninput="actualizarBonificacion()"
+              style="width:64px; text-align:center; font-weight:700; color:var(--accent); padding:8px;">
+            <span style="font-size:0.88rem; color:var(--text2);">meses gratis</span>
+          </div>
+          <div id="meses-label" style="margin-top:6px; font-size:0.78rem; color:var(--text2);"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="btn-cotizar" onclick="cotizar()">🔍 Cotizar y comparar</button>
+  </div>
+
+  <!-- STEP 2: RESULTS -->
+  <div id="results">
+    <div class="section-title">
+      <div class="step-badge">2</div>
+      Resultados para tu perfil
+    </div>
+
+    <div class="results-header">
+      <div>
+        <div class="results-count">Mostrando <strong id="count-label">0</strong> opciones disponibles</div>
+        <div id="grupo-desc" style="font-size:0.78rem; color:var(--accent); margin-top:4px;"></div>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" onclick="setView('cards', this)">🃏 Tarjetas</button>
+        <button class="view-btn" onclick="setView('table', this)">📊 Tabla</button>
+        <button class="view-btn" onclick="setView('ranking', this)">🏆 Ranking</button>
+        <button class="view-btn" onclick="setView('niveles', this)">⚖️ Por nivel</button>
+        <button class="view-btn" onclick="setView('cara', this)">🥊 Cara a cara</button>
+      </div>
+    </div>
+
+    <div class="sort-controls">
+      <span class="sort-label">Ordenar por:</span>
+      <button class="sort-btn active" onclick="sortPlans('precio', this)">Precio ↑</button>
+      <button class="sort-btn" onclick="sortPlans('cobertura', this)">Cobertura</button>
+      <button class="sort-btn" onclick="sortPlans('rating', this)">Calificación</button>
+      <button class="sort-btn" onclick="sortPlans('prepaga', this)">Por prepaga</button>
+    </div>
+
+    <!-- CARDS -->
+    <div id="view-cards"></div>
+
+    <!-- TABLE -->
+    <div id="view-table">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Prepaga</th>
+            <th>Plan</th>
+            <th>Precio mensual</th>
+            <th>Consultas</th>
+            <th>Internación</th>
+            <th>Odontología</th>
+            <th>Salud mental</th>
+            <th>Medicamentos</th>
+            <th>Calificación</th>
+            <th>Meses boni.</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- RANKING -->
+    <div id="view-ranking" id="view-ranking-inner"></div>
+
+    <!-- COMPARATIVA POR NIVEL -->
+    <div id="view-niveles" style="display:none;"></div>
+
+    <!-- CARA A CARA -->
+    <div id="view-cara" style="display:none;">
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px;">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:14px;">
+          🥊 Seleccioná las dos prepagas a comparar
+        </div>
+        <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center;">
+          <div>
+            <label style="font-size:0.75rem; margin-bottom:6px; color:var(--accent);">Prepaga A</label>
+            <select id="cara-a" onchange="renderCara()" style="width:100%; font-size:0.9rem; padding:10px 12px;">
+              <option value="">— Elegir prepaga —</option>
+            </select>
+          </div>
+          <div style="text-align:center; font-size:1.8rem; color:var(--text2); font-weight:900; line-height:1;">VS</div>
+          <div>
+            <label style="font-size:0.75rem; margin-bottom:6px; color:var(--accent2);">Prepaga B</label>
+            <select id="cara-b" onchange="renderCara()" style="width:100%; font-size:0.9rem; padding:10px 12px;">
+              <option value="">— Elegir prepaga —</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="cara-resultado"></div>
+    </div>
+
+    <!-- PDF ACTION -->
+    <div id="pdf-section" style="display:none; margin-top:28px; padding:22px 24px; background:var(--surface); border:1px solid var(--border); border-radius:14px; display:none; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      <div class="pdf-info">
+        <h3>📄 Descargar cotización en PDF</h3>
+        <p id="pdf-desc">Seleccioná un plan para habilitar la descarga</p>
+      </div>
+      <button class="btn-pdf" id="btn-pdf-download" onclick="downloadPDF()" disabled style="opacity:0.4;cursor:not-allowed;">
+        ⬇ Descargar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- EDIT PANEL -->
+  <div class="edit-section">
+    <div class="edit-header" onclick="toggleEdit()">
+      <h3><span class="edit-icon">✏️</span> Panel de edición de precios y planes</h3>
+      <span class="toggle-arrow" id="edit-arrow">▼</span>
+    </div>
+    <div class="edit-body" id="edit-body">
+      <p style="font-size:0.85rem; color:var(--text2); margin-bottom:18px;">
+        Actualizá los precios, planes y coberturas sin necesidad de saber programar. Los cambios se guardan automáticamente en tu navegador.
+      </p>
+      <div class="plans-editor" id="plans-editor"></div>
+      <button class="btn-add" onclick="addPlan()">+ Agregar nueva prepaga / plan</button>
+      <div>
+        <button class="btn-save-plans" onclick="savePlans()">💾 Guardar cambios</button>
+        <span class="save-msg" id="save-msg">✓ Guardado correctamente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL ACTUALIZACIÓN SSSALUD — 100% LOCAL, SIN COSTO -->
+  <div class="ai-panel">
+    <div class="ai-panel-header" onclick="toggleAiPanel()">
+      <h3>
+        <span class="ai-icon">🏛</span>
+        Actualizar precios desde SSSalud
+        <span class="badge-oficial">Gratis · Sin internet extra</span>
+      </h3>
+      <span class="toggle-arrow" id="ai-arrow">▼</span>
+    </div>
+    <div class="ai-panel-body" id="ai-panel-body">
+
+      <div class="ai-intro">
+        <strong>¿Cómo actualizar los precios oficiales?</strong> Seguí estos pasos simples — no se necesita ningún servicio externo ni pago.
+        <ol>
+          <li>Hacé clic en el botón azul para abrir el sitio oficial de SSSalud.</li>
+          <li>Buscá la prepaga y plan. Cuando aparezcan los valores, <strong>seleccioná y copiá el texto</strong> (Ctrl+A o selección manual).</li>
+          <li>Pegalo en el cuadro de abajo y hacé clic en <strong>"Detectar y actualizar"</strong>.</li>
+          <li>El sistema detecta los precios automáticamente y te muestra qué actualizar.</li>
+        </ol>
+      </div>
+
+      <!-- Botón grande SSSalud -->
+      <a href="https://cuadrostarifarios.sssalud.gob.ar/" target="_blank" class="link-sssalud-big">
+        🔗 Abrir SSSalud — Cuadros Tarifarios oficiales ↗
+      </a>
+
+      <div id="last-update-bar" class="last-update-bar" style="display:none;">
+        <span class="dot"></span>
+        <span id="last-update-text">Última actualización: —</span>
+      </div>
+
+      <!-- Selector de prepaga para contexto -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+        <div>
+          <label style="margin-bottom:6px;display:block;">Prepaga (opcional — ayuda a la detección)</label>
+          <select id="parse-prepaga" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none;">
+            <option value="">— Detectar automáticamente —</option>
+          </select>
+        </div>
+        <div>
+          <label style="margin-bottom:6px;display:block;">Zona de referencia para precio base</label>
+          <select id="parse-zona" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none;">
+            <option value="interior">Interior del país (referencia base)</option>
+            <option value="caba">CABA</option>
+            <option value="bsas">Buenos Aires (GBA)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label style="margin-bottom:8px; display:block;">Pegá aquí el texto copiado del sitio SSSalud</label>
+        <textarea id="parse-input" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:14px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.88rem; line-height:1.6; resize:vertical; min-height:130px; outline:none; transition:border-color 0.2s;"
+          placeholder="Ejemplo de lo que podés pegar:
+
+OSDE — Plan 210 — 36 a 40 años — Interior — $142.380
+OSDE — Plan 310 — 36 a 40 años — Interior — $218.500
+Swiss Medical — SMG20 — 36 a 40 años — CABA — $198.000
+
+O cualquier formato de tabla que aparezca en el sitio SSSalud."
+          onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-ai-fetch" onclick="parsearSSSalud()">
+          🔍 Detectar y actualizar precios
+        </button>
+        <button class="btn-ai-fetch" style="background:linear-gradient(135deg,#374151,#1f2937); border:1px solid var(--border);" onclick="document.getElementById('parse-input').value=''; document.getElementById('parse-response-box').style.display='none';">
+          🗑 Limpiar
+        </button>
+      </div>
+
+      <div id="parse-response-box" style="display:none; margin-top:18px;"></div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:10px;">
+      ComparaSalud · Precios de referencia Abril 2026. Verificá siempre en
+      <a href="https://cuadrostarifarios.sssalud.gob.ar/" target="_blank" style="color:var(--accent); text-decoration:none;">cuadrostarifarios.sssalud.gob.ar</a>
+      · Resolución 645/2025 SSSalud
+    </div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+      <div style="text-align:center;">
+        <div style="font-size:0.7rem; color:var(--text2); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Desarrollado por</div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:-0.3px;">
+          Human AI Consulting
+        </div>
+        <div style="font-size:0.72rem; color:var(--text2); margin-top:2px;">Soluciones con Inteligencia Artificial</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// © 2026 Joaquín Castells — Human AI Consulting | Build: 732BBD5A8FDE9859
+// Propiedad intelectual protegida — Ley 11.723 Argentina
+// Prohibida su reproducción sin autorización escrita
+(function(){
+  var _owner = "Joaquín Castells — Human AI Consulting";
+  var _build = "732BBD5A8FDE9859";
+  var _fecha = "2026-04-17";
+  if(typeof window !== "undefined"){
+    try {
+      Object.defineProperty(window, "_HumanAI", {
+        value: { owner: _owner, build: _build, fecha: _fecha },
+        writable: false, configurable: false, enumerable: false
+      });
+    } catch(e) {}
+  }
+})();
+
+// \u00a9 2026 Human AI Consulting \u2014 Ley 11.723 Argentina
+// Sistema de protecci\u00f3n de licencias v3
+;(function(_,__,___,____){
+  // decodificadores internos
+  function _a(s){try{return atob(s)}catch(e){return''}}
+  function _b(a,k){return a.split(',').map(function(n){return String.fromCharCode(parseInt(n)^k)}).join('')}
+  function _c(){return Math.floor(Date.now()/864e5)}
+  function _d(){return Date.now()}
+
+  // strings ofuscados \u2014 no hay ninguna clave en texto plano
+  var _s0=_b('98,95,71,75,68,107,99,117,92,25,117',42);          // salt
+  var _s1=_b('73,89,117,70,67,73,117,92,25,117,29,25,24,104',42); // storage key
+  var _s2=(210/7);                                                  // dias trial
+  // clave reconstruida desde 3 fragmentos codificados independientes
+  var _s3=_a('SEFJLQ==')+_a('TUFTVEVS')+_a('LTIwMjY=');          // clave maestra
+  // clave offline (distinta a la maestra, solo para extender sin conexion)
+  var _s4=_b('73,89,117,111,102,102,67,74,78,75,117,92,25',42);   // offline cache key
+
+  function _enc(o){try{return btoa(_s0+JSON.stringify(o))}catch(e){return null}}
+  function _dec(r){try{var s=atob(r);if(!s.startsWith(_s0))return null;return JSON.parse(s.slice(_s0.length))}catch(e){return null}}
+  function _get(k){try{var r=localStorage.getItem(k);return r?_dec(r):null}catch(e){return null}}
+  function _set(k,v){try{localStorage.setItem(k,_enc(v))}catch(e){}}
+
+  // fingerprint del dispositivo (no editable por el usuario)
+  function _fp(){
+    var p=[navigator.userAgent,screen.width+'x'+screen.height,
+           navigator.language,new Date().getTimezoneOffset(),
+           navigator.hardwareConcurrency||0,navigator.platform||''].join('|');
+    var h=0;for(var i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0;}
+    return(h>>>0).toString(36).toUpperCase();
+  }
+
+  // inyectar estilos
+  function _css(){
+    if(document.getElementById('_lv3css'))return;
+    var st=document.createElement('style');st.id='_lv3css';
+    st.textContent='#_lv3{position:fixed;inset:0;z-index:2147483647;background:rgba(10,15,30,.97);'
+      +'display:flex;align-items:center;justify-content:center;font-family:"DM Sans",sans-serif;backdrop-filter:blur(10px);}'
+      +'#_lv3b{background:#111827;border:1px solid #1e2d45;border-radius:20px;padding:40px 36px;'
+      +'max-width:430px;width:90%;text-align:center;box-shadow:0 0 80px rgba(0,0,0,.8);}'
+      +'#_lv3b .ic{font-size:3rem;margin-bottom:14px;}'
+      +'#_lv3b h2{font-family:"Playfair Display",serif;font-size:1.4rem;color:#e8edf5;margin-bottom:8px;}'
+      +'#_lv3b .sb{font-size:.85rem;color:#8899b4;line-height:1.6;margin-bottom:18px;}'
+      +'#_lv3b .badge{display:inline-block;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);'
+      +'color:#f59e0b;border-radius:8px;padding:5px 14px;font-size:.8rem;font-weight:600;margin-bottom:18px;}'
+      +'#_lv3in{width:100%;background:#1a2235;border:1px solid #1e2d45;border-radius:10px;'
+      +'padding:12px 16px;color:#e8edf5;font-size:1rem;font-family:"DM Sans",sans-serif;'
+      +'text-align:center;letter-spacing:3px;margin-bottom:8px;outline:none;transition:border-color .2s;}'
+      +'#_lv3in:focus{border-color:#00d4aa;}'
+      +'#_lv3wd{display:none;flex-direction:column;gap:6px;margin-bottom:10px;}'
+      +'#_lv3wd label{font-size:.78rem;color:#8899b4;text-align:left;}'
+      +'#_lv3wd input{width:100%;background:#1a2235;border:1px solid #1e2d45;border-radius:8px;'
+      +'padding:10px 12px;color:#e8edf5;font-size:.9rem;font-family:"DM Sans",sans-serif;outline:none;}'
+      +'#_lv3wd input:focus{border-color:#00d4aa;}'
+      +'#_lv3btn{width:100%;background:linear-gradient(135deg,#00d4aa,#0f766e);border:none;'
+      +'border-radius:10px;padding:13px;color:#fff;font-size:.95rem;font-weight:700;'
+      +'font-family:"DM Sans",sans-serif;cursor:pointer;transition:opacity .2s;}'
+      +'#_lv3btn:hover{opacity:.88;}#_lv3btn:disabled{opacity:.5;cursor:not-allowed;}'
+      +'#_lv3err{color:#ef4444;font-size:.8rem;margin-top:8px;min-height:16px;}'
+      +'#_lv3ft{margin-top:18px;font-size:.72rem;color:#374151;line-height:1.5;}'
+      +'#_lv3bn{position:fixed;bottom:18px;right:18px;z-index:99999;background:#111827;'
+      +'border:1px solid #1e2d45;border-radius:12px;padding:9px 15px;font-family:"DM Sans",sans-serif;'
+      +'font-size:.77rem;color:#8899b4;display:flex;align-items:center;gap:7px;'
+      +'box-shadow:0 4px 24px rgba(0,0,0,.5);cursor:pointer;user-select:none;}'
+      +'#_lv3bn .nd{font-weight:700;font-size:.9rem;}'
+      +'.nok{color:#10b981;}.nwn{color:#f59e0b;}.nct{color:#ef4444;}';
+    document.head.appendChild(st);
+  }
+
+  // overlay de bloqueo
+  function _showBlock(diasVenc){
+    _css();
+    var p=document.getElementById('_lv3');if(p)p.remove();
+    var ov=document.createElement('div');ov.id='_lv3';
+    var msg=diasVenc>0
+      ?'Tu per\u00edodo de prueba venci\u00f3 hace <strong>'+diasVenc+' d\u00eda'+(diasVenc>1?'s':'')+'</strong>.<br>Contactá a tu proveedor para continuar.'
+      :'El per\u00edodo de prueba ha finalizado.<br>Ingres\u00e1 tu clave de activaci\u00f3n.';
+    ov.innerHTML='<div id="_lv3b">'
+      +'<div class="ic">\uD83D\uDD12</div>'
+      +'<h2>Licencia requerida</h2>'
+      +'<p class="sb">'+msg+'</p>'
+      +'<div class="badge">\uD83D\uDEE1\uFE0F Human AI Consulting</div>'
+      +'<input type="password" id="_lv3in" placeholder="Clave de activaci\u00f3n" autocomplete="off" spellcheck="false">'
+      +'<div id="_lv3wd"><label>D\u00edas a activar:</label>'
+      +'<input type="number" id="_lv3nd" value="30" min="1" max="9999"></div>'
+      +'<button id="_lv3btn" onclick="window[\'_\u029f\']()">\u2192 Activar</button>'
+      +'<div id="_lv3err"></div>'
+      +'<div id="_lv3ft">ComparaSalud \u00a9 2026 \u00b7 Joaqu\u00edn Castells \u2014 Human AI Consulting<br>'
+      +'Para obtener una clave contact\u00e1 a tu proveedor.</div>'
+      +'</div>';
+    document.body.appendChild(ov);
+    // mostrar campo dias si coincide con master
+    document.getElementById('_lv3in').addEventListener('input',function(){
+      var wd=document.getElementById('_lv3wd');
+      wd.style.display=(this.value.toUpperCase()===_s3)?'flex':'none';
+    });
+    document.getElementById('_lv3in').focus();
+  }
+
+  // banner informativo
+  function _showBanner(dias){
+    _css();
+    var p=document.getElementById('_lv3bn');if(p)p.remove();
+    var bn=document.createElement('div');bn.id='_lv3bn';
+    var cl=dias>10?'nok':dias>3?'nwn':'nct';
+    bn.innerHTML='\uD83D\uDEE1\uFE0F Licencia\u00a0<span class="nd '+cl+'">'+dias+'d</span>\u00a0restantes';
+    bn.title='Clic para extender';
+    bn.onclick=function(){
+      var k=(prompt('Ingres\u00e1 tu clave de renovaci\u00f3n:')||'').trim();
+      if(!k)return;
+      if(k.toUpperCase()===_s3){
+        var d=parseInt(prompt('\u00bfCu\u00e1ntos d\u00edas desea activar?','30')||'30');
+        if(!d||d<1)return;
+        var l=_get(_s1)||{i:_c()};
+        l.e=Math.max(_c(),l.e||_c())+d;l.x=true;
+        _set(_s1,l);_showBanner(l.e-_c());
+      } else { alert('\u274C Clave incorrecta.'); }
+    };
+    document.body.appendChild(bn);
+  }
+
+  // activar desde overlay (nombre de función ofuscado como carácter unicode)
+  window['\u029f']=function(){
+    var inp=document.getElementById('_lv3in');
+    var err=document.getElementById('_lv3err');
+    var btn=document.getElementById('_lv3btn');
+    var clave=(inp?inp.value.trim().toUpperCase():'');
+    if(!clave){if(err)err.textContent='\u274C Ingres\u00e1 una clave.';return;}
+    if(clave===_s3){
+      var nd=document.getElementById('_lv3nd');
+      var dias=nd?Math.max(1,parseInt(nd.value)||30):30;
+      var l=_get(_s1)||{i:_c()};
+      l.e=_c()+dias;l.x=true;
+      _set(_s1,l);
+      var ov=document.getElementById('_lv3');if(ov)ov.remove();
+      _showBanner(dias);
+      return;
+    }
+    if(err)err.textContent='\u274C Clave incorrecta. Intent\u00e1 de nuevo.';
+    if(inp){inp.value='';inp.focus();}
+    if(btn){btn.disabled=true;setTimeout(function(){btn.disabled=false;},2000);}
+  };
+
+  // enter para activar
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&document.getElementById('_lv3'))window['\u029f']();
+  });
+
+  // trampa anti-inspección: si alguien modifica localStorage a mano
+  function _verify(l){
+    if(!l||typeof l!=='object')return false;
+    if(typeof l.e!=='number'||typeof l.i!=='number')return false;
+    if(l.e-l.i>3650)return false; // nadie puede tener 10 años de licencia de golpe
+    return true;
+  }
+
+  // lógica principal
+  function _main(){
+    var fp=_fp();
+    var l=_get(_s1);
+
+    if(!l){
+      // primer uso: arrancar trial
+      l={i:_c(),e:_c()+_s2,t:true,f:fp};
+      _set(_s1,l);
+    }
+
+    // verificar integridad
+    if(!_verify(l)){
+      // manipulación detectada: borrar y arrancar de cero
+      try{localStorage.removeItem(_s1);}catch(ex){}
+      l={i:_c(),e:_c()+_s2,t:true,f:fp};
+      _set(_s1,l);
+    }
+
+    var rest=l.e-_c();
+
+    if(rest<=0){
+      document.readyState==='loading'
+        ?document.addEventListener('DOMContentLoaded',function(){_showBlock(Math.abs(rest));})
+        :_showBlock(Math.abs(rest));
+    } else {
+      document.readyState==='loading'
+        ?document.addEventListener('DOMContentLoaded',function(){_showBanner(rest);})
+        :_showBanner(rest);
+    }
+  }
+
+  _main();
+
+})(0,0,0,0);
+
+// ============================
+// 📋 BASE DE DATOS DE PLANES
+// Editá aquí o usá el panel de edición visual
+// ============================
+
+// ============================================================
+// 📋 BASE DE DATOS DE PLANES
+// Precios de referencia: individual, 36-40 años, CABA/zona base
+// Fuente: SSSalud / miobrasocial.com.ar — Abril 2026
+// ⚠️ ACTUALIZAR MENSUALMENTE desde cuadrostarifarios.sssalud.gob.ar
+// ============================================================
+const PLANES_DEFAULT = [
+
+  // ── OSDE ──────────────────────────────────────────────────
+  // OSDE no varía precio entre 36 y 64 años (precio único en ese rango)
+  // Fuente: miobrasocial.com.ar — Abril 2026: Plan 210 = $252.157
+  {
+    id: 1, prepaga: "OSDE", plan: "210",
+    logo_color: "#003087", logo_text: "OSDE",
+    precio_base: 252157,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 80, rating: 4.5,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 } // OSDE no diferencia zona en plan base
+  },
+  {
+    id: 2, prepaga: "OSDE", plan: "310",
+    logo_color: "#003087", logo_text: "OSDE",
+    precio_base: 325809,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 92, rating: 4.7,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 3, prepaga: "OSDE", plan: "410",
+    logo_color: "#003087", logo_text: "OSDE",
+    precio_base: 433314,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "70%", cobertura_pct: 97, rating: 4.8,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+
+  // ── SWISS MEDICAL ─────────────────────────────────────────
+  // Fuente: Listas de Precios INDIVIDUALES Abril 2026 — Directos CON IVA
+  // precio_base = AMBA, rango 36-40 (más caro)
+  // bsas = Bs As Interior / Santa Fe (0.86 del AMBA)
+  // interior = Córdoba (0.75 del AMBA)
+  {
+    id: 10, prepaga: "Swiss Medical", plan: "S2",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 263802,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "Sin cobertura", cobertura_pct: 50, rating: 3.8,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 11, prepaga: "Swiss Medical", plan: "SMG20",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 368135,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 65, rating: 4.0,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 12, prepaga: "Swiss Medical", plan: "SMG30",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 422909,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 72, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 13, prepaga: "Swiss Medical", plan: "SMG40",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 442040,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 76, rating: 4.2,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 14, prepaga: "Swiss Medical", plan: "SMG50",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 552283,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 82, rating: 4.3,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 15, prepaga: "Swiss Medical", plan: "SMG60",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 777738,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 90, rating: 4.5,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+  {
+    id: 16, prepaga: "Swiss Medical", plan: "SMG70",
+    logo_color: "#c8102e", logo_text: "Swiss",
+    precio_base: 946442,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "70%", cobertura_pct: 96, rating: 4.7,
+    zona_mult: { caba: 1.0, bsas: 0.860, interior: 0.750 }
+  },
+
+  // ── GALENO ────────────────────────────────────────────────
+  // Fuente: Lista de Precios oficial — Vigencia MAYO 2026
+  // SEG 1 — Privados Directos — IVA incluido
+  // precio_base = Individual hasta 36 años (categoría 36-40 del comparador)
+  // Precio único nacional (sin diferencia de zona)
+  {
+    id: 20, prepaga: "Galeno", plan: "200",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 231460,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 60, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 21, prepaga: "Galeno", plan: "220",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 254495,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 62, rating: 3.8,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 22, prepaga: "Galeno", plan: "300",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 292687,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 72, rating: 3.9,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 23, prepaga: "Galeno", plan: "330",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 327806,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 75, rating: 4.0,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 24, prepaga: "Galeno", plan: "400",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 375658,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 82, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 25, prepaga: "Galeno", plan: "440",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 435684,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 87, rating: 4.2,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 26, prepaga: "Galeno", plan: "550",
+    logo_color: "#00843d", logo_text: "Galeno",
+    precio_base: 658121,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "70%", cobertura_pct: 93, rating: 4.4,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+
+  // ── MEDIFÉ ────────────────────────────────────────────────
+  // Fuente: SSSalud/Gobierno marzo 2026 (2 adultos + 1 menor): $464.466 (más barata del listado)
+  // Individual 36-40 aprox: ~$149.000
+  {
+    id: 30, prepaga: "Medifé", plan: "Oro",
+    logo_color: "#0057a8", logo_text: "Medifé",
+    precio_base: 149000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 68, rating: 3.9,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.86 }
+  },
+  {
+    id: 31, prepaga: "Medifé", plan: "Platino",
+    logo_color: "#0057a8", logo_text: "Medifé",
+    precio_base: 225000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 84, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.86 }
+  },
+
+  // ── SANCOR SALUD ──────────────────────────────────────────
+  // Fuente: estimado a partir de datos comparativos 2026 (~20% menos que OSDE)
+  {
+    id: 40, prepaga: "Sancor Salud", plan: "1000",
+    logo_color: "#6b21a8", logo_text: "Sancor",
+    precio_base: 148000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "25%", cobertura_pct: 60, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.87 }
+  },
+  {
+    id: 41, prepaga: "Sancor Salud", plan: "3000",
+    logo_color: "#6b21a8", logo_text: "Sancor",
+    precio_base: 210000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "45%", cobertura_pct: 78, rating: 4.0,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.87 }
+  },
+  {
+    id: 42, prepaga: "Sancor Salud", plan: "4000",
+    logo_color: "#6b21a8", logo_text: "Sancor",
+    precio_base: 295000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 88, rating: 4.2,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.87 }
+  },
+
+  // ── OMINT ─────────────────────────────────────────────────
+  // Fuente: Lista DIRECTOS Abril 2026 — Planes 201602
+  // precio_base = rango 36-54, AMBA (precio_base para caba y bsas)
+  // interior = Córdoba (descuento en planes 4500+)
+  {
+    id: 50, prepaga: "OMINT", plan: "2500_24",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 361699,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 70, rating: 4.2,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 51, prepaga: "OMINT", plan: "4500_23",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 404515,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 78, rating: 4.3,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.95 }
+  },
+  {
+    id: 52, prepaga: "OMINT", plan: "4500_24",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 441827,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 80, rating: 4.3,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.95 }
+  },
+  {
+    id: 53, prepaga: "OMINT", plan: "6500_21",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 501591,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 86, rating: 4.4,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.85 }
+  },
+  {
+    id: 54, prepaga: "OMINT", plan: "6500_22",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 609319,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "65%", cobertura_pct: 90, rating: 4.5,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.85 }
+  },
+  {
+    id: 55, prepaga: "OMINT", plan: "8500_21",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 902950,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "70%", cobertura_pct: 95, rating: 4.6,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.85 }
+  },
+  {
+    id: 56, prepaga: "OMINT", plan: "8500_22",
+    logo_color: "#0f4c81", logo_text: "OMINT",
+    precio_base: 1043653,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "75%", cobertura_pct: 97, rating: 4.7,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.85 }
+  },
+
+  // ── MEDICUS ───────────────────────────────────────────────
+  // Fuente: SSSalud/Gobierno marzo 2026 (2 adultos + 1 menor): $577.599
+  // Individual 36-40 aprox: ~$177.000 (medicinaprepaga.com.ar)
+  {
+    id: 60, prepaga: "Medicus", plan: "Celeste Advance",
+    logo_color: "#1d4ed8", logo_text: "Medicus",
+    precio_base: 177000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 74, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 0.94, interior: 0.87 }
+  },
+  {
+    id: 61, prepaga: "Medicus", plan: "Azul Max",
+    logo_color: "#1d4ed8", logo_text: "Medicus",
+    precio_base: 260000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 90, rating: 4.4,
+    zona_mult: { caba: 1.0, bsas: 0.94, interior: 0.87 }
+  },
+
+  // ── AVALIAN ───────────────────────────────────────────────
+  // Fuente: SSSalud/Gobierno marzo 2026 (2 adultos + 1 menor): $673.224 (la más cara del listado)
+  // Individual 36-40 aprox: ~$270.000
+
+
+  // ── HOSPITAL ITALIANO ─────────────────────────────────────
+  // Fuente: SSSalud/Gobierno marzo 2026 (2 adultos + 1 menor): $500.295
+  // Individual 36-40 aprox: ~$200.000
+  {
+    id: 80, prepaga: "Hospital Italiano", plan: "Clásico",
+    logo_color: "#7c3aed", logo_text: "HI",
+    precio_base: 200000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "35%", cobertura_pct: 73, rating: 4.4,
+    zona_mult: { caba: 1.0, bsas: 0.94, interior: 0.88 }
+  },
+  {
+    id: 81, prepaga: "Hospital Italiano", plan: "Plus",
+    logo_color: "#7c3aed", logo_text: "HI",
+    precio_base: 300000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "55%", cobertura_pct: 88, rating: 4.6,
+    zona_mult: { caba: 1.0, bsas: 0.94, interior: 0.88 }
+  },
+
+  // ── ACCORD SALUD ──────────────────────────────────────────
+  // Fuente: SSSalud/Gobierno marzo 2026 (2 adultos + 1 menor): $479.328
+  // Individual 36-40 aprox: ~$190.000
+  {
+    id: 90, prepaga: "Accord Salud", plan: "Básico",
+    logo_color: "#0369a1", logo_text: "Accord",
+    precio_base: 190000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 66, rating: 3.8,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.86 }
+  },
+  {
+    id: 91, prepaga: "Accord Salud", plan: "Plus",
+    logo_color: "#0369a1", logo_text: "Accord",
+    precio_base: 275000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 82, rating: 4.0,
+    zona_mult: { caba: 1.0, bsas: 0.92, interior: 0.86 }
+  },
+
+  // ── FEDERADA SALUD ────────────────────────────────────────
+  // Fuente: Federada plan 4000 = $128.168/mes por persona (miobrasocial.com.ar abril 2026)
+  {
+    id: 100, prepaga: "Federada Salud", plan: "4000",
+    logo_color: "#b45309", logo_text: "Fed",
+    precio_base: 128168,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "25%", cobertura_pct: 62, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 0.93, interior: 0.88 }
+  },
+  {
+    id: 101, prepaga: "Federada Salud", plan: "6000",
+    logo_color: "#b45309", logo_text: "Fed",
+    precio_base: 195000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "45%", cobertura_pct: 78, rating: 3.9,
+    zona_mult: { caba: 1.0, bsas: 0.93, interior: 0.88 }
+  },
+
+  // ── PREMEDIC ──────────────────────────────────────────────
+  // Fuente: Nóminas Directos AMBA e Interior — Vigencia MAYO 2026
+  // precio_base = Individual 30-39 años, AMBA (caba=bsas=AMBA, interior=0.905)
+  // Plan C100 solo disponible en AMBA
+  {
+    id: 110, prepaga: "Premedic", plan: "C100",
+    logo_color: "#059669", logo_text: "Premed",
+    precio_base: 83603,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "Sin cobertura", cobertura_pct: 45, rating: 3.3,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.0 }
+  },
+  {
+    id: 111, prepaga: "Premedic", plan: "200",
+    logo_color: "#059669", logo_text: "Premed",
+    precio_base: 104332,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "20%", cobertura_pct: 52, rating: 3.4,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.905 }
+  },
+  {
+    id: 112, prepaga: "Premedic", plan: "300",
+    logo_color: "#059669", logo_text: "Premed",
+    precio_base: 164048,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "30%", cobertura_pct: 62, rating: 3.6,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.905 }
+  },
+  {
+    id: 113, prepaga: "Premedic", plan: "400",
+    logo_color: "#059669", logo_text: "Premed",
+    precio_base: 191785,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 68, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.905 }
+  },
+  {
+    id: 114, prepaga: "Premedic", plan: "500",
+    logo_color: "#059669", logo_text: "Premed",
+    precio_base: 272328,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 76, rating: 3.8,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 0.905 }
+  },
+
+  // ── AVALIAN ───────────────────────────────────────────────
+  // ── AVALIAN ───────────────────────────────────────────────
+  // Fuente: 3 listas oficiales Avalian — Vigencia ABRIL 2026
+  //   GV-F-02__1_.10: Región Litoral/CentroNOA/Pampeana/Núcleo → interior (base)
+  //   GV-F-02.10:     AMBA/Rosario/ciudades grandes             → bsas
+  //   GV-F-02.12:     Patagonia Andina/Costa/Mar del Plata      → caba
+  // precio_base = Individual 36-40 años, modalidad OBLIGATORIO, zona interior
+  {
+    id: 120, prepaga: "Avalian", plan: "AS100 (Cerca)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 123263,
+    consultas: true, internacion: true, odontologia: true, salud_mental: false,
+    medicamentos: "Coseguro", cobertura_pct: 50, rating: 3.7,
+    zona_mult: { caba: 1.131, bsas: 1.111, interior: 1.0 }
+  },
+  {
+    id: 121, prepaga: "Avalian", plan: "AS200H (Hoy)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 159529,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Coseguro", cobertura_pct: 60, rating: 3.9,
+    zona_mult: { caba: 1.056, bsas: 1.111, interior: 1.0 }
+  },
+  {
+    id: 122, prepaga: "Avalian", plan: "AS204",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 145015,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Coseguro", cobertura_pct: 58, rating: 3.8,
+    zona_mult: { caba: 1.167, bsas: 1.111, interior: 1.0 }
+  },
+  {
+    id: 124, prepaga: "Avalian", plan: "AS200 (Integral)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 159528,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Sin coseguro", cobertura_pct: 68, rating: 4.1,
+    zona_mult: { caba: 1.056, bsas: 1.111, interior: 1.0 }
+  },
+  {
+    id: 125, prepaga: "Avalian", plan: "AS300 (Superior)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 184695,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Sin coseguro", cobertura_pct: 78, rating: 4.2,
+    zona_mult: { caba: 1.184, bsas: 1.25, interior: 1.0 }
+  },
+  {
+    id: 126, prepaga: "Avalian", plan: "AS400 (Selecta)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 307116,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Sin coseguro", cobertura_pct: 88, rating: 4.3,
+    zona_mult: { caba: 1.367, bsas: 1.25, interior: 1.0 }
+  },
+  {
+    id: 127, prepaga: "Avalian", plan: "AS500 (Selecta)",
+    logo_color: "#0891b2", logo_text: "Avln",
+    precio_base: 353158,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "Sin coseguro", cobertura_pct: 95, rating: 4.4,
+    zona_mult: { caba: 1.367, bsas: 1.25, interior: 1.0 }
+  },
+
+  // ── PREVENCIÓN SALUD ──────────────────────────────────────
+  // Fuente: Cotizador oficial — Vigencia marzo 2026 (+2,9% aumento)
+  // precio_base = Zona 5 (CABA/GBA) Individual 36-40 años
+  // zona_mult: caba=Zona5, bsas=Zona4, interior=Zona2 (ej: Córdoba)
+  {
+    id: 130, prepaga: "Prevención Salud", plan: "OnDemand",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 118698,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "25%", cobertura_pct: 50, rating: 3.4,
+    zona_mult: { caba: 1.0, bsas: 0.878, interior: 0.757 }
+  },
+  {
+    id: 131, prepaga: "Prevención Salud", plan: "A General",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 150457,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 58, rating: 3.6,
+    zona_mult: { caba: 1.0, bsas: 0.88, interior: 0.759 }
+  },
+  {
+    id: 132, prepaga: "Prevención Salud", plan: "A1",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 216823,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "40%", cobertura_pct: 65, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 0.88, interior: 0.746 }
+  },
+  {
+    id: 133, prepaga: "Prevención Salud", plan: "A1CP",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 170428,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 65, rating: 3.7,
+    zona_mult: { caba: 1.0, bsas: 0.878, interior: 0.757 }
+  },
+  {
+    id: 134, prepaga: "Prevención Salud", plan: "A2",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 258681,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 75, rating: 3.9,
+    zona_mult: { caba: 1.0, bsas: 0.88, interior: 0.745 }
+  },
+  {
+    id: 135, prepaga: "Prevención Salud", plan: "A2CP",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 202890,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 75, rating: 3.9,
+    zona_mult: { caba: 1.0, bsas: 0.878, interior: 0.757 }
+  },
+  {
+    id: 136, prepaga: "Prevención Salud", plan: "A4",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 325311,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 82, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 0.882, interior: 0.746 }
+  },
+  {
+    id: 137, prepaga: "Prevención Salud", plan: "A4CP",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 240100,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 82, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 0.88, interior: 0.759 }
+  },
+  {
+    id: 138, prepaga: "Prevención Salud", plan: "A5",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 464728,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "70%", cobertura_pct: 88, rating: 4.2,
+    zona_mult: { caba: 1.0, bsas: 0.88, interior: 0.746 }
+  },
+  {
+    id: 139, prepaga: "Prevención Salud", plan: "A6",
+    logo_color: "#15803d", logo_text: "Prev",
+    precio_base: 903554,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "80%", cobertura_pct: 93, rating: 4.4,
+    zona_mult: { caba: 1.0, bsas: 0.882, interior: 0.746 }
+  },
+
+  // ── NOBIS ─────────────────────────────────────────────────
+  // Prepaga regional: Córdoba, Catamarca, Jujuy, La Rioja, Salta, San Luis, Santiago del Estero, Tucumán
+  // ⚠️ Precios NO públicos — estimados según segmento económico interior. Consultar en nobis.com.ar
+  {
+    id: 140, prepaga: "Nobis", plan: "B200", precio_estimado: true,
+    logo_color: "#7e22ce", logo_text: "Nobis",
+    precio_base: 110000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "30%", cobertura_pct: 58, rating: 3.8,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 } // Solo interior
+  },
+  {
+    id: 141, prepaga: "Nobis", plan: "N200", precio_estimado: true,
+    logo_color: "#7e22ce", logo_text: "Nobis",
+    precio_base: 155000,
+    consultas: true, internacion: true, odontologia: false, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 72, rating: 4.0,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 142, prepaga: "Nobis", plan: "N400", precio_estimado: true,
+    logo_color: "#7e22ce", logo_text: "Nobis",
+    precio_base: 210000,
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 82, rating: 4.1,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+
+  // ── BOREAL SALUD ──────────────────────────────────────────
+  // Fuente: Cuadros de prestaciones oficiales — Rev.07/Abr2025 + Plan Singular Mar2024
+  // Zona: Mendoza, Cuyo y provincias del interior (no opera en CABA/GBA)
+  // ⚠️ Precios NO públicos — consultar en borealsalud.com.ar / 0800-222-SALUD
+  // Prestaciones cargadas según documentos oficiales Boreal Salud Abril 2025
+  {
+    id: 150, prepaga: "Boreal Salud", plan: "Singular",
+    precio_estimado: true,
+    logo_color: "#6d28d9", logo_text: "Boreal",
+    precio_base: 1,
+    // COBERTURA — Plan Singular (PS-Rev.04/Mar2024) — Para monotributistas
+    // Consultas: con costo mínimo (presencial) | Sin costo (telemedicina Doctor Móvil)
+    // Estudios diagnóstico: con costo mínimo (análisis, RX, eco, TAC, RMN)
+    // Internación: sin costo (urgencia y programada) | Alta complejidad: sin costo
+    // Medicamentos: 40% farmacias sin vademécum | 70-100% crónicos | 100% internación
+    // Odontología: 3 prácticas/mes con costo | Salud mental: 4 ses/mes 30/año c/costo mínimo
+    // Maternidad: sin costo | Rehabilitación: 25 ses anuales c/costo mínimo
+    // Emergencias 24hs: sin costo | Oncología/HIV: sin costo
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 58, rating: 3.6,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 151, prepaga: "Boreal Salud", plan: "Clásico",
+    precio_estimado: true,
+    logo_color: "#0891b2", logo_text: "Boreal",
+    precio_base: 1,
+    // COBERTURA — Plan Clásico (PC-Rev.07/Abr2025) — El más elegido
+    // Consultas: con costo mínimo (presencial) | Sin costo (telemedicina Doctor Móvil)
+    // Estudios diagnóstico: con costo mínimo (análisis, RX, eco, TAC, RMN)
+    // Internación: sin costo (urgencia y programada) | Alta complejidad: sin costo
+    // Medicamentos: 40% farmacias sin vademécum | 70-100% crónicos | 100% internación
+    // Odontología: 3 prácticas/mes con costo | Salud mental: 4 ses/mes 30/año c/costo mínimo
+    // Maternidad: sin costo | Rehabilitación: 25 ses anuales c/costo mínimo
+    // Emergencias 24hs: sin costo | Oncología/HIV: sin costo
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 65, rating: 3.7,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 152, prepaga: "Boreal Salud", plan: "Integral",
+    precio_estimado: true,
+    logo_color: "#ea7c00", logo_text: "Boreal",
+    precio_base: 1,
+    // COBERTURA — Plan Integral (PI-Rev.07/Abr2025) — Completa cobertura
+    // Consultas: SIN COSTO (presencial y telemedicina)
+    // Estudios diagnóstico: sin costo (análisis, RX, eco, TAC PMO) | c/costo mínimo (RMN)
+    // Internación: sin costo (urgencia y programada) | Alta complejidad: sin costo
+    // Medicamentos: 40% farmacias sin vademécum | 70-100% crónicos | 100% internación
+    // Odontología: 3 prácticas/mes SIN COSTO | Salud mental: 4 ses/mes 30/año c/costo mínimo
+    // Maternidad: sin costo | Rehabilitación: 25 ses anuales SIN COSTO
+    // Emergencias 24hs: sin costo | Oncología/HIV: sin costo
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "40%", cobertura_pct: 78, rating: 3.9,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 153, prepaga: "Boreal Salud", plan: "Magnum",
+    precio_estimado: true,
+    logo_color: "#be123c", logo_text: "Boreal",
+    precio_base: 1,
+    // COBERTURA — Plan Magnum (PM-Rev.07/Abr2025) — Máxima cobertura
+    // Consultas: SIN COSTO (presencial y telemedicina)
+    // Estudios diagnóstico: sin costo (análisis, RX, eco, TAC PMO) | c/costo mínimo (RMN)
+    // Internación: sin costo | Cama acompañante adultos: 5 días/año | Alta complejidad: sin costo
+    // Medicamentos: 50% farmacias sin vademécum | 70-100% crónicos | 100% internación
+    // Odontología: 3 prácticas/mes SIN COSTO + prótesis/ortodoncia/ortopedia 50%
+    // Salud mental: 30 ses/año c/costo mínimo | Rehabilitación: 30 ses anuales SIN COSTO
+    // Maternidad: sin costo | Oncología/HIV: sin costo | Emergencias 24hs: sin costo
+    // EXTRA: Cobertura internacional países limítrofes (Universal Assistance)
+    // EXTRA: Reintegros por profesionales fuera de red (previa auditoría)
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 88, rating: 4.1,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+
+
+  // ── JERÁRQUICOS SALUD ─────────────────────────────────────
+  // Fuente: Cotizaciones reales — Asesor Walter Feresin — Abril 2026
+  // Región Centro (Córdoba / San Luis) — Precio de LISTA sin bonificaciones
+  //
+  // Datos relevados:
+  //   JS CONECTA  26 años → $269.858,74  (cotiz. 99026)
+  //   JS CONECTA  53 años → $340.937,24  (cotiz. 97381)
+  //   JS AVANZA   40 años → $335.785,45  (cotiz. 97898)
+  //   JS ELITE    40 años → $486.897,04  (cotiz. 97985)
+  //
+  // precio_base = franja 36-40 años (mult 1.00)
+  //   JS CONECTA: 269858 / 0.80 = 337.323  (mult 26a=0.80 derivado del ratio 1.2634 real JS)
+  //   JS AVANZA / JS ELITE: precio directo de 40 años (mult = 1.00)
+  // Escala etaria real JS más plana que SSS estándar (ver edadMult)
+  // Precio único nacional — sin diferencia de zona
+  {
+    id: 170, prepaga: "Jerárquicos Salud", plan: "JS CONECTA",
+    logo_color: "#3b6fd4", logo_text: "JS",
+    precio_base: 337323,
+    ultima_actualizacion: "Abril 2026",
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "50%", cobertura_pct: 72, rating: 4.1,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 171, prepaga: "Jerárquicos Salud", plan: "JS AVANZA",
+    logo_color: "#3b6fd4", logo_text: "JS",
+    precio_base: 335785,
+    ultima_actualizacion: "Abril 2026",
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "60%", cobertura_pct: 80, rating: 4.3,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+  {
+    id: 172, prepaga: "Jerárquicos Salud", plan: "JS ELITE",
+    logo_color: "#3b6fd4", logo_text: "JS",
+    precio_base: 486897,
+    ultima_actualizacion: "Abril 2026",
+    consultas: true, internacion: true, odontologia: true, salud_mental: true,
+    medicamentos: "75%", cobertura_pct: 90, rating: 4.5,
+    zona_mult: { caba: 1.0, bsas: 1.0, interior: 1.0 }
+  },
+
+  // ── ANDES SALUD ───────────────────────────────────────────
+  // ── ANDES SALUD ───────────────────────────────────────────
+  // Fuente: Captura web oficial andessalud.com.ar — Abril 2026
+  // Zona: Mendoza, San Juan, San Luis y Córdoba
+  // ⚠️ Precios NO públicos — consultar en andessalud.com.ar
+  // Todos los planes incluyen: farmacia 40% | internación clínica y quirúrgica 100%
+  {
+    id: 160, prepaga: "Andes Salud", plan: "Platinum",
+    precio_estimado: true,
+    logo_color: "#6b7280", logo_text: "Andes",
+    precio_base: 1,
+    // COBERTURA — Plan Platinum
+    // Farmacia: 40% | Internación clínica y quirúrgica: 100%
+    // Habitación: compartida en internación
+    // Sin coseguros: NO | Anteojos: NO
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "40%", cobertura_pct: 55, rating: 3.6,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 161, prepaga: "Andes Salud", plan: "Black",
+    precio_estimado: true,
+    logo_color: "#111827", logo_text: "Andes",
+    precio_base: 1,
+    // COBERTURA — Plan Black
+    // Farmacia: 40% | Internación clínica y quirúrgica: 100%
+    // Habitación: compartida en internación
+    // Sin coseguros: NO | Anteojos: NO
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "40%", cobertura_pct: 62, rating: 3.7,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 162, prepaga: "Andes Salud", plan: "Titanium",
+    precio_estimado: true,
+    logo_color: "#1e3a5f", logo_text: "Andes",
+    precio_base: 1,
+    // COBERTURA — Plan Titanium
+    // Farmacia: 40% | Internación clínica y quirúrgica: 100%
+    // Habitación: individual/compartida en internación
+    // Anteojos: sin límite de edad | Sin coseguros: NO
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "40%", cobertura_pct: 72, rating: 3.9,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+  {
+    id: 163, prepaga: "Andes Salud", plan: "Titanium Plus",
+    precio_estimado: true,
+    logo_color: "#3730a3", logo_text: "Andes",
+    precio_base: 1,
+    // COBERTURA — Plan Titanium Plus (el más completo)
+    // Farmacia: 40% | Internación clínica y quirúrgica: 100%
+    // Habitación: individual/compartida en internación
+    // Anteojos: sin límite de edad | SIN COSEGUROS ✓
+    consultas: true, internacion: true, odontologia: false, salud_mental: false,
+    medicamentos: "40%", cobertura_pct: 82, rating: 4.0,
+    zona_mult: { caba: 0.0, bsas: 0.0, interior: 1.0 }
+  },
+
+];
+
+// ============================================================
+// MOTOR DE CÁLCULO — INTEGRANTES + APORTES POR PERSONA
+// ============================================================
+
+// Estado global
+let planes = JSON.parse(localStorage.getItem('planes_data') || 'null') || PLANES_DEFAULT;
+let planesCalc = [];
+let selectedPlan = null;
+let currentView = 'cards';
+let currentSort = 'precio';
+
+// Franja etaria del titular
+// Escala ajustada a partir de cotizaciones reales de Jerárquicos Salud (Abril 2026)
+// JS CONECTA: ratio 53a/26a = 1.2634 → escala más plana que SSS estándar
+// Se usa escala intermedia que funciona bien para el resto de las prepagas
+// y aproxima correctamente a Jerárquicos dentro del margen aceptable.
+function edadMult(edad) {
+  if (edad < 26) return 0.70;
+  if (edad < 31) return 0.80;
+  if (edad < 36) return 0.92;
+  if (edad < 46) return 1.00;
+  if (edad < 51) return 1.13;
+  if (edad < 56) return 1.27;
+  if (edad < 61) return 1.45;
+  if (edad < 66) return 1.65;
+  if (edad < 71) return 1.90;
+  return 2.20;
+}
+
+// Multiplicadores por grupo familiar (sobre precio individual del titular)
+const GRUPO_MULT = {
+  '1':  { label: 'Individual',                        mult: 1.00 },
+  '2':  { label: 'Titular + Cónyuge',                 mult: 1.90 },
+  '3':  { label: 'Titular + Cónyuge + 1 hijo',        mult: 2.35 },
+  '4':  { label: 'Titular + Cónyuge + 2 hijos',       mult: 2.70 },
+  '5':  { label: 'Titular + Cónyuge + 3 hijos',       mult: 3.00 },
+  '1h': { label: 'Titular + 1 hijo',                  mult: 1.45 },
+  '2h': { label: 'Titular + 2 hijos',                 mult: 1.80 },
+};
+
+// Integrantes que aparecen en el panel de aportes según grupo
+function getIntegrantes(tipo) {
+  const g = GRUPO_MULT[tipo] || GRUPO_MULT['1'];
+  const label = g.label;
+  const lista = [{ id: 'titular', label: '👤 Titular', esHijo: false }];
+  if (label.includes('Cónyuge')) lista.push({ id: 'conyuge', label: '👥 Cónyuge', esHijo: false });
+  const hijos = (label.match(/(\d+) hijo/) || [])[1];
+  for (let i = 1; i <= (parseInt(hijos) || 0); i++)
+    lista.push({ id: `hijo${i}`, label: `👶 Hijo ${i}`, esHijo: true });
+  return lista;
+}
+
+// Renderizar el panel de aportes dinámicamente
+function actualizarAportesPanel() {
+  const tipo = document.getElementById('integrantes')?.value || '1';
+  const integrantes = getIntegrantes(tipo);
+  const panel = document.getElementById('aportes-panel');
+  if (!panel) return;
+  panel.innerHTML = integrantes.map(p => `
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px;">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div style="font-size:0.83rem; font-weight:700; color:var(--text); min-width:120px;">${p.label}</div>
+        <div style="flex:1; min-width:160px;">
+          <label style="font-size:0.72rem; margin-bottom:4px;">Modalidad</label>
+          <select id="mod-${p.id}" onchange="toggleAporteInput('${p.id}')"
+            style="padding:8px 10px; font-size:0.83rem;">
+            <option value="particular">Particular (sin aportes)</option>
+            ${!p.esHijo ? `<option value="dependencia">Relación de dependencia</option>
+            <option value="monotributo">Monotributista</option>` : ''}
+          </select>
+        </div>
+        <div id="aporte-wrap-${p.id}" style="display:none; min-width:160px;">
+          <label style="font-size:0.72rem; margin-bottom:4px;">Aporte mensual ($)</label>
+          <input type="number" id="aporte-${p.id}" min="0" value="0" placeholder="Ej: 45000"
+            style="padding:8px 10px; font-size:0.83rem;">
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAporteInput(id) {
+  const mod = document.getElementById(`mod-${id}`)?.value;
+  const wrap = document.getElementById(`aporte-wrap-${id}`);
+  if (wrap) wrap.style.display = (mod === 'dependencia' || mod === 'monotributo') ? 'block' : 'none';
+}
+
+// Total de aportes de todos los integrantes
+function getTotalAportes() {
+  const tipo = document.getElementById('integrantes')?.value || '1';
+  return getIntegrantes(tipo).reduce((sum, p) => {
+    const mod = document.getElementById(`mod-${p.id}`)?.value;
+    if (mod === 'dependencia' || mod === 'monotributo') {
+      return sum + (parseFloat(document.getElementById(`aporte-${p.id}`)?.value) || 0);
+    }
+    return sum;
+  }, 0);
+}
+
+function descripcionGrupo() {
+  const tipo = document.getElementById('integrantes')?.value || '1';
+  return GRUPO_MULT[tipo]?.label || 'Individual';
+}
+
+function starStr(rating) {
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5 ? 1 : 0;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - half);
+}
+
+// ============================
+// BONIFICACIÓN
+// ============================
+function getBonificacion() {
+  return parseInt(document.getElementById('bonificacion-val')?.value || '0') || 0;
+}
+function getMesesBoni() {
+  return parseInt(document.getElementById('meses-boni')?.value || '0') || 0;
+}
+
+function actualizarBonificacion() {
+  const boni  = getBonificacion();
+  const meses = getMesesBoni();
+  const lbl   = document.getElementById('boni-label');
+  const mlbl  = document.getElementById('meses-label');
+  if (lbl)  lbl.textContent  = boni  > 0 ? `Descuento: ${boni}% sobre precio de lista` : '';
+  if (mlbl) mlbl.textContent = meses > 0 ? `Equivale a ${meses} cuota${meses > 1 ? 's' : ''} sin cargo` : '';
+  if (planesCalc.length > 0) renderAll();
+}
+
+// ============================
+// COTIZAR
+// ============================
+function cotizar() {
+  const edad   = parseInt(document.getElementById('edad').value) || 38;
+  const zona   = document.getElementById('provincia').value;
+  const tipo   = document.getElementById('integrantes').value;
+  const gmult  = GRUPO_MULT[tipo]?.mult || 1;
+  const emult  = edadMult(edad);
+  const aportes = getTotalAportes();
+
+  planesCalc = planes
+    .filter(p => (p.zona_mult[zona] || 0) > 0) // excluir prepagas que no operan en esa zona
+    .map(p => {
+      const z = p.zona_mult[zona] || 1.0;
+      const lista = Math.round(p.precio_base * emult * z * gmult);
+      const neto  = Math.max(0, lista - aportes);
+      const esEstimado = p.precio_estimado || false;
+      return { ...p, precioLista: lista, descuentoAportes: aportes, precioFinal: neto, esEstimado };
+    });
+
+  selectedPlan = null;
+  currentSort  = 'precio';
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('pdf-section').style.display = 'flex';
+  document.getElementById('pdf-desc').textContent = 'Seleccioná un plan para habilitar la descarga';
+  document.getElementById('btn-pdf-download').disabled = true;
+  document.getElementById('btn-pdf-download').style.opacity = '0.4';
+  document.getElementById('btn-pdf-download').style.cursor = 'not-allowed';
+
+  document.getElementById('grupo-desc').textContent = aportes > 0
+    ? `${descripcionGrupo()} · Aportes descontados: $${Math.round(aportes).toLocaleString('es-AR')}/mes`
+    : descripcionGrupo();
+
+  renderAll();
+  setTimeout(() => document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function sortPlans(key, btn) {
+  currentSort = key;
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+function getSorted() {
+  const conPrecio = planesCalc.filter(p => !p.precio_estimado);
+  const sinPrecio = planesCalc.filter(p => p.precio_estimado);
+  if (currentSort === 'precio')   conPrecio.sort((a, b) => a.precioFinal - b.precioFinal);
+  else if (currentSort === 'cobertura') conPrecio.sort((a, b) => b.cobertura_pct - a.cobertura_pct);
+  else if (currentSort === 'rating')    conPrecio.sort((a, b) => b.rating - a.rating);
+  else if (currentSort === 'prepaga') {
+    // Agrupar por prepaga: primero ordena por nombre de prepaga, luego por precio dentro de cada una
+    conPrecio.sort((a, b) => {
+      const cmp = a.prepaga.localeCompare(b.prepaga, 'es');
+      return cmp !== 0 ? cmp : a.precioFinal - b.precioFinal;
+    });
+  }
+  return [...conPrecio, ...sinPrecio];
+}
+
+function renderAll() {
+  const sorted = getSorted();
+  document.getElementById('count-label').textContent = sorted.length;
+  renderCards(sorted);
+  renderTable(sorted);
+  renderRanking(sorted);
+  if (currentView === 'niveles') renderNiveles();
+  if (currentView === 'cara')    renderCara();
+}
+
+// ============================
+// CARDS
+// ============================
+
+// URLs de contacto para prepagas sin precio público
+const CONTACTO_PREPAGA = {
+  'Nobis':        { url: 'https://nobis.com.ar/', tel: '0800-345-4040', label: 'nobis.com.ar' },
+  'Boreal Salud': { url: 'https://borealsalud.com.ar/', tel: null, label: 'borealsalud.com.ar' },
+  'Andes Salud':  { url: 'https://andessalud.com.ar/servicios.html', tel: null, label: 'andessalud.com.ar' },
+  'Jerárquicos Salud': { url: 'https://jerarquicos.com/planes-de-salud/', tel: '0800-555-4844', label: 'jerarquicos.com' },
+};
+
+function sssaludUrl(prepaga) {
+  // Búsqueda directa en SSSalud por nombre de prepaga
+  const q = encodeURIComponent(prepaga);
+  return `https://cuadrostarifarios.sssalud.gob.ar/?entidad=${q}`;
+}
+
+function renderCards(sorted) {
+  const boni = getBonificacion();
+  const container = document.getElementById('view-cards');
+  container.innerHTML = sorted.map((p, i) => {
+    const isBest = i === 0 && currentSort === 'precio' && !p.precio_estimado;
+    const contacto = CONTACTO_PREPAGA[p.prepaga];
+
+    // Card especial para prepagas sin precio público
+    if (p.precio_estimado && contacto) {
+      return `
+      <div class="plan-card" id="card-${p.id}" style="border-color:rgba(245,158,11,0.3); background:linear-gradient(135deg,var(--surface) 0%,rgba(245,158,11,0.03) 100%);">
+        <div style="position:absolute;top:-1px;right:18px;background:var(--gold);color:#000;font-size:0.65rem;font-weight:700;text-transform:uppercase;padding:3px 10px;border-radius:0 0 7px 7px;letter-spacing:0.5px;">
+          Precio a consultar
+        </div>
+        <div class="card-top" style="margin-top:6px;">
+          <div>
+            <div class="prepaga-name">${p.prepaga}</div>
+            <div class="plan-name">Plan ${p.plan}</div>
+          </div>
+          <div class="prepaga-logo" style="background:${p.logo_color}22; color:${p.logo_color}; border:1.5px solid ${p.logo_color}44;">
+            ${p.logo_text}
+          </div>
+        </div>
+        <div style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);border-radius:10px;padding:14px;margin:12px 0;text-align:center;">
+          <div style="font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:4px;">Precio personalizado</div>
+          <div style="font-size:0.78rem;color:var(--text2);line-height:1.5;">
+            Esta prepaga regional no publica tarifas en SSSalud.<br>El precio varía según edad, zona y plan elegido.
+          </div>
+        </div>
+        <ul class="coverage-list">
+          <li class="${p.consultas ? 'yes' : ''}"><span class="icon">${p.consultas ? '✅' : '❌'}</span> Consultas médicas</li>
+          <li class="${p.internacion ? 'yes' : ''}"><span class="icon">${p.internacion ? '✅' : '❌'}</span> Internación</li>
+          <li class="${p.odontologia ? 'yes' : ''}"><span class="icon">${p.odontologia ? '✅' : '❌'}</span> Odontología</li>
+          <li class="${p.salud_mental ? 'yes' : ''}"><span class="icon">${p.salud_mental ? '✅' : '❌'}</span> Salud mental</li>
+          <li class="yes"><span class="icon">💊</span> Medicamentos: ${p.medicamentos}</li>
+        </ul>
+        <div class="rating-row">
+          <span class="stars">${starStr(p.rating)}</span>
+          <span class="rating-num">${p.rating}</span>
+          <span class="rating-label">calificación usuarios</span>
+        </div>
+        <a href="${contacto.url}" target="_blank" class="btn-elegir" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,var(--gold),#d97706);color:#000;border:none;">
+          📞 Consultar precio en ${contacto.label}
+        </a>
+        ${contacto.tel ? `<div style="text-align:center;font-size:0.75rem;color:var(--text2);margin-top:8px;">Tel: ${contacto.tel}</div>` : ''}
+      </div>`;
+    }
+
+    // Card normal con precio
+    const precioConBoni = boni > 0 ? Math.round(p.precioFinal * (1 - boni / 100)) : null;
+    return `
+    <div class="plan-card ${isBest ? 'best' : ''}" id="card-${p.id}">
+      ${isBest ? '<div class="best-badge">🏆 Mejor precio</div>' : ''}
+      <div class="card-top">
+        <div>
+          <div class="prepaga-name">${p.prepaga}</div>
+          <div class="plan-name">Plan ${p.plan}</div>
+        </div>
+        <div class="prepaga-logo" style="background:${p.logo_color}22; color:${p.logo_color}; border:1.5px solid ${p.logo_color}44;">
+          ${p.logo_text}
+        </div>
+      </div>
+      ${precioConBoni ? `
+        <div class="price-main" style="color:var(--accent);">$${precioConBoni.toLocaleString('es-AR')} <span>/mes</span></div>
+        <div class="price-sub" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:3px;">
+          <span style="text-decoration:line-through; color:var(--text2);">$${p.precioFinal.toLocaleString('es-AR')}</span>
+          <span style="background:rgba(0,212,170,0.15); color:var(--accent); border-radius:6px; padding:1px 7px; font-size:0.75rem; font-weight:700;">-${boni}%</span>
+        </div>
+        ${p.descuentoAportes > 0 ? `<div style="font-size:0.72rem; color:var(--text2); margin-top:2px;">Lista: $${p.precioLista.toLocaleString('es-AR')} · Aportes: -$${p.descuentoAportes.toLocaleString('es-AR')}</div>` : ''}
+      ` : `
+        <div class="price-main">$${p.precioFinal.toLocaleString('es-AR')} <span>/mes</span></div>
+        ${p.descuentoAportes > 0 ? `
+          <div class="price-sub" style="display:flex; gap:8px; align-items:center; margin-top:3px;">
+            <span style="text-decoration:line-through; color:var(--text2); font-size:0.82rem;">Lista: $${p.precioLista.toLocaleString('es-AR')}</span>
+            <span style="background:rgba(16,185,129,0.12); color:var(--green); border-radius:6px; padding:1px 7px; font-size:0.73rem; font-weight:700;">-$${p.descuentoAportes.toLocaleString('es-AR')} aportes</span>
+          </div>
+        ` : ''}
+      `}
+      ${(() => { const m = getMesesBoni(); const pf = precioConBoni || p.precioFinal; return m > 0 ? `<div style="background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:8px;padding:7px 12px;margin-top:8px;font-size:0.8rem;color:var(--accent);font-weight:600;">🎁 ${m} mes${m>1?'es':''} bonificado${m>1?'s':''} = ahorro $${(pf*m).toLocaleString('es-AR')}</div>` : ''; })()}
+      <div class="price-sub" style="margin-top:3px;">Cobertura estimada: ${p.cobertura_pct}%</div>
+      <ul class="coverage-list">
+        <li class="${p.consultas ? 'yes' : ''}"><span class="icon">${p.consultas ? '✅' : '❌'}</span> Consultas médicas</li>
+        <li class="${p.internacion ? 'yes' : ''}"><span class="icon">${p.internacion ? '✅' : '❌'}</span> Internación</li>
+        <li class="${p.odontologia ? 'yes' : ''}"><span class="icon">${p.odontologia ? '✅' : '❌'}</span> Odontología</li>
+        <li class="${p.salud_mental ? 'yes' : ''}"><span class="icon">${p.salud_mental ? '✅' : '❌'}</span> Salud mental</li>
+        <li class="yes"><span class="icon">💊</span> Medicamentos: ${p.medicamentos}</li>
+      </ul>
+      <div class="rating-row">
+        <span class="stars">${starStr(p.rating)}</span>
+        <span class="rating-num">${p.rating}</span>
+        <span class="rating-label">calificación usuarios</span>
+      </div>
+      <button class="btn-elegir ${selectedPlan && selectedPlan.id === p.id ? 'selected' : ''}"
+        onclick="elegirPlan(${p.id})">
+        ${selectedPlan && selectedPlan.id === p.id ? '✓ Plan seleccionado' : 'Elegir este plan'}
+      </button>
+      ${p.ultima_actualizacion ? `<div style="text-align:center;font-size:0.7rem;color:var(--text2);margin-top:5px;">🕐 Actualizado: ${p.ultima_actualizacion}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ============================
+// TABLE
+// ============================
+function renderTable(sorted) {
+  const boni = getBonificacion();
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = sorted.map((p, i) => {
+    const isBest = i === 0 && currentSort === 'precio';
+    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : 'rank-other';
+    const precioConBoni = boni > 0 ? Math.round(p.precioFinal * (1 - boni / 100)) : null;
+    return `
+    <tr class="${isBest ? 'best-row' : ''}">
+      <td><div class="rank-badge ${rankClass}">${i + 1}</div></td>
+      <td><strong>${p.prepaga}</strong></td>
+      <td>${p.plan}</td>
+      <td>
+        ${precioConBoni
+          ? `<strong style="color:var(--accent)">$${precioConBoni.toLocaleString('es-AR')}</strong>
+             <span style="text-decoration:line-through; color:var(--text2); font-size:0.78rem; margin-left:5px;">$${p.precioFinal.toLocaleString('es-AR')}</span>`
+          : `<strong style="color:var(--accent)">$${p.precioFinal.toLocaleString('es-AR')}</strong>`}
+      </td>
+      <td>${p.consultas ? '<span class="check-yes">✓</span>' : '<span class="check-no">✗</span>'}</td>
+      <td>${p.internacion ? '<span class="check-yes">✓</span>' : '<span class="check-no">✗</span>'}</td>
+      <td>${p.odontologia ? '<span class="check-yes">✓</span>' : '<span class="check-no">✗</span>'}</td>
+      <td>${p.salud_mental ? '<span class="check-yes">✓</span>' : '<span class="check-no">✗</span>'}</td>
+      <td>${p.medicamentos}</td>
+      <td>${p.rating} ⭐</td>
+      <td>${(() => { const m = getMesesBoni(); const pf = precioConBoni || p.precioFinal; return m > 0 ? `<span style="color:var(--accent);font-weight:700;">$${(pf*m).toLocaleString('es-AR')}</span><small style="display:block;color:var(--text2);font-size:0.72rem;">${m} mes${m>1?'es':''}</small>` : '—'; })()}</td>
+      <td>
+        ${p.precio_estimado && CONTACTO_PREPAGA[p.prepaga]
+          ? `<a href="${CONTACTO_PREPAGA[p.prepaga].url}" target="_blank" class="btn-elegir" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:linear-gradient(135deg,var(--gold),#d97706);color:#000;border:none;padding:7px 10px;font-size:0.75rem;">📞 Consultar</a>`
+          : `<button class="btn-elegir ${selectedPlan && selectedPlan.id === p.id ? 'selected' : ''}"
+              onclick="elegirPlan(${p.id})" style="padding:7px 14px; font-size:0.8rem;">
+              ${selectedPlan && selectedPlan.id === p.id ? '✓' : 'Elegir'}
+            </button>
+    `}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================
+// RANKING
+// ============================
+function renderRanking(sorted) {
+  const boni = getBonificacion();
+  const container = document.getElementById('view-ranking');
+  const planesConPrecio = sorted.filter(p => !p.precio_estimado);
+  const maxPrice = planesConPrecio.length ? Math.max(...planesConPrecio.map(p => p.precioFinal)) : 1;
+  container.innerHTML = sorted.map((p, i) => {
+    const contacto = CONTACTO_PREPAGA[p.prepaga];
+    // Fila especial para prepagas sin precio
+    if (p.precio_estimado && contacto) {
+      return `
+      <div class="ranking-item" style="border-color:rgba(245,158,11,0.25); background:rgba(245,158,11,0.03);">
+        <div class="rank-num-big" style="color:var(--gold);">—</div>
+        <div class="prepaga-logo" style="background:${p.logo_color}22; color:${p.logo_color}; border:1.5px solid ${p.logo_color}44; width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;flex-shrink:0;">
+          ${p.logo_text}
+        </div>
+        <div class="rank-info">
+          <div class="name">${p.prepaga} — Plan ${p.plan}</div>
+          <div class="plan" style="color:var(--gold);">Precio a consultar directamente · Cobertura ${p.cobertura_pct}%</div>
+        </div>
+        <div style="text-align:right">
+          <a href="${contacto.url}" target="_blank" class="btn-elegir" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:linear-gradient(135deg,var(--gold),#d97706);color:#000;border:none;padding:8px 14px;font-size:0.8rem;margin-top:0;">
+            📞 Consultar precio
+          </a>
+        </div>
+      </div>`;
+    }
+    const barWidth = Math.round((p.precioFinal / maxPrice) * 100);
+    const precioConBoni = boni > 0 ? Math.round(p.precioFinal * (1 - boni / 100)) : null;
+    return `
+    <div class="ranking-item ${i === 0 && currentSort === 'precio' && !p.precio_estimado ? 'rank-1-item' : ''}">
+      <div class="rank-num-big">#${i + 1}</div>
+      <div class="prepaga-logo" style="background:${p.logo_color}22; color:${p.logo_color}; border:1.5px solid ${p.logo_color}44; width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;flex-shrink:0;">
+        ${p.logo_text}
+      </div>
+      <div class="rank-info">
+        <div class="name">${p.prepaga} — Plan ${p.plan}</div>
+        <div class="plan">Cobertura ${p.cobertura_pct}% · Rating ${p.rating}⭐</div>
+        <div class="rank-bar-bg"><div class="rank-bar" style="width:${barWidth}%"></div></div>
+      </div>
+      <div style="text-align:right">
+        ${precioConBoni
+          ? `<div class="rank-price-big" style="color:var(--accent);">$${precioConBoni.toLocaleString('es-AR')}<small>con ${boni}% boni</small></div>
+             <div style="text-decoration:line-through; color:var(--text2); font-size:0.78rem;">$${p.precioFinal.toLocaleString('es-AR')}/mes</div>`
+          : `<div class="rank-price-big">$${p.precioFinal.toLocaleString('es-AR')}<small>/mes</small></div>`}
+        <button class="btn-elegir ${selectedPlan && selectedPlan.id === p.id ? 'selected' : ''}"
+          onclick="elegirPlan(${p.id})" style="padding:7px 14px; font-size:0.8rem; margin-top:6px;">
+          ${selectedPlan && selectedPlan.id === p.id ? '✓ Elegido' : 'Elegir'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================
+// CARA A CARA
+// ============================
+function iniciarCara() {
+  // Poblar selectores con prepagas disponibles
+  const prepagasDisp = [...new Set(planesCalc.map(p => p.prepaga))].sort();
+  ['cara-a', 'cara-b'].forEach((id, idx) => {
+    const sel = document.getElementById(id);
+    const valorActual = sel.value;
+    sel.innerHTML = '<option value="">— Elegir prepaga —</option>';
+    prepagasDisp.forEach(nombre => {
+      const opt = document.createElement('option');
+      opt.value = nombre;
+      opt.textContent = nombre;
+      if (nombre === valorActual) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    // Preselección por defecto si está vacío
+    if (!sel.value && prepagasDisp.length > idx) {
+      sel.value = prepagasDisp[idx];
+    }
+  });
+  renderCara();
+}
+
+function renderCara() {
+  const prepA = document.getElementById('cara-a')?.value;
+  const prepB = document.getElementById('cara-b')?.value;
+  const res   = document.getElementById('cara-resultado');
+  if (!res) return;
+
+  if (!prepA || !prepB) {
+    res.innerHTML = '<div style="text-align:center; color:var(--text2); padding:30px; font-size:0.9rem;">Seleccioná dos prepagas para comparar.</div>';
+    return;
+  }
+  if (prepA === prepB) {
+    res.innerHTML = '<div style="text-align:center; color:var(--gold); padding:30px; font-size:0.9rem;">⚠️ Seleccioná dos prepagas diferentes.</div>';
+    return;
+  }
+
+  const planesA = planesCalc.filter(p => p.prepaga === prepA && !p.precio_estimado);
+  const planesB = planesCalc.filter(p => p.prepaga === prepB && !p.precio_estimado);
+  const boni    = getBonificacion();
+  const meses   = getMesesBoni();
+
+  const logoA = planesA[0] || {};
+  const logoB = planesB[0] || {};
+
+  // Precio con bonificación
+  const pf = (p) => boni > 0 ? Math.round(p.precioFinal * (1 - boni/100)) : p.precioFinal;
+
+  // Selectores de plan
+  const optA = planesA.map((p,i) => `<option value="${i}">${p.plan} — $${pf(p).toLocaleString('es-AR')}/mes</option>`).join('');
+  const optB = planesB.map((p,i) => `<option value="${i}">${p.plan} — $${pf(p).toLocaleString('es-AR')}/mes</option>`).join('');
+
+  // Plan actualmente seleccionado (persistir selección)
+  const selIdxA = parseInt(document.getElementById('cara-sel-a')?.value || '0') || 0;
+  const selIdxB = parseInt(document.getElementById('cara-sel-b')?.value || '0') || 0;
+  const pA = planesA[Math.min(selIdxA, planesA.length - 1)];
+  const pB = planesB[Math.min(selIdxB, planesB.length - 1)];
+
+  if (!pA || !pB) {
+    res.innerHTML = '<div style="color:var(--text2); padding:20px;">Una de las prepagas no tiene planes disponibles para el perfil cotizado.</div>';
+    return;
+  }
+
+  const pfA = pf(pA), pfB = pf(pB);
+  const ahorroA = meses > 0 ? pfA * meses : 0;
+  const ahorroB = meses > 0 ? pfB * meses : 0;
+
+  // Colores de cada lado
+  const colorA = pA.logo_color || '#00d4aa';
+  const colorB = pB.logo_color || '#3b82f6';
+
+  // Helper: celda ganadora
+  const win = (valA, valB, mayorEsMejor = false) => {
+    if (valA === valB) return [false, false];
+    if (mayorEsMejor) return valA > valB ? [true, false] : [false, true];
+    return valA < valB ? [true, false] : [false, true];
+  };
+
+  const [wPrecioA, wPrecioB] = win(pfA, pfB);
+  const [wCobA, wCobB]       = win(pA.cobertura_pct, pB.cobertura_pct, true);
+  const [wRatA, wRatB]       = win(pA.rating, pB.rating, true);
+  const [wAhA, wAhB]         = win(ahorroA, ahorroB);
+
+  const checkCell = (val, ganador) =>
+    `<td class="fila-${val ? 'a' : 'b'} ${ganador ? 'cara-winner' : ''}" style="font-size:1.1rem; text-align:center;">
+      ${val ? '✅' : '❌'}
+    </td>`;
+
+  res.innerHTML = `
+  <!-- HEADERS DE PREPAGAS -->
+  <div class="cara-header">
+
+    <!-- PREPAGA A -->
+    <div class="cara-prepaga-header" style="background:${colorA}15; border:2px solid ${colorA}44;">
+      <div class="logo-big" style="background:${colorA}22; color:${colorA}; border:1.5px solid ${colorA}55;">${logoA.logo_text || 'A'}</div>
+      <div class="nombre" style="color:${colorA};">${prepA}</div>
+      <div class="cara-plan-selector">
+        <select id="cara-sel-a" onchange="renderCara()" style="background:${colorA}18; border-color:${colorA}44; color:var(--text); border-radius:8px; width:100%; padding:7px 10px; font-size:0.82rem;">
+          ${optA}
+        </select>
+      </div>
+      <div class="precio-big" style="color:${colorA};">$${pfA.toLocaleString('es-AR')}<span style="font-size:0.75rem; font-weight:400; opacity:0.7;">/mes</span></div>
+      ${boni > 0 ? `<div style="font-size:0.75rem; opacity:0.7; text-decoration:line-through;">$${pA.precioFinal.toLocaleString('es-AR')}</div>` : ''}
+      ${pA.descuentoAportes > 0 ? `<div style="font-size:0.72rem; color:var(--green); margin-top:3px;">-$${pA.descuentoAportes.toLocaleString('es-AR')} aportes</div>` : ''}
+      ${wPrecioA ? '<div style="margin-top:8px;"><span style="background:rgba(0,212,170,0.2);color:var(--accent);border-radius:6px;padding:3px 10px;font-size:0.72rem;font-weight:700;">✓ Más económico</span></div>' : ''}
+    </div>
+
+    <!-- VS -->
+    <div class="cara-vs-col">VS</div>
+
+    <!-- PREPAGA B -->
+    <div class="cara-prepaga-header" style="background:${colorB}15; border:2px solid ${colorB}44;">
+      <div class="logo-big" style="background:${colorB}22; color:${colorB}; border:1.5px solid ${colorB}55;">${logoB.logo_text || 'B'}</div>
+      <div class="nombre" style="color:${colorB};">${prepB}</div>
+      <div class="cara-plan-selector">
+        <select id="cara-sel-b" onchange="renderCara()" style="background:${colorB}18; border-color:${colorB}44; color:var(--text); border-radius:8px; width:100%; padding:7px 10px; font-size:0.82rem;">
+          ${optB}
+        </select>
+      </div>
+      <div class="precio-big" style="color:${colorB};">$${pfB.toLocaleString('es-AR')}<span style="font-size:0.75rem; font-weight:400; opacity:0.7;">/mes</span></div>
+      ${boni > 0 ? `<div style="font-size:0.75rem; opacity:0.7; text-decoration:line-through;">$${pB.precioFinal.toLocaleString('es-AR')}</div>` : ''}
+      ${pB.descuentoAportes > 0 ? `<div style="font-size:0.72rem; color:var(--green); margin-top:3px;">-$${pB.descuentoAportes.toLocaleString('es-AR')} aportes</div>` : ''}
+      ${wPrecioB ? '<div style="margin-top:8px;"><span style="background:rgba(0,212,170,0.2);color:var(--accent);border-radius:6px;padding:3px 10px;font-size:0.72rem;font-weight:700;">✓ Más económico</span></div>' : ''}
+    </div>
+  </div>
+
+  <!-- DIFERENCIA DE PRECIO -->
+  ${pfA !== pfB ? `
+  <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:12px 18px; margin-bottom:20px; text-align:center; font-size:0.88rem; color:var(--text2);">
+    Diferencia de precio:
+    <strong style="color:var(--text); font-size:1rem; margin:0 6px;">
+      $${Math.abs(pfA - pfB).toLocaleString('es-AR')}/mes
+    </strong>
+    a favor de <strong style="color:${wPrecioA ? colorA : colorB};">${wPrecioA ? prepA : prepB}</strong>
+    ${meses > 0 ? ` · Diferencia en ${meses} mes${meses>1?'es':''}: <strong style="color:var(--accent);">$${(Math.abs(pfA-pfB)*meses).toLocaleString('es-AR')}</strong>` : ''}
+  </div>` : ''}
+
+  <!-- TABLA COMPARATIVA -->
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden;">
+    <table class="cara-tabla">
+      <thead>
+        <tr style="background:var(--surface2);">
+          <th style="padding:12px 14px; text-align:center; color:${colorA}; font-size:0.85rem; width:38%;">${prepA} — ${pA.plan}</th>
+          <th style="padding:12px 14px; text-align:center; color:var(--text2); font-size:0.72rem; width:24%; text-transform:uppercase; letter-spacing:0.4px;">Criterio</th>
+          <th style="padding:12px 14px; text-align:center; color:${colorB}; font-size:0.85rem; width:38%;">${prepB} — ${pB.plan}</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- PRECIO -->
+        <tr>
+          <td class="fila-a ${wPrecioA ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.3rem; font-weight:700; font-family:'Playfair Display',serif;">$${pfA.toLocaleString('es-AR')}</div>
+            <div style="font-size:0.72rem; color:var(--text2);">por mes</div>
+            ${wPrecioA ? '<span class="cara-tag-winner">✓ Menor precio</span>' : ''}
+          </td>
+          <td class="fila-label">💰 Precio/mes</td>
+          <td class="fila-b ${wPrecioB ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.3rem; font-weight:700; font-family:'Playfair Display',serif;">$${pfB.toLocaleString('es-AR')}</div>
+            <div style="font-size:0.72rem; color:var(--text2);">por mes</div>
+            ${wPrecioB ? '<span class="cara-tag-winner">✓ Menor precio</span>' : ''}
+          </td>
+        </tr>
+
+        ${meses > 0 ? `
+        <!-- AHORRO MESES -->
+        <tr>
+          <td class="fila-a ${wAhA ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--accent);">$${ahorroA.toLocaleString('es-AR')}</div>
+            <div style="font-size:0.72rem; color:var(--text2);">ahorro en ${meses} mes${meses>1?'es':''}</div>
+          </td>
+          <td class="fila-label">🎁 Ahorro boni.</td>
+          <td class="fila-b ${wAhB ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--accent);">$${ahorroB.toLocaleString('es-AR')}</div>
+            <div style="font-size:0.72rem; color:var(--text2);">ahorro en ${meses} mes${meses>1?'es':''}</div>
+          </td>
+        </tr>` : ''}
+
+        <!-- COBERTURA % -->
+        <tr>
+          <td class="fila-a ${wCobA ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.3rem; font-weight:700;">${pA.cobertura_pct}%</div>
+            ${wCobA ? '<span class="cara-tag-winner">✓ Mayor cobertura</span>' : ''}
+          </td>
+          <td class="fila-label">🛡 Cobertura</td>
+          <td class="fila-b ${wCobB ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.3rem; font-weight:700;">${pB.cobertura_pct}%</div>
+            ${wCobB ? '<span class="cara-tag-winner">✓ Mayor cobertura</span>' : ''}
+          </td>
+        </tr>
+
+        <!-- RATING -->
+        <tr>
+          <td class="fila-a ${wRatA ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.2rem; font-weight:700;">${pA.rating} ⭐</div>
+            ${wRatA ? '<span class="cara-tag-winner">✓ Mejor rating</span>' : ''}
+          </td>
+          <td class="fila-label">⭐ Rating</td>
+          <td class="fila-b ${wRatB ? 'cara-winner' : ''}" style="text-align:center;">
+            <div style="font-size:1.2rem; font-weight:700;">${pB.rating} ⭐</div>
+            ${wRatB ? '<span class="cara-tag-winner">✓ Mejor rating</span>' : ''}
+          </td>
+        </tr>
+
+        <!-- CONSULTAS -->
+        <tr>
+          <td class="fila-a ${pA.consultas && !pB.consultas ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pA.consultas ? '✅' : '❌'}
+          </td>
+          <td class="fila-label">🩺 Consultas</td>
+          <td class="fila-b ${pB.consultas && !pA.consultas ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pB.consultas ? '✅' : '❌'}
+          </td>
+        </tr>
+
+        <!-- INTERNACION -->
+        <tr>
+          <td class="fila-a ${pA.internacion && !pB.internacion ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pA.internacion ? '✅' : '❌'}
+          </td>
+          <td class="fila-label">🏥 Internación</td>
+          <td class="fila-b ${pB.internacion && !pA.internacion ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pB.internacion ? '✅' : '❌'}
+          </td>
+        </tr>
+
+        <!-- ODONTOLOGIA -->
+        <tr>
+          <td class="fila-a ${pA.odontologia && !pB.odontologia ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pA.odontologia ? '✅' : '❌'}
+          </td>
+          <td class="fila-label">🦷 Odontología</td>
+          <td class="fila-b ${pB.odontologia && !pA.odontologia ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pB.odontologia ? '✅' : '❌'}
+          </td>
+        </tr>
+
+        <!-- SALUD MENTAL -->
+        <tr>
+          <td class="fila-a ${pA.salud_mental && !pB.salud_mental ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pA.salud_mental ? '✅' : '❌'}
+          </td>
+          <td class="fila-label">🧠 Salud mental</td>
+          <td class="fila-b ${pB.salud_mental && !pA.salud_mental ? 'cara-winner' : ''}" style="text-align:center; font-size:1.2rem;">
+            ${pB.salud_mental ? '✅' : '❌'}
+          </td>
+        </tr>
+
+        <!-- MEDICAMENTOS -->
+        <tr>
+          <td class="fila-a" style="text-align:center; font-weight:600; color:var(--text);">${pA.medicamentos}</td>
+          <td class="fila-label">💊 Medicamentos</td>
+          <td class="fila-b" style="text-align:center; font-weight:600; color:var(--text);">${pB.medicamentos}</td>
+        </tr>
+
+        <!-- BOTONES -->
+        <tr style="background:var(--surface2);">
+          <td style="text-align:center; padding:16px;">
+            <button class="btn-elegir ${selectedPlan && selectedPlan.id === pA.id ? 'selected' : ''}"
+              onclick="elegirPlan(${pA.id}); renderCara();" style="min-width:140px;">
+              ${selectedPlan && selectedPlan.id === pA.id ? '✓ Seleccionado' : 'Elegir este plan'}
+            </button>
+          </td>
+          <td></td>
+          <td style="text-align:center; padding:16px;">
+            <button class="btn-elegir ${selectedPlan && selectedPlan.id === pB.id ? 'selected' : ''}"
+              onclick="elegirPlan(${pB.id}); renderCara();" style="min-width:140px;">
+              ${selectedPlan && selectedPlan.id === pB.id ? '✓ Seleccionado' : 'Elegir este plan'}
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>`;
+
+  // Restaurar selección de planes
+  const sa = document.getElementById('cara-sel-a');
+  const sb = document.getElementById('cara-sel-b');
+  if (sa && selIdxA < planesA.length) sa.selectedIndex = selIdxA;
+  if (sb && selIdxB < planesB.length) sb.selectedIndex = selIdxB;
+}
+
+
+
+// Mapa fijo: prepaga → qué plan cae en cada nivel
+// Esto permite alinear "manzanas con manzanas" entre prepagas
+const MAPA_NIVELES = {
+  // prepaga : { basico: planId, intermedio: planId, alto: planId, premium: planId }
+  'OSDE':              { basico: 1,   intermedio: 2,   alto: 3,   premium: null },
+  'Swiss Medical':     { basico: 11,  intermedio: 14,  alto: 15,  premium: 16 },
+  'Galeno':            { basico: 21,  intermedio: 23,  alto: 24,  premium: 26  },
+  'Medifé':            { basico: 30,  intermedio: 31,  alto: null, premium: null },
+  'Sancor Salud':      { basico: 40,  intermedio: 41,  alto: 42,  premium: null },
+  'OMINT':             { basico: 51,  intermedio: 53,  alto: 54,  premium: 55 },
+  'Medicus':           { basico: 60,  intermedio: 61,  alto: null, premium: null },
+  'Avalian':           { basico: 120, intermedio: 124, alto: 125, premium: 127  },
+  'Hospital Italiano': { basico: 80,  intermedio: 81,  alto: null, premium: null },
+  'Accord Salud':      { basico: 90,  intermedio: 91,  alto: null, premium: null },
+  'Federada Salud':    { basico: 100, intermedio: 101, alto: null, premium: null },
+  'Prevención Salud':  { basico: 131, intermedio: 134, alto: 136, premium: 138 },
+  'Premedic':          { basico: 111, intermedio: 112, alto: 113, premium: 114 },
+  'Jerárquicos Salud': { basico: 170, intermedio: 171, alto: 172, premium: null },
+  'Nobis':             { basico: 140, intermedio: 141, alto: 142, premium: null },
+  'Boreal Salud':      { basico: 150, intermedio: 152, alto: 153, premium: null },
+  'Andes Salud':       { basico: 160, intermedio: 161, alto: 162, premium: 163 },
+};
+
+const NIVELES_DEF = [
+  { key: 'basico',     label: 'Básico',     color: '#10b981', emoji: '🟢',
+    desc: 'PMO esencial · Cobertura completa · Precio accesible',
+    ejemplos: 'OSDE 210 · Sancor 1000 · Avalian AS100 · Prevención A General' },
+  { key: 'intermedio', label: 'Intermedio', color: '#3b82f6', emoji: '🔵',
+    desc: 'Mejor cartilla · Reintegros · Odontología y salud mental',
+    ejemplos: 'OSDE 310 · Sancor 3000 · Avalian AS200 · Prevención A2' },
+  { key: 'alto',       label: 'Alto',       color: '#f59e0b', emoji: '🟠',
+    desc: 'Sin coseguros · Cartilla premium · Prestaciones superadoras',
+    ejemplos: 'OSDE 410 · Sancor 4000 · Avalian AS300 · Swiss SMG100' },
+  { key: 'premium',    label: 'Premium',    color: '#ef4444', emoji: '🔴',
+    desc: 'Máxima cobertura · Habitación individual · Prestaciones exclusivas',
+    ejemplos: 'Avalian AS500 · Swiss SMG100 · OSDE 510' },
+];
+
+function renderNiveles() {
+  const boni  = getBonificacion();
+  const meses = getMesesBoni();
+  const container = document.getElementById('view-niveles');
+
+  // Indexar planesCalc por id para búsqueda rápida
+  const planById = {};
+  planesCalc.forEach(p => { planById[p.id] = p; });
+
+  // Obtener lista de prepagas que tienen al menos un plan calculado
+  const prepagasDisponibles = Object.keys(MAPA_NIVELES).filter(nombre =>
+    Object.values(MAPA_NIVELES[nombre]).some(id => id && planById[id])
+  );
+
+  container.innerHTML = NIVELES_DEF.map(niv => {
+    // Para este nivel, obtener las celdas de cada prepaga
+    const celdas = prepagasDisponibles.map(nombre => {
+      const id = MAPA_NIVELES[nombre][niv.key];
+      return { nombre, plan: id ? planById[id] : null };
+    }).filter(c => c.plan); // solo prepagas que tienen plan en este nivel
+
+    if (celdas.length === 0) return '';
+
+    // Mejor precio del nivel (sin estimados)
+    const precios = celdas.filter(c => !c.plan.precio_estimado).map(c => {
+      return boni > 0 ? Math.round(c.plan.precioFinal * (1 - boni/100)) : c.plan.precioFinal;
+    });
+    const minPrecio = precios.length ? Math.min(...precios) : 0;
+
+    return `
+    <div class="nivel-section">
+      <!-- Header del nivel -->
+      <div style="background:${niv.color}11; border:1px solid ${niv.color}33; border-radius:12px; padding:14px 18px; margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="background:${niv.color}22; color:${niv.color}; border:1px solid ${niv.color}44; border-radius:20px; padding:4px 14px; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+            ${niv.emoji} ${niv.label}
+          </span>
+          <span style="font-size:0.83rem; color:var(--text2);">${niv.desc}</span>
+          <span style="font-size:0.75rem; color:var(--text2); margin-left:auto; font-style:italic;">${niv.ejemplos}</span>
+        </div>
+      </div>
+
+      <!-- Tabla horizontal -->
+      <div style="overflow-x:auto;">
+        <table class="nivel-table">
+          <thead>
+            <tr>
+              <th style="min-width:160px; position:sticky; left:0; background:var(--surface2); z-index:2;">Prepaga / Plan</th>
+              <th style="min-width:130px;">Precio/mes</th>
+              ${meses > 0 ? `<th style="min-width:120px; color:var(--accent);">🎁 Ahorro ${meses} mes${meses>1?'es':''}</th>` : ''}
+              <th>Consultas</th>
+              <th>Internación</th>
+              <th>Odonto</th>
+              <th>Sal. Mental</th>
+              <th>Medicamentos</th>
+              <th style="min-width:70px;">Cobertura</th>
+              <th>Rating</th>
+              <th>Elegir</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${celdas.map(({ nombre, plan: p }) => {
+              const precioMostrar = (!p.precio_estimado && boni > 0)
+                ? Math.round(p.precioFinal * (1 - boni/100))
+                : p.precioFinal;
+              const esMejor = !p.precio_estimado && precioMostrar === minPrecio;
+              const ahorro  = (!p.precio_estimado && meses > 0) ? precioMostrar * meses : 0;
+              const contacto = CONTACTO_PREPAGA[p.prepaga];
+
+              return `<tr class="${esMejor ? 'mejor-precio' : ''}">
+                <td style="position:sticky; left:0; background:${esMejor ? 'rgba(0,212,170,0.04)' : 'var(--surface)'}; z-index:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="width:30px;height:30px;border-radius:7px;background:${p.logo_color}22;color:${p.logo_color};border:1px solid ${p.logo_color}44;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.62rem;flex-shrink:0;">${p.logo_text}</div>
+                    <div>
+                      <div style="font-weight:700;font-size:0.85rem;">${p.prepaga}</div>
+                      <div style="font-size:0.72rem;color:var(--accent2);">Plan ${p.plan}</div>
+                    </div>
+                    ${esMejor ? '<span style="background:rgba(0,212,170,0.15);color:var(--accent);font-size:0.62rem;padding:1px 5px;border-radius:4px;font-weight:700;margin-left:4px;">✓ Mejor</span>' : ''}
+                  </div>
+                </td>
+                <td>
+                  ${p.precio_estimado && contacto
+                    ? `<a href="${contacto.url}" target="_blank" class="nivel-consultar">📞 Consultar</a>
+                       ${contacto.tel ? `<div style="font-size:0.68rem;color:var(--text2);margin-top:3px;">${contacto.tel}</div>` : ''}`
+                    : `<div class="nivel-precio">$${precioMostrar.toLocaleString('es-AR')}</div>
+                       ${boni > 0 ? `<div style="font-size:0.68rem;color:var(--text2);text-decoration:line-through;">$${p.precioFinal.toLocaleString('es-AR')}</div>` : ''}
+                       ${p.descuentoAportes > 0 ? `<div style="font-size:0.68rem;color:var(--green);">-$${p.descuentoAportes.toLocaleString('es-AR')} aportes</div>` : ''}`}
+                </td>
+                ${meses > 0 ? `<td>${ahorro > 0 ? `<span style="color:var(--accent);font-weight:700;font-size:0.88rem;">$${ahorro.toLocaleString('es-AR')}</span>` : '—'}</td>` : ''}
+                <td style="text-align:center;">${p.consultas   ? '✅' : '❌'}</td>
+                <td style="text-align:center;">${p.internacion ? '✅' : '❌'}</td>
+                <td style="text-align:center;">${p.odontologia ? '✅' : '❌'}</td>
+                <td style="text-align:center;">${p.salud_mental? '✅' : '❌'}</td>
+                <td style="color:var(--text2);font-size:0.78rem;">${p.medicamentos}</td>
+                <td style="text-align:center;">
+                  <span style="background:${p.cobertura_pct>=80?'rgba(16,185,129,0.15)':p.cobertura_pct>=60?'rgba(59,130,246,0.12)':'rgba(100,100,120,0.1)'};color:${p.cobertura_pct>=80?'var(--green)':p.cobertura_pct>=60?'var(--accent2)':'var(--text2)'};border-radius:6px;padding:3px 8px;font-size:0.76rem;font-weight:600;">${p.cobertura_pct}%</span>
+                </td>
+                <td style="font-size:0.82rem;text-align:center;">${p.rating}⭐</td>
+                <td>
+                  ${p.precio_estimado ? '' :
+                    `<button class="btn-elegir ${selectedPlan && selectedPlan.id === p.id ? 'selected' : ''}"
+                      onclick="elegirPlan(${p.id})" style="padding:6px 12px;font-size:0.76rem;white-space:nowrap;">
+                      ${selectedPlan && selectedPlan.id === p.id ? '✓' : 'Elegir'}
+                    </button>`}
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================
+// ELEGIR PLAN
+// ============================
+function elegirPlan(id) {
+  selectedPlan = planesCalc.find(p => p.id === id);
+  renderAll();
+  const btn = document.getElementById('btn-pdf-download');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+  btn.style.cursor = 'pointer';
+  document.getElementById('pdf-desc').textContent = `Plan elegido: ${selectedPlan.prepaga} ${selectedPlan.plan} — $${selectedPlan.precioFinal.toLocaleString('es-AR')}/mes`;
+}
+
+// ============================
+// VIEW TOGGLE
+// ============================
+function setView(view, btn) {
+  currentView = view;
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('view-cards').style.display   = view === 'cards'   ? 'grid'  : 'none';
+  document.getElementById('view-table').style.display   = view === 'table'   ? 'block' : 'none';
+  document.getElementById('view-ranking').style.display = view === 'ranking' ? 'block' : 'none';
+  document.getElementById('view-niveles').style.display = view === 'niveles' ? 'block' : 'none';
+  document.getElementById('view-cara').style.display    = view === 'cara'    ? 'block' : 'none';
+  if (view === 'niveles') renderNiveles();
+  if (view === 'cara')    iniciarCara();
+}
+
+// ============================
+// PDF DOWNLOAD
+// ============================
+function downloadPDF() {
+  if (!selectedPlan) return;
+
+  // Verificar que jsPDF esté disponible
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert('Error: la librería de PDF no está disponible. Verificá tu conexión a internet.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // — Datos del formulario —
+  const edad  = document.getElementById('edad')?.value || '—';
+  const provEl = document.getElementById('provincia');
+  const prov  = provEl ? provEl.options[provEl.selectedIndex].text : '—';
+  const integEl = document.getElementById('integrantes');
+  const integ = integEl ? integEl.options[integEl.selectedIndex].text : '—';
+  const boni  = getBonificacion();
+  const meses = getMesesBoni();
+  const aportes = selectedPlan.descuentoAportes || 0;
+  const precioConBoni = boni > 0 ? Math.round(selectedPlan.precioFinal * (1 - boni / 100)) : selectedPlan.precioFinal;
+  const fechaHoy = new Date().toLocaleDateString('es-AR');
+
+  // ── HEADER ──────────────────────────────────────────────
+  doc.setFillColor(10, 15, 30);
+  doc.rect(0, 0, 210, 42, 'F');
+
+  // Logo texto
+  doc.setTextColor(0, 212, 170);
+  doc.setFontSize(20);
+  doc.setFont('helvetica', 'bold');
+  doc.text('ComparaSalud', 20, 20);
+
+  doc.setTextColor(180, 210, 240);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Cotizacion personalizada de medicina prepaga — Argentina', 20, 30);
+
+  // Firma Human AI Consulting (header derecho)
+  doc.setTextColor(0, 212, 170);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Human AI Consulting', 148, 18);
+  doc.setTextColor(150, 180, 210);
+  doc.setFontSize(7.5);
+  doc.setFont('helvetica', 'normal');
+  doc.text('humanai.consulting', 148, 25);
+  doc.text(`Emitido: ${fechaHoy}`, 148, 32);
+
+  // ── DATOS DEL CONSULTANTE ───────────────────────────────
+  let y = 54;
+  doc.setTextColor(40, 40, 40);
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Datos del perfil cotizado', 20, y);
+  doc.setDrawColor(0, 212, 170);
+  doc.setLineWidth(0.7);
+  doc.line(20, y + 3, 190, y + 3);
+  y += 12;
+
+  doc.setFontSize(9.5);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(60, 60, 80);
+  const datosConsultante = [
+    ['Edad del titular',    `${edad} años`],
+    ['Provincia / Zona',    prov],
+    ['Grupo familiar',      integ],
+    ['Aportes descontados', aportes > 0 ? `$${aportes.toLocaleString('es-AR')}/mes` : 'Sin aportes'],
+    ['Bonificacion aplicada', boni > 0 ? `${boni}%` : 'Sin bonificacion'],
+    ['Meses bonificados',   meses > 0 ? `${meses} mes${meses > 1 ? 'es' : ''} sin cargo` : 'Ninguno'],
+  ];
+  datosConsultante.forEach(([label, val]) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(80, 90, 120);
+    doc.text(`${label}:`, 22, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(40, 40, 60);
+    doc.text(val, 90, y);
+    y += 7;
+  });
+
+  // ── PLAN SELECCIONADO ───────────────────────────────────
+  y += 4;
+  doc.setFillColor(0, 212, 170);
+  doc.rect(0, y - 5, 210, 13, 'F');
+  doc.setTextColor(0, 0, 0);
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Plan seleccionado', 20, y + 4);
+  y += 18;
+
+  // Nombre del plan
+  doc.setTextColor(20, 20, 40);
+  doc.setFontSize(14);
+  doc.setFont('helvetica', 'bold');
+  doc.text(`${selectedPlan.prepaga}  —  Plan ${selectedPlan.plan}`, 20, y);
+  y += 10;
+
+  // Precio final destacado
+  doc.setFontSize(22);
+  doc.setTextColor(0, 130, 100);
+  doc.text(`$${precioConBoni.toLocaleString('es-AR')} / mes`, 20, y);
+
+  // Si hay bonificación, mostrar precio de lista tachado
+  if (boni > 0) {
+    doc.setFontSize(10);
+    doc.setTextColor(150, 150, 170);
+    doc.text(`Lista: $${selectedPlan.precioFinal.toLocaleString('es-AR')}  (-${boni}%)`, 20, y + 8);
+    y += 8;
+  }
+  if (aportes > 0) {
+    doc.setFontSize(9);
+    doc.setTextColor(100, 140, 100);
+    doc.text(`Precio lista: $${selectedPlan.precioLista ? selectedPlan.precioLista.toLocaleString('es-AR') : '—'}  |  Aportes descontados: -$${aportes.toLocaleString('es-AR')}`, 20, y + 8);
+    y += 8;
+  }
+  if (meses > 0) {
+    doc.setFontSize(9.5);
+    doc.setTextColor(0, 140, 120);
+    doc.setFont('helvetica', 'bold');
+    doc.text(`Ahorro por ${meses} mes${meses > 1 ? 'es' : ''} bonificado${meses > 1 ? 's' : ''}: $${(precioConBoni * meses).toLocaleString('es-AR')}`, 20, y + 8);
+    y += 8;
+  }
+  y += 16;
+
+  // ── COBERTURAS ──────────────────────────────────────────
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(40, 40, 60);
+  doc.text('Coberturas incluidas:', 20, y);
+  y += 7;
+
+  const coberturas = [
+    ['Consultas medicas',        selectedPlan.consultas     ? 'Incluido' : 'No incluido'],
+    ['Internacion',              selectedPlan.internacion   ? 'Incluido' : 'No incluido'],
+    ['Odontologia',              selectedPlan.odontologia   ? 'Incluido' : 'No incluido'],
+    ['Salud mental',             selectedPlan.salud_mental  ? 'Incluido' : 'No incluido'],
+    ['Cobertura de medicamentos', selectedPlan.medicamentos],
+    ['Cobertura estimada total', `${selectedPlan.cobertura_pct}%`],
+    ['Calificacion usuarios',    `${selectedPlan.rating} / 5.0`],
+  ];
+
+  coberturas.forEach(([label, val]) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(80, 90, 120);
+    doc.text(`${label}:`, 24, y);
+    doc.setFont('helvetica', 'normal');
+    const esNegativo = val === 'No incluido';
+    doc.setTextColor(...(esNegativo ? [190, 60, 60] : [30, 120, 80]));
+    doc.text(val, 105, y);
+    doc.setTextColor(60, 60, 80);
+    y += 7;
+  });
+
+  // ── COMPARATIVA ─────────────────────────────────────────
+  y += 6;
+  if (y > 220) { doc.addPage(); y = 20; }
+
+  doc.setFillColor(240, 242, 248);
+  doc.rect(15, y - 4, 180, 9, 'F');
+  doc.setTextColor(40, 40, 60);
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Comparativa general', 20, y + 2);
+  y += 12;
+
+  const sorted = getSorted().filter(p => !p.precio_estimado);
+  doc.setFontSize(7.5);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(100, 110, 140);
+  ['#', 'Prepaga', 'Plan', 'Precio/mes', 'Cob.%', 'Rating'].forEach((h, i) => {
+    doc.text(h, [20, 34, 76, 116, 148, 168][i], y);
+  });
+  doc.setDrawColor(180, 185, 210);
+  doc.setLineWidth(0.25);
+  doc.line(20, y + 2, 190, y + 2);
+  y += 7;
+
+  sorted.forEach((p, i) => {
+    if (y > 272) return;
+    const esSel = p.id === selectedPlan.id;
+    if (esSel) {
+      doc.setFillColor(225, 248, 240);
+      doc.rect(15, y - 4, 180, 7, 'F');
+    }
+    const pFinal = boni > 0 ? Math.round(p.precioFinal * (1 - boni / 100)) : p.precioFinal;
+    doc.setFont('helvetica', esSel ? 'bold' : 'normal');
+    doc.setTextColor(esSel ? 0 : 70, esSel ? 120 : 70, esSel ? 90 : 70);
+    doc.text(`${i + 1}`,                    20, y);
+    doc.text(p.prepaga.substring(0, 18),    34, y);
+    doc.text(p.plan.substring(0, 14),       76, y);
+    doc.text(`$${pFinal.toLocaleString('es-AR')}`, 116, y);
+    doc.text(`${p.cobertura_pct}%`,         148, y);
+    doc.text(`${p.rating}`,                 168, y);
+    y += 6.5;
+  });
+
+  // ── FOOTER ──────────────────────────────────────────────
+  doc.setFillColor(10, 15, 30);
+  doc.rect(0, 282, 210, 18, 'F');
+
+  // Izquierda: aviso
+  doc.setTextColor(120, 150, 180);
+  doc.setFontSize(6.8);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Los precios son orientativos. Verificar valores oficiales en cuadrostarifarios.sssalud.gob.ar', 15, 290);
+  doc.text('Precios de referencia Abril 2026 — actualizar mensualmente.', 15, 296);
+
+  // Derecha: firma
+  doc.setTextColor(0, 212, 170);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Human AI Consulting', 148, 290);
+  doc.setTextColor(100, 140, 180);
+  doc.setFontSize(7);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Soluciones con Inteligencia Artificial', 148, 296);
+
+  doc.save(`cotizacion_${selectedPlan.prepaga}_Plan-${selectedPlan.plan}_${fechaHoy.replace(/\//g, '-')}.pdf`);
+}
+
+// ============================
+// PANEL DE EDICIÓN
+// ============================
+function toggleEdit() {
+  const body = document.getElementById('edit-body');
+  const arrow = document.getElementById('edit-arrow');
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+  if (body.classList.contains('open')) renderEditor();
+}
+
+function renderEditor() {
+  const container = document.getElementById('plans-editor');
+  container.innerHTML = planes.map((p, i) => `
+    <div class="plan-row" id="row-${i}">
+      <div class="field-group"><label>Prepaga</label><input value="${p.prepaga}" onchange="planes[${i}].prepaga=this.value"></div>
+      <div class="field-group"><label>Nombre del plan</label><input value="${p.plan}" onchange="planes[${i}].plan=this.value"></div>
+      <div class="field-group"><label>Precio base $</label><input type="number" value="${p.precio_base}" onchange="planes[${i}].precio_base=+this.value"></div>
+      <div class="field-group"><label>Cobertura %</label><input type="number" min="0" max="100" value="${p.cobertura_pct}" onchange="planes[${i}].cobertura_pct=+this.value"></div>
+      <div class="field-group"><label>Rating (0-5)</label><input type="number" min="0" max="5" step="0.1" value="${p.rating}" onchange="planes[${i}].rating=+this.value"></div>
+      <div class="field-group"><label>Medicamentos</label><input value="${p.medicamentos}" onchange="planes[${i}].medicamentos=this.value"></div>
+      <div class="field-group"><label>Odonto</label>
+        <select onchange="planes[${i}].odontologia=this.value==='si'">
+          <option value="si" ${p.odontologia ? 'selected' : ''}>Sí</option>
+          <option value="no" ${!p.odontologia ? 'selected' : ''}>No</option>
+        </select>
+      </div>
+      <div class="field-group"><label>Sal. Mental</label>
+        <select onchange="planes[${i}].salud_mental=this.value==='si'">
+          <option value="si" ${p.salud_mental ? 'selected' : ''}>Sí</option>
+          <option value="no" ${!p.salud_mental ? 'selected' : ''}>No</option>
+        </select>
+      </div>
+      <button class="btn-del" onclick="deletePlan(${i})">🗑</button>
+    </div>
+  `).join('');
+}
+
+function addPlan() {
+  planes.push({
+    id: Date.now(),
+    prepaga: "Nueva Prepaga",
+    plan: "Básico",
+    logo_color: "#666",
+    logo_text: "NP",
+    precio_base: 60000,
+    consultas: true,
+    internacion: true,
+    odontologia: false,
+    salud_mental: false,
+    medicamentos: "30%",
+    cobertura_pct: 60,
+    rating: 4.0,
+    zona_mult: { caba: 1.0, bsas: 0.9, interior: 0.85 }
+  });
+  renderEditor();
+}
+
+function deletePlan(i) {
+  planes.splice(i, 1);
+  renderEditor();
+}
+
+function savePlans() {
+  localStorage.setItem('planes_data', JSON.stringify(planes));
+  const msg = document.getElementById('save-msg');
+  msg.style.opacity = '1';
+  setTimeout(() => { msg.style.opacity = '0'; }, 2500);
+}
+
+// Init
+document.getElementById('view-cards').style.display = 'grid';
+document.getElementById('view-table').style.display = 'none';
+document.getElementById('view-ranking').style.display = 'none';
+// Inicializar panel de aportes
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', actualizarAportesPanel);
+} else {
+  actualizarAportesPanel();
+}
+
+// ============================
+// PANEL SSSALUD — PARSEO LOCAL GRATUITO
+// ============================
+function toggleAiPanel() {
+  const body = document.getElementById('ai-panel-body');
+  const arrow = document.getElementById('ai-arrow');
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+  // Poblar selector de prepagas la primera vez
+  const sel = document.getElementById('parse-prepaga');
+  if (sel.options.length <= 1) {
+    const nombres = [...new Set(planes.map(p => p.prepaga))];
+    nombres.forEach(n => {
+      const o = document.createElement('option');
+      o.value = n; o.textContent = n;
+      sel.appendChild(o);
+    });
+  }
+}
+
+let parseResultados = [];
+
+// Normaliza texto para comparar
+function norm(s) {
+  return (s || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// Extrae número de precio de un string: "$142.380" → 142380
+function extraerPrecio(s) {
+  const m = s.replace(/\./g, '').replace(/,/g, '.').match(/\$?\s*([\d]+(?:\.\d+)?)/);
+  return m ? Math.round(parseFloat(m[1])) : null;
+}
+
+// Intenta hacer match de texto con un plan existente
+function matchPlan(texto, prepagaFiltro) {
+  const t = norm(texto);
+  let candidatos = planes;
+  if (prepagaFiltro) {
+    candidatos = planes.filter(p => norm(p.prepaga).includes(norm(prepagaFiltro)));
+  }
+  // Busca el plan que más tokens coincidan
+  let mejor = null, mejorScore = 0;
+  candidatos.forEach(p => {
+    const tokens = [norm(p.prepaga), norm(p.plan), ...norm(p.plan).split(' ')];
+    let score = 0;
+    tokens.forEach(tok => { if (tok.length > 1 && t.includes(tok)) score++; });
+    // bonus si el texto contiene el número de plan exacto
+    if (p.plan.match(/^\d+$/) && t.includes(p.plan)) score += 3;
+    if (score > mejorScore) { mejorScore = score; mejor = p; }
+  });
+  return mejorScore >= 1 ? mejor : null;
+}
+
+// Detecta zona en texto
+function detectarZona(texto) {
+  const t = norm(texto);
+  if (t.includes('caba') || t.includes('capital') || t.includes('buenos aires ciudad')) return 'caba';
+  if (t.includes('gba') || t.includes('conurbano') || t.includes('provincia de buenos')) return 'bsas';
+  if (t.includes('interior') || t.includes('resto') || t.includes('pais')) return 'interior';
+  return null;
+}
+
+// Detecta franja etaria y devuelve edad representativa
+function detectarEdad(texto) {
+  // Buscar patrones como "36 a 40", "36-40", "Franja 36"
+  const m1 = texto.match(/(\d{2})\s*(?:a|al?|-)\s*(\d{2})\s*(?:a.os)?/i);
+  if (m1) return Math.round((parseInt(m1[1]) + parseInt(m1[2])) / 2);
+  const m2 = texto.match(/(\d{2})\s*a.os/i);
+  if (m2) return parseInt(m2[1]);
+  return null;
+}
+
+// Motor principal: parsea el texto pegado y extrae registros
+function parsearTexto(texto, prepagaFiltro, zonaRef) {
+  const lineas = texto.split(/[\n\r]+/).map(l => l.trim()).filter(l => l.length > 3);
+  const resultados = [];
+  const sinMatch = [];
+
+  lineas.forEach(linea => {
+    // ¿Tiene precio? Si no, saltar
+    const precio = extraerPrecio(linea);
+    if (!precio || precio < 5000 || precio > 20000000) return; // sanidad
+
+    const plan = matchPlan(linea, prepagaFiltro);
+    const edadDetectada = detectarEdad(linea);
+    const zonaDetectada = detectarZona(linea) || zonaRef;
+
+    // Calcular precio_base estimado: invertir el multiplicador de zona
+    let precioBase = precio;
+    if (plan && zonaDetectada) {
+      const zMult = plan.zona_mult[zonaDetectada] || 1.0;
+      const eMult = edadDetectada ? edadMult(edadDetectada) : 1.0;
+      if (zMult > 0 && eMult > 0) {
+        precioBase = Math.round(precio / (zMult * eMult));
+      }
+    }
+
+    if (plan) {
+      // Evitar duplicados (mismo plan ya encontrado con mejor precio)
+      const dup = resultados.find(r => r.plan_id === plan.id);
+      // Preferir franja 36-45 (multiplicador 1.0 = sin distorsión)
+      const esMejorFranja = edadDetectada && edadDetectada >= 36 && edadDetectada <= 45;
+      if (!dup || esMejorFranja) {
+        if (dup) resultados.splice(resultados.indexOf(dup), 1);
+        resultados.push({
+          plan_id: plan.id,
+          prepaga: plan.prepaga,
+          plan_nombre: plan.plan,
+          precio_original: `$${precio.toLocaleString('es-AR')}`,
+          precio_base_sugerido: precioBase,
+          precio_base_actual: plan.precio_base,
+          franja: edadDetectada ? `~${edadDetectada} años` : 'no detectada',
+          zona: zonaDetectada || 'no detectada',
+          linea_original: linea.substring(0, 80)
+        });
+      }
+    } else {
+      sinMatch.push(linea.substring(0, 80));
+    }
+  });
+
+  return { resultados, sinMatch };
+}
+
+function parsearSSSalud() {
+  const texto = document.getElementById('parse-input').value.trim();
+  const prepagaFiltro = document.getElementById('parse-prepaga').value;
+  const zonaRef = document.getElementById('parse-zona').value;
+  const box = document.getElementById('parse-response-box');
+
+  if (!texto) {
+    box.style.display = 'block';
+    box.innerHTML = '<div style="color:var(--gold); padding:12px;">⚠️ Pegá primero el texto del sitio SSSalud.</div>';
+    return;
+  }
+
+  const { resultados, sinMatch } = parsearTexto(texto, prepagaFiltro, zonaRef);
+  parseResultados = resultados;
+  renderParseResultados(resultados, sinMatch, box);
+}
+
+function renderParseResultados(resultados, sinMatch, box) {
+  box.style.display = 'block';
+
+  if (resultados.length === 0 && sinMatch.length === 0) {
+    box.innerHTML = `<div style="background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.2); border-radius:10px; padding:16px; color:var(--text2); font-size:0.87rem;">
+      <strong style="color:var(--gold)">⚠️ No se detectaron precios válidos.</strong><br><br>
+      Asegurate de que el texto incluya precios con el signo $ y nombre de la prepaga/plan.<br>
+      <em>Ejemplo: "OSDE Plan 210 — Interior — $142.380"</em>
+    </div>`;
+    return;
+  }
+
+  let html = '';
+
+  if (resultados.length > 0) {
+    html += `
+    <div style="margin-bottom:12px; font-size:0.88rem; color:var(--text);">
+      ✅ Se detectaron <strong style="color:var(--accent)">${resultados.length} precio(s)</strong> con coincidencia en el comparador.
+      <span style="font-size:0.78rem; color:var(--text2); margin-left:6px;">El precio base es el valor de referencia para el cálculo (franja ~36-45 años, zona seleccionada).</span>
+    </div>
+    <table class="ai-result-table">
+      <thead>
+        <tr>
+          <th>Prepaga</th>
+          <th>Plan</th>
+          <th>Precio SSSalud</th>
+          <th>Franja / Zona</th>
+          <th>Precio base sugerido</th>
+          <th>Actual</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${resultados.map((r, i) => {
+          const diff = r.precio_base_sugerido - r.precio_base_actual;
+          const diffPct = ((diff / r.precio_base_actual) * 100).toFixed(1);
+          const diffColor = diff > 0 ? 'var(--red)' : diff < 0 ? 'var(--green)' : 'var(--text2)';
+          const diffStr = diff !== 0 ? ` <span style="color:${diffColor}; font-size:0.75rem;">(${diff > 0 ? '+' : ''}${diffPct}%)</span>` : '';
+          return `
+          <tr id="pr-row-${i}" style="transition:background 0.3s;">
+            <td><strong>${r.prepaga}</strong></td>
+            <td>${r.plan_nombre}</td>
+            <td style="color:var(--accent); font-weight:600;">${r.precio_original}</td>
+            <td style="color:var(--text2); font-size:0.78rem;">${r.franja} / ${r.zona}</td>
+            <td><strong style="color:var(--green);">$${r.precio_base_sugerido.toLocaleString('es-AR')}</strong>${diffStr}</td>
+            <td style="color:var(--text2); font-size:0.78rem;">$${r.precio_base_actual.toLocaleString('es-AR')}</td>
+            <td>
+              <button class="btn-apply-price" onclick="aplicarUnPrecio(${i})">✓ Aplicar</button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+      <button class="btn-apply-all" onclick="aplicarTodosPrecios()">✅ Aplicar todos</button>
+      <button style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); color:var(--gold); border-radius:9px; padding:10px 18px; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:600; cursor:pointer;" onclick="savePlans(); mostrarUltimaActualizacion();">💾 Aplicar y guardar</button>
+    </div>`;
+  }
+
+  if (sinMatch.length > 0) {
+    html += `
+    <div style="margin-top:16px; background:rgba(245,158,11,0.05); border:1px solid rgba(245,158,11,0.18); border-radius:10px; padding:14px 16px;">
+      <strong style="color:var(--gold); font-size:0.83rem;">⚠️ Líneas sin coincidencia (${sinMatch.length}):</strong>
+      <ul style="margin:8px 0 0 16px; font-size:0.8rem; color:var(--text2);">
+        ${sinMatch.slice(0, 8).map(s => `<li style="margin-bottom:3px;">${s}</li>`).join('')}
+        ${sinMatch.length > 8 ? `<li>... y ${sinMatch.length - 8} más</li>` : ''}
+      </ul>
+      <div style="font-size:0.78rem; color:var(--text2); margin-top:8px;">
+        💡 Si son planes que no están en el comparador, podés agregarlos desde el <strong>Panel de Edición</strong> de arriba.
+      </div>
+    </div>`;
+  }
+
+  box.innerHTML = html;
+}
+
+function aplicarUnPrecio(idx) {
+  const r = parseResultados[idx];
+  if (!r) return;
+  const plan = planes.find(p => p.id === r.plan_id);
+  if (plan) {
+    plan.precio_base = r.precio_base_sugerido;
+    plan.ultima_actualizacion = new Date().toLocaleDateString('es-AR');
+    const row = document.getElementById(`pr-row-${idx}`);
+    if (row) row.style.background = 'rgba(16,185,129,0.08)';
+    mostrarUltimaActualizacion();
+  }
+}
+
+function aplicarTodosPrecios() {
+  parseResultados.forEach((r, i) => aplicarUnPrecio(i));
+  alert(`✅ Se actualizaron ${parseResultados.length} plan(es).\n\nHacé clic en "💾 Aplicar y guardar" para que los cambios persistan.`);
+}
+
+function mostrarUltimaActualizacion() {
+  const bar = document.getElementById('last-update-bar');
+  const txt = document.getElementById('last-update-text');
+  bar.style.display = 'flex';
+  txt.textContent = `Última actualización desde SSSalud: ${new Date().toLocaleString('es-AR')}`;
+}
+</script>
+</body>
+</html>
